@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV · Juan Holguín</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #F7F6F3;
+      --paper: #FFFFFF;
+      --ink: #111111;
+      --body: #2B2D30;
+      --muted: #6E6D6A;
+      --line: #E6E5E1;
+      --accent: #1F4B7A;
+      --tag-bg: #F3F2EE;
+      --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--body);
+      font-family: var(--sans);
+      font-size: 9.5pt;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 10px 16px;
+      background: rgba(247, 246, 243, 0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .t-btn {
+      height: 31px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform .12s ease, background .15s ease;
+    }
+    .t-btn:hover { background: var(--tag-bg); }
+    .t-btn:active { transform: scale(0.98); }
+    .t-btn.on { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+    .t-btn.print { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+
+    .sheet {
+      width: 210mm;
+      margin: 18px auto 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 12.5mm 14.5mm 11mm;
+    }
+
+    .cv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--ink);
+      margin-bottom: 9px;
+    }
+
+    .cv-name {
+      font-family: var(--serif);
+      font-size: 29pt;
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 0 0 4px;
+    }
+
+    .cv-role {
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+
+    .cv-meta {
+      text-align: right;
+      font-family: var(--mono);
+      font-size: 7.9pt;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .cv-meta div { white-space: nowrap; }
+
+    .sec { margin-top: 9.5px; }
+
+    .sec-title {
+      font-family: var(--mono);
+      font-size: 7.4pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--line);
+      margin: 0 0 5.5px;
+    }
+
+    .summary {
+      margin: 0;
+      color: var(--body);
+      font-size: 9.2pt;
+      line-height: 1.42;
+    }
+
+    .item { margin-bottom: 6.5px; }
+    .item:last-child { margin-bottom: 0; }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .item-title { font-weight: 700; font-size: 9.6pt; color: var(--ink); }
+    .item-org { font-weight: 500; color: var(--muted); font-size: 8.9pt; }
+    .item-date {
+      font-family: var(--mono);
+      font-size: 7.9pt;
+      color: var(--muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bullets { margin: 3px 0 0; padding-left: 14px; }
+    .bullets li { margin-bottom: 2px; font-size: 9pt; line-height: 1.36; }
+
+    .proj-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5.5px 12px;
+    }
+    .proj-box {
+      padding: 4.5px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .proj-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+    .proj-name { font-weight: 700; font-size: 9.1pt; color: var(--ink); }
+    .proj-stack { font-family: var(--mono); font-size: 7.3pt; color: var(--accent); white-space: nowrap; }
+    .proj-desc { margin: 0; font-size: 8.5pt; line-height: 1.33; color: var(--body); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .tag {
+      font-family: var(--mono);
+      font-size: 7.5pt;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--tag-bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    @media print {
+      @page { size: A4; margin: 0; }
+      body { background: #FFFFFF; }
+      .toolbar { display: none; }
+      .sheet {
+        margin: 0;
+        border: none;
+        width: 210mm;
+        padding: 11.5mm 14mm 10mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar" data-cid="cv-toolbar">
+    <a class="t-btn" href="index.html" data-cid="cv-back">← Portfolio</a>
+    <button class="t-btn" data-track="ti" data-cid="cv-btn-ti">Support & Systems</button>
+    <button class="t-btn" data-track="servicio" data-cid="cv-btn-sac">Customer & Sales</button>
+    <button class="t-btn" data-lang="es" data-cid="cv-btn-es">ES</button>
+    <button class="t-btn" data-lang="en" data-cid="cv-btn-en">EN</button>
+    <button class="t-btn print" onclick="window.print()" data-cid="cv-print">Save A4 PDF</button>
+  </div>
+
+  <main class="sheet" id="cvSheet" data-cid="cv-sheet"></main>
+
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      const P = window.PERFIL;
+      const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+      let track = 'ti';
+      let lang = 'es';
+
+      const HEADINGS = {
+        es: {
+          profile: 'Perfil Profesional',
+          exp: 'Experiencia Operativa',
+          proj: 'Sistemas y Herramientas Construidas',
+          edu: 'Formación Académica',
+          lang: 'Idiomas',
+          skills: 'Competencias y Tecnologías'
+        },
+        en: {
+          profile: 'Technical Summary',
+          exp: 'Operational Experience',
+          proj: 'Engineered Systems & Open-Source Tooling',
+          edu: 'Education & Certifications',
+          lang: 'Languages',
+          skills: 'Core Stack & Competencies'
+        }
+      };
+
+      function parseHash() {
+        const raw = (location.hash || '').replace('#', '');
+        if (!raw) return;
+        const parts = raw.split('-');
+        if (parts[0] === 'servicio' || parts[0] === 'ti') track = parts[0];
+        if (parts[1] === 'en' || parts[1] === 'es') lang = parts[1];
+      }
+
+      function updateHash() {
+        location.hash = `${track}-${lang}`;
+      }
+
+      function render() {
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-track]').forEach((b) => b.classList.toggle('on', b.dataset.track === track));
+        document.querySelectorAll('[data-lang]').forEach((b) => b.classList.toggle('on', b.dataset.lang === lang));
+
+        const H = HEADINGS[lang];
+        document.title = `CV_Juan_Holguin_${track.toUpperCase()}_${lang.toUpperCase()}`;
+
+        const metaLines = [P.ciudad[lang], P.telefono, P.email, P.liveUrl, P.github].filter(Boolean);
+
+        const expHtml = P.experiencia.map((e) => `
+          <div class="item">
+            <div class="item-head">
+              <div><span class="item-title">${esc(e.cargo[lang])}</span> · <span class="item-org">${esc(e.empresa)}</span></div>
+              <span class="item-date">${esc(e.periodo[lang])}</span>
+            </div>
+            <ul class="bullets">
+              ${e.bullets[lang][track].map((b) => `<li>${esc(b)}</li>`).join('')}
+            </ul>
+          </div>
+        `).join('');
+
+        const projSlice = track === 'ti' ? P.proyectos.slice(0, 4) : P.proyectos.slice(0, 2);
+        const projHtml = `
+          <section class="sec">
+            <h2 class="sec-title">${esc(H.proj)} (${esc(P.liveUrl)})</h2>
+            <div class="proj-grid">
+              ${projSlice.map((p) => `
+                <div class="proj-box">
+                  <div class="proj-top">
+                    <span class="proj-name">${esc(p.nombre)}</span>
+                    <span class="proj-stack">${esc(p.stack.join(' · '))}</span>
+                  </div>
+                  <p class="proj-desc">${esc(p.desc[lang])}</p>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+
+        const eduHtml = P.educacion.map((ed) => `
+          <div class="item">
+            <div class="item-head">
+              <span class="item-title" style="font-size:9pt">${esc(ed.titulo[lang])}</span>
+              <span class="item-date">${esc(ed.periodo[lang])}</span>
+            </div>
+            <div class="item-org">${esc(ed.lugar)}</div>
+          </div>
+        `).join('');
+
+        const skillsHtml = P.habilidades[lang][track].map((s) => `<span class="tag">${esc(s)}</span>`).join('');
+
+        document.getElementById('cvSheet').innerHTML = `
+          <header class="cv-header">
+            <div>
+              <h1 class="cv-name">${esc(P.nombre)}</h1>
+              <div class="cv-role">${esc(P.titulares[lang][track])}</div>
+            </div>
+            <div class="cv-meta">
+              ${metaLines.map((m) => `<div>${esc(m)}</div>`).join('')}
+            </div>
+          </header>
+
+          <section class="sec">
+            <h2 class="sec-title">${esc(H.profile)}</h2>
+            <p class="summary">${esc(P.resumen[lang][track])}</p>
+          </section>
+
+          <section class="sec">
+            <h2 class="sec-title">${esc(H.exp)}</h2>
+            ${expHtml}
+          </section>
+
+          ${track === 'ti' ? projHtml : ''}
+
+          <section class="sec two-col">
+            <div>
+              <h2 class="sec-title">${esc(H.edu)}</h2>
+              ${eduHtml}
+              <h2 class="sec-title" style="margin-top:8px">${esc(H.lang)}</h2>
+              <p class="summary" style="font-size:8.7pt">${esc(P.idiomas[lang])}</p>
+            </div>
+            <div>
+              <h2 class="sec-title">${esc(H.skills)}</h2>
+              <div class="tags">${skillsHtml}</div>
+            </div>
+          </section>
+
+          ${track === 'servicio' ? projHtml : ''}
+        `;
+      }
+
+      document.querySelectorAll('[data-track]').forEach((b) => {
+        b.addEventListener('click', () => { track = b.dataset.track; updateHash(); });
+      });
+      document.querySelectorAll('[data-lang]').forEach((b) => {
+        b.addEventListener('click', () => { lang = b.dataset.lang; updateHash(); });
+      });
+      window.addEventListener('hashchange', () => { parseHash(); render(); });
+
+      parseHash();
+      render();
+    })();
+  </script>
+</body>
+</html>
