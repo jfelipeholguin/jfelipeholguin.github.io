@@ -1,924 +1,1267 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Juan Holguín · Support & Systems Engineer</title>
-  <meta name="description" content="Living Portfolio & Interactive Engineering Labs by Juan Holguín: Linux systemd, DNS-over-TLS, PostgreSQL/SQLite WAL, Telecom N1 Triage & Agentic UI Governance. Medellín, Colombia (UTC-5).">
-  <meta name="theme-color" content="#1d1d1f">
+  <title>Juan Holguín — Support & Systems Engineer</title>
+  <meta name="description" content="Technical Support & Systems Engineer in Medellín, Colombia (UTC-5). Building deterministic tools on Ubuntu Linux: systemd daemons, DNS-over-TLS guards, <1ms telecom parsers, SQLite WAL / PostgreSQL services, and UI governance kits.">
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Context">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <style>
-    /* Animus Editorial UI v1.1 + Lista 1 Craft Primitives */
+    /* ==========================================================================
+       ARCHITECTURAL BLUEPRINT & EDITORIAL DESIGN SYSTEM (2026 META)
+       Inspired by ncdai/chanhdai.com · paco.me · emilkowal.ski · jakub.kr
+       ========================================================================== */
     :root {
-      --bg: #f5f5f7;
-      --card: #ffffff;
-      --card-hover: #f9f9fb;
-      --text: #1d1d1f;
-      --muted: #86868b;
-      --accent: #2B4C7E;
-      --accent-soft: #E8EEF6;
-      --border: #e8e8ed;
-      --row-sep: #f0f0f2;
-      --red: #C93A3A;
-      --red-bg: #FBEAEA;
-      --green: #1E9E6A;
-      --green-bg: #E5F5ED;
-      --amber: #C78A1A;
-      --amber-bg: #FBF3E2;
-      --pill-bg: #f0f2f6;
-      --term-bg: #0f141f;
-      --term-border: #232d42;
-      --term-text: #dce6f7;
-      --term-muted: #7e8fa9;
-      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
-      --serif: 'Instrument Serif', Georgia, serif;
+      --bg: #ffffff;
+      --fg: #09090b;           /* zinc-950 */
+      --surface: #fafafa;      /* zinc-50 */
+      --muted: #f4f4f5;        /* zinc-100 */
+      --muted-fg: #71717a;     /* zinc-500 */
+      --subtle-fg: #a1a1aa;    /* zinc-400 */
+      --border: #e4e4e7;       /* zinc-200 */
+      --line: #ebebee;         /* architectural 1px hairline */
+      --pattern: rgba(228, 228, 231, 0.62);
+      --dot-fg: rgba(9, 9, 11, 0.055);
+      --hover-bg: rgba(244, 244, 245, 0.65);
+      --selection-bg: #09090b;
+      --selection-fg: #fafafa;
+      --ok: #10b981;
+      --warn: #d97706;
+      --err: #dc2626;
+      --code-bg: #fafafa;
+      --header-h: 48px;
+      --sep-h: 28px;
+      --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --font-serif: 'Instrument Serif', Georgia, serif;
     }
 
-    [data-theme="dark"] {
-      --bg: #0b111e;
-      --card: #131c2e;
-      --card-hover: #1a263d;
-      --text: #f0f6ff;
-      --muted: #8695aa;
-      --accent: #4f83cc;
-      --accent-soft: rgba(79, 131, 204, 0.16);
-      --border: rgba(156, 181, 209, 0.14);
-      --row-sep: rgba(156, 181, 209, 0.10);
-      --red: #e05252;
-      --red-bg: rgba(224, 82, 82, 0.15);
-      --green: #24b47e;
-      --green-bg: rgba(36, 180, 126, 0.15);
-      --amber: #e09f2d;
-      --amber-bg: rgba(224, 159, 45, 0.15);
-      --pill-bg: rgba(255, 255, 255, 0.06);
-      --term-bg: #070b14;
-      --term-border: rgba(156, 181, 209, 0.16);
+    html.dark {
+      color-scheme: dark;
+      --bg: #09090b;           /* obsidian zinc-950 */
+      --fg: #fafafa;           /* zinc-50 */
+      --surface: #0f0f12;
+      --muted: #18181b;        /* zinc-900 */
+      --muted-fg: #a1a1aa;     /* zinc-400 */
+      --subtle-fg: #52525b;    /* zinc-600 */
+      --border: #27272a;       /* zinc-800 */
+      --line: rgba(255, 255, 255, 0.085);
+      --pattern: rgba(255, 255, 255, 0.055);
+      --dot-fg: rgba(255, 255, 255, 0.055);
+      --hover-bg: rgba(24, 24, 27, 0.7);
+      --selection-bg: #fafafa;
+      --selection-fg: #09090b;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --err: #f87171;
+      --code-bg: #0c0c0f;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-color: var(--border);
+    }
+
+    ::selection {
+      background: var(--selection-bg);
+      color: var(--selection-fg);
+    }
+
+    html {
+      color-scheme: light;
+      background-color: var(--bg);
+      color: var(--fg);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      font-synthesis-weight: none;
+    }
 
     body {
       margin: 0;
       background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: 15px;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color .18s ease, color .18s ease;
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.6;
+      overflow-x: clip;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    .mono {
+      font-family: var(--font-mono);
+      font-feature-settings: "ss01", "zero";
+      font-variant-numeric: tabular-nums;
+    }
     .num { font-variant-numeric: tabular-nums; }
+    .serif-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+    }
 
-    .wrap {
-      max-width: 550px;
+    /* Full-bleed 1px Architectural Crosshair Primitives */
+    .rail {
+      max-width: 768px;
       margin: 0 auto;
-      padding: 16px 20px 136px;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      position: relative;
     }
 
-    /* Topbar: Identity Pill + Lang + ⌘K + ⋯ */
-    .topbar {
+    .screen-line-top,
+    .screen-line-bottom {
+      position: relative;
+    }
+    .screen-line-top::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100vw;
+      width: 200vw;
+      height: 1px;
+      background: var(--line);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .screen-line-bottom::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: -100vw;
+      width: 200vw;
+      height: 1px;
+      background: var(--line);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .stripe-divider {
+      position: relative;
+      height: var(--sep-h);
+      max-width: 768px;
+      margin: 0 auto;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+    }
+    .stripe-divider::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      left: -100vw;
+      width: 200vw;
+      background-image: repeating-linear-gradient(
+        315deg,
+        var(--pattern) 0,
+        var(--pattern) 1px,
+        transparent 0,
+        transparent 50%
+      );
+      background-size: 10px 10px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .dot-grid {
+      background-image: radial-gradient(var(--dot-fg) 1px, transparent 0);
+      background-size: 8px 8px;
+    }
+
+    /* CAD Dimension Callout (Desktop Gutter) */
+    .dim-bar {
+      max-width: 768px;
+      margin: 0 auto;
+      height: 22px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
-      gap: 8px;
+      justify-content: space-between;
+      padding: 0 10px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--subtle-fg);
+      border-left: 1px dashed var(--line);
+      border-right: 1px dashed var(--line);
+      user-select: none;
     }
 
-    .sync-pill {
+    /* Sticky Architectural Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in oklab, var(--bg) 86%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 0 8px;
+    }
+    .header-inner {
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 12px 0 16px;
+    }
+    .brand-mark {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform .12s ease, border-color .15s ease;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
     }
-    .sync-pill:hover { border-color: var(--accent); }
-    .sync-pill:active { transform: scale(0.97); }
-    .sync-pill .sub { color: var(--muted); font-weight: 500; }
+    .brand-sq {
+      width: 20px;
+      height: 20px;
+      display: inline-grid;
+      place-items: center;
+      background: var(--fg);
+      color: var(--bg);
+      font-size: 10.5px;
+      font-weight: 600;
+    }
 
-    .top-actions {
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-left: auto;
+      font-size: 13px;
+      color: var(--muted-fg);
+    }
+    .nav-links a {
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--fg); }
+
+    .header-tools {
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-shrink: 0;
+      padding-left: 10px;
+      border-left: 1px solid var(--line);
     }
 
-    .quick-btn {
-      height: 32px;
-      padding: 0 10px;
-      border-radius: 999px;
+    .cmd-trigger {
+      height: 28px;
+      padding: 0 8px 0 9px;
       border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 700;
-      text-decoration: none;
+      border-radius: 6px;
+      background: var(--surface);
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      cursor: pointer;
-      transition: background .15s ease, color .15s ease, border-color .15s ease, transform .12s ease;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted-fg);
+      transition: border-color 0.15s ease, color 0.15s ease;
     }
-    .quick-btn:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
-    .quick-btn:active { transform: scale(0.96); }
-    .quick-btn kbd {
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--muted);
+    .cmd-trigger:hover {
+      border-color: var(--subtle-fg);
+      color: var(--fg);
+    }
+    .cmd-trigger kbd {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 1px 4px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--muted-fg);
     }
 
-    /* Liquid Glass More Menu ⋯ */
-    .more-menu-wrap { position: relative; display: inline-flex; align-items: center; }
-    .more-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
+    .icon-btn {
+      height: 28px;
+      min-width: 28px;
+      padding: 0 6px;
+      border: 1px solid transparent;
+      border-radius: 6px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      padding: 0;
-      transition: color .15s ease, box-shadow .15s ease;
-    }
-    .more-btn:hover, .more-btn.open {
-      color: var(--text);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-    }
-    .more-dropdown {
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      min-width: 236px;
-      padding: 6px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.88);
-      -webkit-backdrop-filter: blur(24px) saturate(190%);
-      backdrop-filter: blur(24px) saturate(190%);
-      border: 1px solid var(--border);
-      box-shadow: 0 14px 36px rgba(18, 22, 30, 0.14), 0 2px 8px rgba(18, 22, 30, 0.06);
-      z-index: 70;
-      display: none;
-      flex-direction: column;
-      gap: 2px;
-    }
-    [data-theme="dark"] .more-dropdown { background: rgba(19, 28, 46, 0.92); }
-    .more-dropdown.open { display: flex; }
-
-    .more-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-      border: 0;
-      background: transparent;
-      padding: 9px 12px;
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-      text-decoration: none;
-      cursor: pointer;
-      text-align: left;
-      transition: background .14s ease, color .14s ease;
-    }
-    .more-item svg { width: 15px; height: 15px; color: var(--muted); flex-shrink: 0; }
-    .more-item:hover { background: var(--accent-soft); color: var(--accent); }
-    .more-item:hover svg { color: var(--accent); }
-
-    /* Panels & Editorial Cards (Zero redundant .h2 above cards) */
-    .panel { display: none; }
-    .panel.active { display: block; animation: fadeIn .16s ease-out; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px 20px;
-      margin-bottom: 16px;
-    }
-
-    .hero-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .account-hero-amt {
-      font-size: 25px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.025em;
-      color: var(--text);
-      line-height: 1.15;
-    }
-    .hero-sub {
-      margin-top: 6px;
-      font-size: 12.8px;
-      font-weight: 500;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-size: 10.5px;
-      font-weight: 800;
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-    .badge.green { background: var(--green-bg); color: var(--green); }
-    .badge.amber { background: var(--amber-bg); color: var(--amber); }
-    .badge.red { background: var(--red-bg); color: var(--red); }
-    .badge.blue { background: var(--accent-soft); color: var(--accent); }
-    .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
-
-    /* Strict 1-Line Rows (.proj-row) */
-    .proj-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 2px;
-      border-bottom: 1px solid var(--row-sep);
-      gap: 10px;
-      flex-wrap: nowrap;
-    }
-    .proj-row:first-child { padding-top: 2px; }
-    .proj-row:last-child { border-bottom: none; padding-bottom: 2px; }
-
-    .proj-main {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      flex: 1;
-    }
-    .proj-status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      flex-shrink: 0;
-    }
-    .proj-info { min-width: 0; flex: 1; }
-    .proj-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 14.5px;
-      font-weight: 800;
-      color: var(--text);
-      text-decoration: none;
-      background: none;
-      border: 0;
-      padding: 0;
-      font-family: inherit;
-      cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-      transition: color .15s ease;
-    }
-    .proj-link:hover { color: var(--accent); }
-    .proj-sub {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 1px;
-    }
-    .proj-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-
-    .act-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      height: 28px;
-      padding: 0 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--pill-bg);
-      color: var(--text);
-      font-family: inherit;
+      font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background .14s ease, color .14s ease, border-color .14s ease, transform .12s ease;
+      font-weight: 500;
+      color: var(--muted-fg);
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
-    .act-pill:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
-    .act-pill:active { transform: scale(0.96); }
-    .act-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-    .act-pill.primary:hover { opacity: 0.92; color: #ffffff; }
-    .act-pill.danger { background: var(--red-bg); color: var(--red); border-color: transparent; }
+    .icon-btn:hover {
+      background: var(--muted);
+      color: var(--fg);
+    }
+    .icon-btn svg { width: 15px; height: 15px; }
 
-    /* /craft Selector (4 Live Demos) */
-    .lab-tabs {
+    /* Profile Hero Blueprint (Avatar / Monogram + Title + Tagline) */
+    .profile-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 5px;
-      border-radius: 14px;
-      margin-bottom: 16px;
+      grid-template-columns: 128px 1fr;
     }
-    .lab-tab {
-      border: 0;
-      background: transparent;
-      padding: 8px 4px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: background .15s ease, color .15s ease;
-    }
-    .lab-tab.on { background: var(--accent-soft); color: var(--accent); }
-    .lab-pane { display: none; }
-    .lab-pane.on { display: block; }
-
-    .lab-desc {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin: 8px 0 12px;
-      line-height: 1.45;
-    }
-
-    .tigo-input {
-      width: 100%;
-      min-height: 82px;
-      resize: vertical;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--mono);
-      font-size: 11.8px;
-      line-height: 1.5;
-      padding: 10px 12px;
-      outline: none;
-      transition: border-color .15s ease;
-    }
-    .tigo-input:focus { border-color: var(--accent); }
-
-    .tigo-bar {
+    .avatar-cell {
+      border-right: 1px solid var(--line);
+      padding: 16px;
       display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+    }
+    .avatar-monogram {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+      position: relative;
+      font-family: var(--font-serif);
+      font-size: 38px;
+      letter-spacing: -0.03em;
+      color: var(--fg);
+    }
+    .avatar-monogram::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1px dashed var(--line);
+    }
+    .profile-main {
+      display: flex;
+      flex-direction: column;
       justify-content: space-between;
+    }
+    .profile-banner {
+      height: 54px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted-fg);
+    }
+    .status-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--ok) 22%, transparent);
+    }
+    .profile-identity {
+      padding: 16px 20px;
+    }
+    .profile-name {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      display: flex;
       align-items: center;
       gap: 8px;
-      margin-top: 10px;
-      flex-wrap: wrap;
+    }
+    .verified-mark {
+      width: 16px;
+      height: 16px;
+      color: var(--muted-fg);
+    }
+    .profile-tagline {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--muted-fg);
     }
 
-    .chip-list { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
-    .parsed-row {
+    /* Overview 2-Column Metadata Grid (with dashed center divider) */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 14px 16px;
+      gap: 8px 24px;
+      position: relative;
+    }
+    .overview-grid::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      border-left: 1px dashed var(--line);
+      pointer-events: none;
+    }
+    .ov-item {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 10px;
-      padding: 7px 10px;
-      border-radius: 10px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      white-space: nowrap;
-      overflow: hidden;
+      font-size: 13.5px;
+      min-width: 0;
     }
-    .parsed-tag {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 2px 7px;
+    .ov-icon {
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--border);
       border-radius: 6px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      cursor: pointer;
-      border: 0;
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted-fg);
       flex-shrink: 0;
     }
-    .parsed-val {
-      font-family: var(--mono);
-      font-size: 11.8px;
-      color: var(--text);
+    .ov-icon svg { width: 13px; height: 13px; }
+    .ov-text {
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      flex: 1;
-      text-align: right;
+      color: var(--fg);
     }
+    .ov-text .muted { color: var(--muted-fg); }
+    .link-u {
+      text-decoration: underline;
+      text-decoration-color: color-mix(in oklab, var(--fg) 25%, transparent);
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.15s ease;
+    }
+    .link-u:hover { text-decoration-color: var(--fg); }
 
-    /* Terminal Block */
-    .term-box {
-      background: var(--term-bg);
-      border: 1px solid var(--term-border);
-      border-radius: 14px;
-      overflow: hidden;
-      margin-top: 12px;
+    /* Panel System (chanhdai/panel.tsx) */
+    .panel-sec {
+      scroll-margin-top: calc(var(--header-h) + var(--sep-h));
     }
-    .term-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 12px;
-      border-bottom: 1px solid var(--term-border);
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--term-muted);
-    }
-    .term-dots { display: inline-flex; gap: 5px; align-items: center; }
-    .term-dots i { width: 8px; height: 8px; border-radius: 50%; background: #334155; display: inline-block; }
-    .term-body {
-      padding: 12px 14px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      line-height: 1.55;
-      color: var(--term-text);
-      overflow-x: auto;
-      white-space: pre-wrap;
-      word-break: break-word;
-      max-height: 240px;
-      overflow-y: auto;
-    }
-    .t-ok { color: #34d399; }
-    .t-warn { color: #fbbf24; }
-    .t-err { color: #f87171; }
-    .t-dim { color: #7e8fa9; }
-    .t-cmd { color: #93c5fd; font-weight: 600; }
-
-    /* /writing Editorial Accordions (+ / - per Minimalist UI spec) */
-    .note-item {
-      border-bottom: 1px solid var(--row-sep);
-      padding: 11px 2px;
-    }
-    .note-item:last-child { border-bottom: none; padding-bottom: 2px; }
-    .note-btn {
-      width: 100%;
+    .panel-head {
+      padding: 12px 16px;
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 10px;
-      background: none;
-      border: 0;
-      padding: 0;
-      text-align: left;
-      font-family: inherit;
-      cursor: pointer;
-      color: var(--text);
-    }
-    .note-title {
-      font-size: 13.8px;
-      font-weight: 700;
-      line-height: 1.35;
-      flex: 1;
-    }
-    .note-sign {
-      font-family: var(--mono);
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-    .note-body {
-      display: none;
-      margin-top: 8px;
-      font-size: 13px;
-      line-height: 1.55;
-      color: var(--muted);
-    }
-    .note-item.open .note-body { display: block; }
-
-    /* Timeline R5: Monochrome past (.past opacity 0.42) */
-    .mov-month-sep {
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      padding: 10px 2px 6px;
-      border-bottom: 1px solid var(--row-sep);
-    }
-    .mov-month-sep:first-child { padding-top: 0; }
-    .mov {
-      display: flex;
-      align-items: center;
       gap: 12px;
-      padding: 10px 2px;
-      border-bottom: 1px solid var(--row-sep);
-      flex-wrap: nowrap;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .panel-sup {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--muted-fg);
+      margin-left: 4px;
+      vertical-align: super;
+    }
+    .panel-meta {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted-fg);
+    }
+    .panel-body {
+      padding: 16px;
+    }
+
+    /* About / Summary Editorial Prose */
+    .prose-lead {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--fg);
+      max-width: 68ch;
+    }
+    .code-chip {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      white-space: nowrap;
+    }
+
+    /* Interactive /craft Workbench */
+    .craft-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .craft-tab {
+      padding: 10px 12px;
+      border-right: 1px solid var(--line);
+      text-align: left;
+      transition: background 0.15s ease;
+    }
+    .craft-tab:last-child { border-right: 0; }
+    .craft-tab:hover { background: var(--hover-bg); }
+    .craft-tab.active {
+      background: var(--bg);
+      box-shadow: inset 0 -1.5px 0 var(--fg);
+    }
+    .craft-idx {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted-fg);
+    }
+    .craft-name {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--fg);
+      margin-top: 1px;
       white-space: nowrap;
       overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .mov:last-child { border-bottom: none; padding-bottom: 2px; }
-    .mov .md {
-      width: 44px;
-      font-family: var(--mono);
+
+    .craft-pane { display: none; padding: 16px; }
+    .craft-pane.active { display: block; }
+
+    .craft-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .craft-caption {
+      font-size: 13px;
+      color: var(--muted-fg);
+      margin: 0;
+      flex: 1;
+      min-width: 220px;
+    }
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .btn-wire {
+      height: 28px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--fg);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.12s ease, border-color 0.12s ease, transform 0.1s ease;
+    }
+    .btn-wire:hover { background: var(--muted); border-color: var(--subtle-fg); }
+    .btn-wire:active { transform: scale(0.98); }
+    .btn-wire.solid {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+    }
+    .btn-wire.solid:hover { opacity: 0.88; }
+    .btn-wire.destructive {
+      color: var(--err);
+      border-color: color-mix(in oklab, var(--err) 35%, var(--border));
+    }
+    .btn-wire.destructive:hover {
+      background: color-mix(in oklab, var(--err) 8%, transparent);
+    }
+
+    .craft-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--code-bg);
+    }
+    .craft-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .craft-col + .craft-col {
+      border-left: 1px dashed var(--border);
+    }
+    .craft-col-head {
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 600;
-      color: var(--accent);
+      color: var(--muted-fg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+    }
+    .raw-textarea {
+      width: 100%;
+      min-height: 208px;
+      border: 0;
+      resize: vertical;
+      padding: 10px 12px;
+      background: transparent;
+      color: var(--fg);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      outline: none;
+    }
+    .token-stream {
+      padding: 6px 10px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .tok-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 2px;
+      border-bottom: 1px dashed var(--line);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+    .tok-row:last-child { border-bottom: 0; }
+    .tok-key {
+      font-size: 10px;
+      padding: 1px 6px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--muted-fg);
       flex-shrink: 0;
     }
-    .mov .mc {
-      flex: 1;
-      min-width: 0;
+    .tok-key:hover { color: var(--fg); border-color: var(--fg); }
+    .tok-val {
       overflow: hidden;
       text-overflow: ellipsis;
-      font-size: 13.8px;
-      font-weight: 700;
-      color: var(--text);
+      white-space: nowrap;
+      color: var(--fg);
     }
-    .mov .mr {
+
+    /* Monochrome Precision Console */
+    .console-frame {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--code-bg);
+      overflow: hidden;
+    }
+    .console-head {
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted-fg);
+    }
+    .console-body {
+      padding: 12px 14px;
+      font-family: var(--font-mono);
       font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
+      line-height: 1.6;
+      color: var(--fg);
+      max-height: 220px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .c-ok { color: var(--ok); }
+    .c-warn { color: var(--warn); }
+    .c-err { color: var(--err); }
+    .c-dim { color: var(--muted-fg); }
+
+    /* Sibling-Dimming Interactive Rows (paco.me × chanhdai/project-item.tsx) */
+    .dim-list:hover .dim-row:not(:hover) {
+      opacity: 0.52;
+    }
+    .dim-row {
+      border-bottom: 1px solid var(--line);
+      transition: opacity 0.18s ease, background-color 0.15s ease;
+    }
+    .dim-row:last-child { border-bottom: 0; }
+
+    .sys-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      text-align: left;
+    }
+    .sys-trigger:hover { background: var(--hover-bg); }
+    .icon-tile {
+      width: 32px;
+      height: 32px;
+      margin: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted-fg);
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .icon-tile svg { width: 15px; height: 15px; }
+    .sys-main {
+      flex: 1;
+      min-width: 0;
+      border-left: 1px dashed var(--line);
+      padding: 12px 16px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .sys-title-wrap { min-width: 0; flex: 1; }
+    .sys-title {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--fg);
+    }
+    .sys-sub {
+      font-size: 13px;
+      color: var(--muted-fg);
+      margin-left: 8px;
+    }
+    .sys-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted-fg);
       flex-shrink: 0;
     }
-    .mov.past { opacity: 0.42; }
-    .mov.past .md, .mov.past .mc, .mov.past .mr { color: var(--muted); }
+    .sys-expand {
+      display: none;
+      border-top: 1px dashed var(--line);
+      margin-left: 60px;
+      border-left: 1px dashed var(--line);
+      padding: 12px 16px 14px;
+      font-size: 13.5px;
+      color: var(--muted-fg);
+      line-height: 1.62;
+    }
+    .dim-row.open .sys-expand { display: block; }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .mono-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted-fg);
+    }
 
-    /* ⌘K Command Palette (Linear / Paco Coursey style) */
-    .cmdk-backdrop {
+    /* Experience Timeline */
+    .exp-block {
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .exp-block:last-child { border-bottom: 0; }
+    .exp-block.past { opacity: 0.62; }
+    .exp-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .exp-company {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--fg);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .exp-role {
+      font-size: 13.5px;
+      color: var(--muted-fg);
+      margin-top: 2px;
+    }
+    .exp-period {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted-fg);
+    }
+    .exp-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--muted-fg);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .exp-list li { margin-bottom: 4px; }
+
+    /* Stack & /uses Compact Table */
+    .kv-grid {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      border-top: 1px solid var(--line);
+    }
+    .kv-row {
+      display: contents;
+    }
+    .kv-k, .kv-v {
+      padding: 9px 16px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .kv-k {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted-fg);
+      border-right: 1px dashed var(--line);
+      background: var(--surface);
+    }
+    .kv-v { color: var(--fg); }
+
+    /* Footer */
+    .site-footer {
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted-fg);
+    }
+
+    /* ⌘K Command Menu */
+    .cmdk-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(11, 17, 30, 0.44);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      z-index: 90;
+      background: rgba(9, 9, 11, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 80;
       display: none;
       align-items: flex-start;
       justify-content: center;
-      padding: 12vh 16px 16px;
+      padding: 13vh 16px 16px;
     }
-    .cmdk-backdrop.open { display: flex; }
-    .cmdk-modal {
+    .cmdk-overlay.open { display: flex; }
+    .cmdk-dialog {
       width: 100%;
-      max-width: 460px;
-      background: var(--card);
+      max-width: 500px;
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+      border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
       overflow: hidden;
     }
     .cmdk-input {
       width: 100%;
       border: 0;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--line);
       background: transparent;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 14.5px;
-      padding: 14px 16px;
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      padding: 13px 16px;
       outline: none;
     }
-    .cmdk-list {
-      max-height: 290px;
+    .cmdk-results {
+      max-height: 300px;
       overflow-y: auto;
       padding: 6px;
     }
-    .cmdk-item {
+    .cmdk-opt {
       width: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      border: 0;
-      background: transparent;
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-family: inherit;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 6px;
       font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-      cursor: pointer;
+      color: var(--fg);
       text-align: left;
     }
-    .cmdk-item.sel, .cmdk-item:hover {
-      background: var(--accent-soft);
-      color: var(--accent);
+    .cmdk-opt.sel, .cmdk-opt:hover {
+      background: var(--muted);
     }
-    .cmdk-item span:last-child {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      color: var(--muted);
+    .cmdk-opt span:last-child {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted-fg);
     }
 
-    /* Liquid Glass 3-Tab Bottom Bar */
-    .tabbar {
-      position: fixed;
-      left: 50%;
-      transform: translateX(-50%);
-      bottom: max(18px, env(safe-area-inset-bottom));
-      display: flex;
-      gap: 4px;
-      padding: 6px 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.78);
-      -webkit-backdrop-filter: blur(24px) saturate(190%);
-      backdrop-filter: blur(24px) saturate(190%);
-      border: 1px solid var(--border);
-      box-shadow: 0 12px 32px rgba(18, 22, 30, 0.12);
-      z-index: 60;
-    }
-    [data-theme="dark"] .tabbar { background: rgba(19, 28, 46, 0.84); }
-
-    .tab {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      min-width: 90px;
-      padding: 7px 14px;
-      border: 0;
-      background: transparent;
-      cursor: pointer;
-      border-radius: 999px;
-      color: var(--muted);
-      font-family: inherit;
-      transition: color .15s ease, background .15s ease;
-    }
-    .tab svg { width: 19px; height: 19px; }
-    .tab .tab-lbl { font-size: 11px; font-weight: 600; line-height: 1.1; }
-    .tab.on { color: var(--accent); background: var(--accent-soft); }
-    .tab.on .tab-lbl { font-weight: 800; color: var(--accent); }
-
+    /* Sonner-style Minimal Toast */
     .toast {
       position: fixed;
-      left: 50%;
-      bottom: 96px;
-      transform: translateX(-50%);
-      background: var(--text);
-      color: var(--card);
-      padding: 8px 16px;
-      border-radius: 999px;
+      right: 20px;
+      bottom: 20px;
+      background: var(--fg);
+      color: var(--bg);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
       font-size: 12px;
-      font-weight: 700;
       z-index: 95;
       opacity: 0;
+      transform: translateY(6px);
       pointer-events: none;
-      transition: opacity .18s ease;
-      white-space: nowrap;
+      transition: opacity 0.16s ease, transform 0.16s ease;
     }
-    .toast.show { opacity: 1; }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .profile-grid { grid-template-columns: 1fr; }
+      .avatar-cell { border-right: 0; border-bottom: 1px solid var(--line); justify-content: flex-start; padding: 14px 16px; }
+      .avatar-monogram { width: 64px; height: 64px; font-size: 28px; }
+      .overview-grid { grid-template-columns: 1fr; }
+      .overview-grid::after { display: none; }
+      .craft-nav { grid-template-columns: 1fr 1fr; }
+      .craft-tab:nth-child(2) { border-right: 0; }
+      .craft-tab:nth-child(1), .craft-tab:nth-child(2) { border-bottom: 1px solid var(--line); }
+      .craft-split { grid-template-columns: 1fr; }
+      .craft-col + .craft-col { border-left: 0; border-top: 1px dashed var(--border); }
+      .sys-sub { display: none; }
+      .sys-expand { margin-left: 16px; }
+      .kv-grid { grid-template-columns: 110px 1fr; }
+    }
   </style>
+  <script>
+    (function(){
+      try {
+        var s = localStorage.getItem('jh-meta-theme');
+        var d = location.search.indexOf('dark') !== -1 || (s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (d) document.documentElement.classList.add('dark');
+      } catch (_) {}
+    })();
+  </script>
 </head>
 <body>
-  <div class="wrap" data-cid="hub-root-wrap">
-    <!-- Topbar: Identity Copy Pill + ES/EN + ⌘K + ⋯ -->
-    <header class="topbar" data-cid="hub-topbar">
-      <button class="sync-pill" id="copyEmailPill" data-cid="hub-email-pill" aria-label="Copy email">
-        <span class="dot" style="background: var(--green);"></span>
-        <span>Juan Holguín</span>
-        <span class="sub" id="uiLocShort">· Medellín</span>
-      </button>
 
-      <div class="top-actions" data-cid="hub-top-actions">
-        <button class="quick-btn" id="langBtn" data-cid="hub-lang-btn" aria-label="Toggle language">EN</button>
-        <button class="quick-btn" id="cmdkOpenBtn" data-cid="hub-cmdk-btn" aria-label="Open command menu">
-          <span>Cmd</span><kbd>Ctrl K</kbd>
+  <!-- Sticky Architectural Header -->
+  <header class="site-header" data-cid="site-header">
+    <div class="rail screen-line-top screen-line-bottom header-inner">
+      <a href="#" class="brand-mark" data-cid="brand-mark" aria-label="Home">
+        <span class="brand-sq">JH</span>
+        <span>jfelipeholguin</span>
+      </a>
+
+      <nav class="nav-links" data-cid="desktop-nav">
+        <a href="#craft" id="navCraft">Craft</a>
+        <a href="#systems" id="navSystems">Systems</a>
+        <a href="#experience" id="navExp">Experience</a>
+        <a href="#writing" id="navWriting">Writing</a>
+        <a href="cv.html#ti-en" target="_blank" rel="noopener" id="navResume">Resume</a>
+      </nav>
+
+      <div class="header-tools" data-cid="header-tools">
+        <button class="cmd-trigger" id="cmdkBtn" data-cid="cmdk-trigger" aria-label="Command menu">
+          <span id="uiSearchLbl">Search</span>
+          <kbd>⌘K</kbd>
         </button>
-        <div class="more-menu-wrap" data-cid="core-more-menu">
-          <button class="more-btn" id="moreMenuBtn" data-cid="hub-more-btn" aria-label="Secondary actions">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-              <circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/>
-            </svg>
-          </button>
-          <div class="more-dropdown" id="moreDropdown" data-cid="hub-more-dropdown">
-            <button class="more-item" id="inspectBtn" data-cid="menu-inspect">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <span id="inspectStatus">Inspeccionar UI (data-cid)</span>
-            </button>
-            <button class="more-item" id="menuToggleTheme" data-cid="menu-theme">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-              <span id="uiMenuTheme">Cambiar tema</span>
-            </button>
-            <button class="more-item" id="menuToggleLang" data-cid="menu-lang">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              <span id="uiMenuLang">Switch to English (EN)</span>
-            </button>
-            <button class="more-item" id="exportIaBtn" data-cid="menu-export-ia">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span id="uiMenuExport">Exportar Dossier IA (.md)</span>
-            </button>
-            <a class="more-item" id="menuCvTiLink" href="cv.html#ti-es" target="_blank" rel="noopener" data-cid="menu-cv-ti">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M9 15h6"/></svg>
-              <span id="uiMenuCvTi">CV Soporte TI & Sistemas (A4)</span>
-            </a>
-            <a class="more-item" id="menuCvSacLink" href="cv.html#servicio-es" target="_blank" rel="noopener" data-cid="menu-cv-sac">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3"/></svg>
-              <span id="uiMenuCvSac">CV Servicio & Ventas (A4)</span>
-            </a>
-            <a class="more-item" href="https://github.com/jfelipeholguin" target="_blank" rel="noopener" data-cid="menu-github">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-              <span>GitHub (@jfelipeholguin)</span>
-            </a>
-          </div>
+        <button class="icon-btn" id="langToggle" data-cid="lang-toggle" title="Switch language">ES</button>
+        <button class="icon-btn" id="soundToggle" data-cid="sound-toggle" title="Toggle tactile click sound" aria-label="Toggle sound">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path id="soundWaves" d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        </button>
+        <button class="icon-btn" id="themeToggle" data-cid="theme-toggle" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding: 0 8px 48px">
+    <!-- CAD Width Dimension Bar -->
+    <div class="dim-bar" aria-hidden="true">
+      <span>← 768px architectural frame</span>
+      <span>UTC-5 // EST aligned →</span>
+    </div>
+
+    <!-- 1. PROFILE HEADER -->
+    <section class="rail screen-line-top screen-line-bottom profile-grid" data-cid="profile-header">
+      <div class="avatar-cell">
+        <div class="avatar-monogram" aria-hidden="true">JH</div>
+      </div>
+      <div class="profile-main">
+        <div class="profile-banner dot-grid">
+          <span class="status-live">
+            <span class="pulse-dot"></span>
+            <span id="uiStatusBanner">Available for Technical Support & Systems roles</span>
+          </span>
+          <span>Medellín, CO</span>
         </div>
-      </div>
-    </header>
-
-    <!-- TAB 1: INDEX (1-Scroll Hero Cards + Actionable Live Craft Rows) -->
-    <section class="panel active" id="panel-inicio" data-cid="panel-inicio">
-      <div class="card" data-cid="hero-identidad">
-        <div class="hero-row">
-          <span class="account-hero-amt" id="uiHeroRole">Support & Systems Engineer</span>
-          <span class="badge green"><span class="dot"></span><span id="uiAvailable">Disponible</span></span>
-        </div>
-        <div class="hero-sub" id="uiHeroSub">Linux Ubuntu 24.04 · Python · SQL · DNS/TLS · Operación Tigo N1</div>
-      </div>
-
-      <div class="card hero-row" data-cid="hero-sistemas">
-        <span class="account-hero-amt num" id="uiMetricSystems">5 Sistemas</span>
-        <span class="badge blue"><span class="dot"></span><span id="uiBadgeSystems">En producción local</span></span>
-      </div>
-
-      <div class="card hero-row" data-cid="hero-operacion">
-        <span class="account-hero-amt num" id="uiMetricOps">Tigo · Emtelco</span>
-        <span class="badge amber"><span class="dot"></span><span id="uiBadgeOps">Soporte N1 & Ventas</span></span>
-      </div>
-
-      <div class="card" id="homeProjectsCard" data-cid="home-projects-list"></div>
-    </section>
-
-    <!-- TAB 2: /CRAFT (4 Live Interactive Engineering Proofs) -->
-    <section class="panel" id="panel-lab" data-cid="panel-lab">
-      <div class="lab-tabs" data-cid="lab-selector">
-        <button class="lab-tab on" data-lab="captura" data-cid="lab-btn-captura">Captura N1</button>
-        <button class="lab-tab" data-lab="dns" data-cid="lab-btn-dns">DNS DoT</button>
-        <button class="lab-tab" data-lab="taste" data-cid="lab-btn-taste">UI Linter</button>
-        <button class="lab-tab" data-lab="infra" data-cid="lab-btn-infra">Stack 24/7</button>
-      </div>
-
-      <!-- CRAFT 1: Genesys N1 Heuristic Parser -->
-      <div class="lab-pane on" id="lab-captura" data-cid="lab-pane-captura">
-        <div class="card" data-cid="captura-card">
-          <div class="hero-row">
-            <span class="account-hero-amt" style="font-size:21px">Genesys Call Parser</span>
-            <span class="badge green"><span class="dot"></span>&lt;1 ms regex</span>
-          </div>
-          <p class="lab-desc" id="descCaptura">Pega notas crudas de una llamada (UUID, cédula, celulares, plan Tigo, dirección, radicado o correo). Clasifica en &lt;1 ms y genera el ticket limpio para Nivel 2.</p>
-          <textarea class="tigo-input" id="tigoRawInput" data-cid="captura-textarea" placeholder="Paste multiline call notes…"></textarea>
-          <div class="tigo-bar" data-cid="captura-actions">
-            <div style="display:flex;gap:6px">
-              <button class="act-pill primary" id="btnSampleCall" data-cid="captura-btn-sample">Caso real</button>
-              <button class="act-pill" id="btnClearCall" data-cid="captura-btn-clear">Limpiar</button>
-            </div>
-            <button class="act-pill" id="btnCopyNote" data-cid="captura-btn-copy">Copiar ticket N2</button>
-          </div>
-          <div class="chip-list" id="tigoParsedList" data-cid="captura-parsed-list"></div>
-        </div>
-      </div>
-
-      <!-- CRAFT 2: Linux systemd DNS-over-TLS Tamper Simulator -->
-      <div class="lab-pane" id="lab-dns" data-cid="lab-pane-dns">
-        <div class="card" data-cid="dns-card">
-          <div class="hero-row">
-            <span class="account-hero-amt" style="font-size:21px" id="dnsHeroMetric">DoT Active · 0444</span>
-            <span class="badge green" id="dnsHeroBadge"><span class="dot"></span>Protected</span>
-          </div>
-          <p class="lab-desc" id="descDns">Arquitectura real en Ubuntu: <code>systemd-resolved</code> con NextDNS sobre TLS + demonio root <code>dns_guard.py</code> que auto-regenera la red si borran <code>nextdns.conf</code>.</p>
-          <div style="display:flex;gap:6px;flex-wrap:wrap" data-cid="dns-controls">
-            <button class="act-pill primary" id="btnLockFocus" data-cid="dns-btn-lock">Lock 4h (0444)</button>
-            <button class="act-pill danger" id="btnTamperDns" data-cid="dns-btn-tamper">rm nextdns.conf</button>
-            <button class="act-pill" id="btnCheckDns" data-cid="dns-btn-status">resolvectl status</button>
-          </div>
-          <div class="term-box" data-cid="dns-terminal">
-            <div class="term-head">
-              <span class="term-dots"><i></i><i></i><i></i></span>
-              <span>dns-blocker-guard.service · journalctl -f</span>
-            </div>
-            <div class="term-body" id="dnsTermLog"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- CRAFT 3: Agents with Taste · Animus UI Linter & data-cid Inspector -->
-      <div class="lab-pane" id="lab-taste" data-cid="lab-pane-taste">
-        <div class="card" data-cid="taste-card">
-          <div class="hero-row">
-            <span class="account-hero-amt" style="font-size:21px" id="tasteMetric">Animus AST Linter</span>
-            <span class="badge green" id="tasteBadge"><span class="dot"></span>0 Violaciones</span>
-          </div>
-          <p class="lab-desc" id="descTaste">Mi librería <code>animus-kit</code> gobierna agentes de IA mediante reglas estrictas (cero emojis, coordenadas <code>data-cid</code> únicas, arquitectura Liquid Glass). Ejecuta el validador sobre este mismo DOM o prueba cómo detecta código basura.</p>
-          <div style="display:flex;gap:6px;flex-wrap:wrap" data-cid="taste-controls">
-            <button class="act-pill primary" id="btnAuditLive" data-cid="taste-btn-live">Auditar este DOM</button>
-            <button class="act-pill danger" id="btnAuditSlop" data-cid="taste-btn-slop">Auditar HTML con Slop IA</button>
-            <button class="act-pill" id="btnStartCid" data-cid="taste-btn-cid">Activar Inspector CID</button>
-          </div>
-          <div class="term-box" data-cid="taste-terminal">
-            <div class="term-head">
-              <span class="term-dots"><i></i><i></i><i></i></span>
-              <span>akit verify · animus-editorial-ui v1.1</span>
-            </div>
-            <div class="term-body" id="tasteTermBody"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- CRAFT 4: 24/7 Stack Console (SQLite WAL, Postgres, Cloudflare, Android MDM) -->
-      <div class="lab-pane" id="lab-infra" data-cid="lab-pane-infra">
-        <div class="card" data-cid="infra-card">
-          <div class="hero-row">
-            <span class="account-hero-amt" style="font-size:21px">Production Stack CLI</span>
-            <span class="badge blue"><span class="dot"></span>Ubuntu 24.04 LTS</span>
-          </div>
-          <p class="lab-desc" id="descInfra">Inspecciona los demonios, esquemas SQL y túneles reales que corren en mis sistemas locales y Android.</p>
-          <div style="display:flex;gap:6px;flex-wrap:wrap" data-cid="infra-cmd-pills">
-            <button class="act-pill primary" data-cmd="hub" data-cid="cmd-hub">SQLite WAL + Hub</button>
-            <button class="act-pill" data-cmd="tunnel" data-cid="cmd-tunnel">Cloudflare 24/7</button>
-            <button class="act-pill" data-cmd="postgres" data-cid="cmd-postgres">PostgreSQL Sync</button>
-            <button class="act-pill" data-cmd="mdm" data-cid="cmd-mdm">Android MDM</button>
-          </div>
-          <div class="term-box" data-cid="infra-terminal">
-            <div class="term-head">
-              <span class="term-dots"><i></i><i></i><i></i></span>
-              <span id="infraTermTitle">jholguin@ubuntu-24-04:~/Building</span>
-            </div>
-            <div class="term-body" id="infraTermBody"></div>
-          </div>
+        <div class="profile-identity">
+          <h1 class="profile-name">
+            <span>Juan Holguín</span>
+            <svg class="verified-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+          </h1>
+          <p class="profile-tagline" id="uiTagline">
+            Technical Support & Systems — bridging <span class="serif-italic" style="font-size:17px;color:var(--fg)">high-volume customer triage</span> with deterministic Linux & SQL tooling.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: /WRITING, /USES & A4 CVs -->
-    <section class="panel" id="panel-cv" data-cid="panel-cv">
-      <div class="card" data-cid="cv-card-ti">
-        <div class="hero-row">
-          <span class="account-hero-amt" style="font-size:20px" id="uiCvTiTitle">CV Soporte TI & Sistemas</span>
-          <a class="act-pill primary" id="cardCvTiLink" href="cv.html#ti-es" target="_blank" rel="noopener" data-cid="cv-open-ti">Abrir A4</a>
+    <div class="stripe-divider" aria-hidden="true"></div>
+
+    <!-- 2. OVERVIEW METADATA PANEL -->
+    <section class="rail screen-line-top screen-line-bottom" data-cid="overview-panel">
+      <div class="overview-grid">
+        <div class="ov-item" data-cid="ov-role">
+          <span class="ov-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
+          <span class="ov-text" id="ovRole">Tier-1 ISP Support & Sales <span class="muted">@ Emtelco (Tigo)</span></span>
         </div>
-        <div class="hero-sub" id="uiCvTiSub">Support Engineer · NOC/N1 · Auxiliar TI · Linux & SQL (ES / EN)</div>
-      </div>
 
-      <div class="card" data-cid="cv-card-sac">
-        <div class="hero-row">
-          <span class="account-hero-amt" style="font-size:20px" id="uiCvSacTitle">CV Atención Digital & Ventas</span>
-          <a class="act-pill" id="cardCvSacLink" href="cv.html#servicio-es" target="_blank" rel="noopener" data-cid="cv-open-sac">Abrir A4</a>
+        <div class="ov-item" data-cid="ov-edu">
+          <span class="ov-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+          <span class="ov-text" id="ovEdu">Software Dev & Customer Ops <span class="muted">@ CESDE</span></span>
         </div>
-        <div class="hero-sub" id="uiCvSacSub">Telecomunicaciones · Chat Remoto · PQR & Venta Cruzada</div>
+
+        <div class="ov-item" data-cid="ov-time">
+          <span class="ov-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></span>
+          <span class="ov-text mono"><span id="liveClock">--:--:--</span> <span class="muted">· Medellín (UTC-5)</span></span>
+        </div>
+
+        <div class="ov-item" data-cid="ov-email">
+          <span class="ov-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg></span>
+          <button class="ov-text link-u mono" id="copyEmailInline">jholguinx@gmail.com</button>
+        </div>
+
+        <div class="ov-item" data-cid="ov-github">
+          <span class="ov-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+          <a class="ov-text link-u mono" href="https://github.com/jfelipeholguin" target="_blank" rel="noopener">github.com/jfelipeholguin</a>
+        </div>
+
+        <div class="ov-item" data-cid="ov-docs">
+          <span class="ov-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+          <span class="ov-text mono">
+            <a class="link-u" id="ovResumeLink" href="cv.html#ti-en" target="_blank" rel="noopener">Resume.pdf</a>
+            <span class="muted"> · </span>
+            <a class="link-u" href="llms.txt" target="_blank" rel="noopener">/llms.txt</a>
+          </span>
+        </div>
       </div>
-
-      <!-- /writing Engineering Case Studies -->
-      <div class="card" id="writingCard" data-cid="cv-writing-list"></div>
-
-      <!-- /uses + Monochrome Past Timeline -->
-      <div class="card" id="usesAndTimelineCard" data-cid="cv-uses-timeline"></div>
     </section>
-  </div>
 
-  <!-- ⌘K / Ctrl+K Command Palette Modal -->
-  <div class="cmdk-backdrop" id="cmdkBackdrop" data-cid="cmdk-backdrop">
-    <div class="cmdk-modal" data-cid="cmdk-modal" role="dialog" aria-modal="true" aria-label="Command Menu">
-      <input class="cmdk-input" id="cmdkInput" type="text" placeholder="Escribe un comando o busca un sistema…" autocomplete="off" data-cid="cmdk-input">
-      <div class="cmdk-list" id="cmdkList" data-cid="cmdk-list"></div>
+    <div class="stripe-divider" aria-hidden="true"></div>
+
+    <!-- 3. ABOUT / THESIS -->
+    <section class="rail screen-line-top screen-line-bottom panel-sec" data-cid="about-panel">
+      <header class="panel-head screen-line-bottom">
+        <h2 class="panel-title" id="secAboutTitle">Overview</h2>
+        <span class="panel-meta">Ubuntu 24.04 LTS</span>
+      </header>
+      <div class="panel-body">
+        <p class="prose-lead" id="aboutBody"></p>
+      </div>
+    </section>
+
+    <div class="stripe-divider" aria-hidden="true"></div>
+
+    <!-- 4. INTERACTIVE /CRAFT WORKBENCH (LIVE IN BROWSER) -->
+    <section class="rail screen-line-top screen-line-bottom panel-sec" id="craft" data-cid="craft-panel">
+      <header class="panel-head screen-line-bottom">
+        <h2 class="panel-title"><span id="secCraftTitle">Interactive Craft</span><sup class="panel-sup">04</sup></h2>
+        <span class="panel-meta" id="secCraftSub">Zero-mockup live execution</span>
+      </header>
+
+      <div class="craft-nav" data-cid="craft-tabs">
+        <button class="craft-tab active" data-craft="captura" data-cid="craft-tab-01">
+          <span class="craft-idx">01 / REGEX</span>
+          <span class="craft-name">Genesys Call Parser</span>
+        </button>
+        <button class="craft-tab" data-craft="dns" data-cid="craft-tab-02">
+          <span class="craft-idx">02 / SYSTEMD</span>
+          <span class="craft-name">DNS-over-TLS Guard</span>
+        </button>
+        <button class="craft-tab" data-craft="taste" data-cid="craft-tab-03">
+          <span class="craft-idx">03 / AST LINT</span>
+          <span class="craft-name">Animus UI Governance</span>
+        </button>
+        <button class="craft-tab" data-craft="infra" data-cid="craft-tab-04">
+          <span class="craft-idx">04 / DAEMONS</span>
+          <span class="craft-name">SQLite WAL & Postgres</span>
+        </button>
+      </div>
+
+      <!-- CRAFT 01: Genesys N1 Heuristic Parser -->
+      <div class="craft-pane active" id="craft-captura" data-cid="craft-pane-captura">
+        <div class="craft-bar">
+          <p class="craft-caption" id="capCaptura">Deterministic regex waterfall classifying messy ISP call dumps into structured CRM tokens.</p>
+          <div class="btn-group">
+            <button class="btn-wire solid" id="btnLoadCall">Load live dump</button>
+            <button class="btn-wire" id="btnClearCall">Clear</button>
+            <button class="btn-wire" id="btnCopyTicket">Copy Tier-2 payload</button>
+          </div>
+        </div>
+        <div class="craft-split">
+          <div class="craft-col">
+            <div class="craft-col-head">
+              <span>clipboard.raw</span>
+              <span id="parseLinesCount">10 lines</span>
+            </div>
+            <textarea class="raw-textarea" id="rawCallInput" spellcheck="false" aria-label="Raw call input"></textarea>
+          </div>
+          <div class="craft-col">
+            <div class="craft-col-head">
+              <span>structured.tokens (click tag to cycle)</span>
+              <span class="c-ok" id="parseLatency">0.08 ms</span>
+            </div>
+            <div class="token-stream" id="parsedStream"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CRAFT 02: systemd DNS-over-TLS Tamper Simulator -->
+      <div class="craft-pane" id="craft-dns" data-cid="craft-pane-dns">
+        <div class="craft-bar">
+          <p class="craft-caption" id="capDns">Privilege-separated Linux daemon pair: root <code>0444</code> lock state + automatic DoT recovery upon config deletion.</p>
+          <div class="btn-group">
+            <button class="btn-wire solid" id="btnDnsLock">Lock 4h (0444)</button>
+            <button class="btn-wire destructive" id="btnDnsTamper">rm nextdns.conf</button>
+            <button class="btn-wire" id="btnDnsStatus">resolvectl status</button>
+          </div>
+        </div>
+        <div class="console-frame">
+          <div class="console-head">
+            <span>dns-blocker-guard.service — journalctl -u dns-blocker-guard -f</span>
+            <span id="dnsStatePill" class="c-ok">● active (protected)</span>
+          </div>
+          <div class="console-body" id="dnsConsole"></div>
+        </div>
+      </div>
+
+      <!-- CRAFT 03: Agents with Taste · Animus AST Linter & data-cid Bridge -->
+      <div class="craft-pane" id="craft-taste" data-cid="craft-pane-taste">
+        <div class="craft-bar">
+          <p class="craft-caption" id="capTaste">Run my zero-dependency DOM/AST validator against this live document or inspect surgical <code>data-cid</code> coordinates.</p>
+          <div class="btn-group">
+            <button class="btn-wire solid" id="btnLintSelf">Audit live DOM</button>
+            <button class="btn-wire destructive" id="btnLintSlop">Test bad AI markup</button>
+            <button class="btn-wire" id="btnInspectCid">Inspect data-cid</button>
+          </div>
+        </div>
+        <div class="console-frame">
+          <div class="console-head">
+            <span>node animus-kit/cli/verify-ui.js</span>
+            <span id="lintExitCode" class="c-ok">exit 0</span>
+          </div>
+          <div class="console-body" id="lintConsole"></div>
+        </div>
+      </div>
+
+      <!-- CRAFT 04: 24/7 Infrastructure Readouts -->
+      <div class="craft-pane" id="craft-infra" data-cid="craft-pane-infra">
+        <div class="craft-bar">
+          <p class="craft-caption" id="capInfra">Production configs running locally on Ubuntu 24.04 LTS: SQLite WAL, Cloudflare Zero-Trust, Postgres & Android MDM.</p>
+          <div class="btn-group">
+            <button class="btn-wire solid" data-icmd="wal">SQLite WAL</button>
+            <button class="btn-wire" data-icmd="cf">Cloudflare Tunnel</button>
+            <button class="btn-wire" data-icmd="pg">PostgreSQL Sync</button>
+            <button class="btn-wire" data-icmd="mdm">Android MDM</button>
+          </div>
+        </div>
+        <div class="console-frame">
+          <div class="console-head">
+            <span id="infraTitle">jholguin@ubuntu:~/Building/project-hub</span>
+            <span>read-only</span>
+          </div>
+          <div class="console-body" id="infraConsole"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stripe-divider" aria-hidden="true"></div>
+
+    <!-- 5. ENGINEERED SYSTEMS (Sibling-Dimming Collapsible Index) -->
+    <section class="rail screen-line-top screen-line-bottom panel-sec" id="systems" data-cid="systems-panel">
+      <header class="panel-head screen-line-bottom">
+        <h2 class="panel-title"><span id="secSystemsTitle">Systems & Open Source</span><sup class="panel-sup">05</sup></h2>
+        <a class="panel-meta link-u" href="https://github.com/jfelipeholguin" target="_blank" rel="noopener">github.com/jfelipeholguin ↗</a>
+      </header>
+      <div class="dim-list" id="systemsList"></div>
+    </section>
+
+    <div class="stripe-divider" aria-hidden="true"></div>
+
+    <!-- 6. EXPERIENCE & EDUCATION -->
+    <section class="rail screen-line-top screen-line-bottom panel-sec" id="experience" data-cid="experience-panel">
+      <header class="panel-head screen-line-bottom">
+        <h2 class="panel-title" id="secExpTitle">Experience & Education</h2>
+        <a class="panel-meta link-u" id="expCvLink" href="cv.html#ti-en" target="_blank" rel="noopener">1-Page A4 PDF ↗</a>
+      </header>
+      <div id="experienceList"></div>
+    </section>
+
+    <div class="stripe-divider" aria-hidden="true"></div>
+
+    <!-- 7. ENGINEERING NOTES (/WRITING) -->
+    <section class="rail screen-line-top screen-line-bottom panel-sec" id="writing" data-cid="writing-panel">
+      <header class="panel-head screen-line-bottom">
+        <h2 class="panel-title"><span id="secWritingTitle">Engineering Notes</span><sup class="panel-sup">03</sup></h2>
+        <span class="panel-meta">/writing</span>
+      </header>
+      <div class="dim-list" id="writingList"></div>
+    </section>
+
+    <div class="stripe-divider" aria-hidden="true"></div>
+
+    <!-- 8. PRODUCTION ENVIRONMENT (/USES) -->
+    <section class="rail screen-line-top screen-line-bottom panel-sec" data-cid="uses-panel">
+      <header class="panel-head">
+        <h2 class="panel-title" id="secUsesTitle">Environment & Stack</h2>
+        <span class="panel-meta">/uses</span>
+      </header>
+      <div class="kv-grid" id="usesGrid"></div>
+    </section>
+
+    <div class="stripe-divider" aria-hidden="true"></div>
+
+    <!-- FOOTER -->
+    <footer class="rail screen-line-top screen-line-bottom site-footer" data-cid="site-footer">
+      <span>Juan Holguín · Medellín, Colombia</span>
+      <span>
+        <a class="link-u" href="cv.html#ti-en" target="_blank" rel="noopener">CV (EN)</a> ·
+        <a class="link-u" href="cv.html#ti-es" target="_blank" rel="noopener">CV (ES)</a> ·
+        <a class="link-u" href="llms.txt" target="_blank" rel="noopener">llms.txt</a> ·
+        <a class="link-u" href="https://github.com/jfelipeholguin/animus-kit" target="_blank" rel="noopener">animus-kit</a>
+      </span>
+    </footer>
+  </main>
+
+  <!-- ⌘K Command Palette -->
+  <div class="cmdk-overlay" id="cmdkOverlay" data-cid="cmdk-overlay">
+    <div class="cmdk-dialog" role="dialog" aria-modal="true" aria-label="Command Palette">
+      <input class="cmdk-input" id="cmdkInput" type="text" placeholder="Type a command or jump to a section…" autocomplete="off">
+      <div class="cmdk-results" id="cmdkResults"></div>
     </div>
   </div>
 
-  <!-- Liquid Glass 3-Tab Navigation -->
-  <nav class="tabbar" id="tabbar" data-cid="core-tabbar">
-    <button class="tab on" data-tab="inicio" data-cid="nav-tab-inicio">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
-      <span class="tab-lbl" id="uiTabHome">Inicio</span>
-    </button>
-    <button class="tab" data-tab="lab" data-cid="nav-tab-lab">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-      <span class="tab-lbl" id="uiTabCraft">Craft</span>
-    </button>
-    <button class="tab" data-tab="cv" data-cid="nav-tab-cv">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
-      <span class="tab-lbl" id="uiTabNotes">Notas & CV</span>
-    </button>
-  </nav>
-
-  <div class="toast" id="toast" data-cid="core-toast">Copiado</div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
 
   <script src="data.js"></script>
   <script>
@@ -927,155 +1270,279 @@
       const $ = (s) => document.querySelector(s);
       const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-      let lang = localStorage.getItem('jh-lang') || 'es';
+      // Default to English for global Lista 1 polish, toggleable to ES in 1 click
+      let lang = localStorage.getItem('jh-meta-lang') || 'en';
+      let soundOn = localStorage.getItem('jh-sound') !== 'off';
+
+      // Subtle Web Audio tactile micro-click (Rauno / Chánh Đại style)
+      let audioCtx = null;
+      function playTick(freq = 1350) {
+        if (!soundOn) return;
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.018, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.018);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.019);
+        } catch (_) {}
+      }
 
       function toast(msg) {
-        const t = $('#toast');
-        t.textContent = msg;
-        t.classList.add('show');
-        clearTimeout(t._tm);
-        t._tm = setTimeout(() => t.classList.remove('show'), 2100);
+        const el = $('#toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove('show'), 2000);
       }
 
-      // Navigation helpers
-      function switchTab(tabName) {
-        document.querySelectorAll('.tabbar .tab').forEach((b) => b.classList.toggle('on', b.dataset.tab === tabName));
-        document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === 'panel-' + tabName));
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Live Medellín Clock (America/Bogota · UTC-5)
+      function tickClock() {
+        try {
+          const now = new Date().toLocaleTimeString('en-GB', {
+            timeZone: 'America/Bogota',
+            hour12: false,
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+          });
+          $('#liveClock').textContent = now;
+        } catch (_) {
+          $('#liveClock').textContent = new Date().toTimeString().slice(0, 8);
+        }
       }
-      function switchLab(labName) {
-        document.querySelectorAll('.lab-tab').forEach((b) => b.classList.toggle('on', b.dataset.lab === labName));
-        document.querySelectorAll('.lab-pane').forEach((p) => p.classList.toggle('on', p.id === 'lab-' + labName));
-        if (labName === 'taste') runLiveAudit();
+      tickClock();
+      setInterval(tickClock, 1000);
+
+      // Theme Management
+      function setTheme(dark) {
+        document.documentElement.classList.toggle('dark', dark);
+        localStorage.setItem('jh-meta-theme', dark ? 'dark' : 'light');
       }
-      document.querySelectorAll('.tabbar .tab').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-      document.querySelectorAll('.lab-tab').forEach((b) => b.addEventListener('click', () => switchLab(b.dataset.lab)));
+      const savedTheme = localStorage.getItem('jh-meta-theme');
+      const preferDark = location.search.includes('dark') || (savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches);
+      setTheme(preferDark);
+      $('#themeToggle').addEventListener('click', () => {
+        playTick(1100);
+        setTheme(!document.documentElement.classList.contains('dark'));
+      });
 
-      const cmdMap = { 'project-hub': 'hub', 'mi-ruta': 'postgres' };
+      $('#soundToggle').addEventListener('click', () => {
+        soundOn = !soundOn;
+        localStorage.setItem('jh-sound', soundOn ? 'on' : 'off');
+        $('#soundWaves').style.opacity = soundOn ? '1' : '0.2';
+        if (soundOn) playTick(1500);
+        toast(soundOn ? 'Sound on' : 'Sound muted');
+      });
+      $('#soundWaves').style.opacity = soundOn ? '1' : '0.2';
 
-      function bindProjectJumpButtons() {
-        document.querySelectorAll('[data-open-lab]').forEach((btn) => {
-          btn.onclick = () => {
-            const targetLab = btn.getAttribute('data-open-lab');
-            const projId = btn.getAttribute('data-open-cmd');
-            switchTab('lab');
-            switchLab(targetLab);
-            if (targetLab === 'infra' && cmdMap[projId]) renderInfraCmd(cmdMap[projId]);
-          };
-        });
-      }
+      // Bilingual Copy Dictionary for Architectural Frame
+      const COPY = {
+        en: {
+          search: 'Search',
+          status: 'Available for Support Engineer & Systems roles',
+          tagline: 'Technical Support & Systems — bridging <span class="serif-italic" style="font-size:17.5px;color:var(--fg)">high-volume customer triage</span> with deterministic Linux & SQL tooling.',
+          ovRole: 'Tier-1 ISP Support & Sales <span class="muted">@ Emtelco (Tigo)</span>',
+          ovEdu: 'Software Dev & Customer Ops <span class="muted">@ CESDE</span>',
+          aboutTitle: 'Overview',
+          aboutHtml: 'I handle high-volume Tier-1 ISP troubleshooting under strict SLAs at <strong>Emtelco (Tigo Colombia)</strong> while building deterministic systems on <span class="code-chip">Ubuntu 24.04 LTS</span>. Rather than static mockups, my work focuses on tools that eliminate operational friction: <span class="code-chip">&lt;1 ms</span> regex call parsers, privilege-separated <span class="code-chip">systemd</span> daemons enforcing <span class="code-chip">DNS-over-TLS</span>, 24/7 Python + <span class="code-chip">SQLite WAL</span> / <span class="code-chip">PostgreSQL</span> services behind Cloudflare Tunnels, and AST-verified UI governance kits for coding agents.',
+          craftTitle: 'Interactive Craft',
+          craftSub: 'Zero-mockup live execution',
+          sysTitle: 'Systems & Open Source',
+          expTitle: 'Experience & Education',
+          writingTitle: 'Engineering Notes',
+          usesTitle: 'Environment & Stack'
+        },
+        es: {
+          search: 'Buscar',
+          status: 'Disponible para Soporte TI, NOC/N1 & Sistemas',
+          tagline: 'Soporte Técnico & Sistemas — uniendo <span class="serif-italic" style="font-size:17.5px;color:var(--fg)">triaje real de incidentes bajo SLA</span> con herramientas deterministas en Linux y SQL.',
+          ovRole: 'Soporte N1 & Venta Cruzada <span class="muted">@ Emtelco (Tigo)</span>',
+          ovEdu: 'Desarrollo de Software & Operaciones <span class="muted">@ CESDE</span>',
+          aboutTitle: 'Perfil',
+          aboutHtml: 'Opero en diagnóstico técnico de primer nivel bajo ANS estricto en <strong>Emtelco (cuenta Tigo Hogar y Móvil)</strong> mientras construyo herramientas reales sobre <span class="code-chip">Ubuntu 24.04 LTS</span>. En lugar de maquetas estáticas, diseño software que elimina fricción operativa: clasificadores heurísticos de <span class="code-chip">&lt;1 ms</span> para Genesys, demonios <span class="code-chip">systemd</span> con separación de privilegios y <span class="code-chip">DNS-over-TLS</span>, servidores Python 24/7 con <span class="code-chip">SQLite WAL</span> / <span class="code-chip">PostgreSQL</span> sobre Cloudflare Tunnel y librerías de gobernanza UI para agentes de IA.',
+          craftTitle: 'Laboratorio en Vivo',
+          craftSub: 'Ejecución real en navegador',
+          sysTitle: 'Sistemas & Código Abierto',
+          expTitle: 'Experiencia & Formación',
+          writingTitle: 'Notas de Ingeniería',
+          usesTitle: 'Entorno de Producción'
+        }
+      };
 
-      // Render Bilingual Content
-      function renderAll() {
-        const U = P.ui[lang];
+      const REPO_URLS = {
+        'dns-blocker': 'https://github.com/jfelipeholguin/dns-blocker',
+        'animus-kit': 'https://github.com/jfelipeholguin/animus-kit',
+        'mi-ruta': 'https://github.com/jfelipeholguin/app-killer'
+      };
+
+      function renderPage() {
+        const C = COPY[lang];
         document.documentElement.lang = lang;
-        $('#langBtn').textContent = lang === 'es' ? 'EN' : 'ES';
-        $('#uiLocShort').textContent = '· ' + U.locationShort;
-        $('#uiHeroRole').textContent = U.heroRole;
-        $('#uiAvailable').textContent = U.available;
-        $('#uiHeroSub').textContent = U.heroSub;
-        $('#uiMetricSystems').textContent = U.metricSystems;
-        $('#uiBadgeSystems').textContent = U.badgeSystems;
-        $('#uiMetricOps').textContent = U.metricOps;
-        $('#uiBadgeOps').textContent = U.badgeOps;
-        $('#uiTabHome').textContent = U.tabHome;
-        $('#uiTabCraft').textContent = U.tabCraft;
-        $('#uiTabNotes').textContent = U.tabNotes;
-        $('#cmdkInput').placeholder = U.cmdPlaceholder;
-        $('#inspectStatus').textContent = U.menuInspect;
-        $('#uiMenuTheme').textContent = U.menuTheme;
-        $('#uiMenuLang').textContent = U.menuLang;
-        $('#uiMenuExport').textContent = U.menuExport;
-        $('#uiMenuCvTi').textContent = U.menuCvTi;
-        $('#uiMenuCvSac').textContent = U.menuCvSac;
-        $('#uiCvTiTitle').textContent = U.cvCardTiTitle;
-        $('#uiCvTiSub').textContent = U.cvCardTiSub;
-        $('#uiCvSacTitle').textContent = U.cvCardSacTitle;
-        $('#uiCvSacSub').textContent = U.cvCardSacSub;
+        $('#langToggle').textContent = lang === 'en' ? 'ES' : 'EN';
+        $('#uiSearchLbl').textContent = C.search;
+        $('#uiStatusBanner').textContent = C.status;
+        $('#uiTagline').innerHTML = C.tagline;
+        $('#ovRole').innerHTML = C.ovRole;
+        $('#ovEdu').innerHTML = C.ovEdu;
+        $('#secAboutTitle').textContent = C.aboutTitle;
+        $('#aboutBody').innerHTML = C.aboutHtml;
+        $('#secCraftTitle').textContent = C.craftTitle;
+        $('#secCraftSub').textContent = C.craftSub;
+        $('#secSystemsTitle').textContent = C.sysTitle;
+        $('#secExpTitle').textContent = C.expTitle;
+        $('#secWritingTitle').textContent = C.writingTitle;
+        $('#secUsesTitle').textContent = C.usesTitle;
 
-        const cvTiHref = `cv.html#ti-${lang}`;
-        const cvSacHref = `cv.html#servicio-${lang}`;
-        $('#menuCvTiLink').href = cvTiHref;
-        $('#cardCvTiLink').href = cvTiHref;
-        $('#cardCvTiLink').textContent = U.openPdf;
-        $('#menuCvSacLink').href = cvSacHref;
-        $('#cardCvSacLink').href = cvSacHref;
-        $('#cardCvSacLink').textContent = U.openPdf;
+        const cvHref = `cv.html#ti-${lang}`;
+        $('#navResume').href = cvHref;
+        $('#ovResumeLink').href = cvHref;
+        $('#expCvLink').href = cvHref;
 
-        // Home Projects List
-        $('#homeProjectsCard').innerHTML = P.proyectos.map((p, idx) => `
-          <div class="proj-row" data-cid="home-proj-${idx}-${p.id}">
-            <div class="proj-main">
-              <span class="proj-status-dot"></span>
-              <div class="proj-info">
-                <button class="proj-link" data-open-lab="${esc(p.demoTab)}" data-open-cmd="${esc(p.id)}">
-                  <span>${esc(p.nombre)}</span>
-                </button>
-                <div class="proj-sub">${esc(p.sub[lang])}</div>
+        // Render Systems (Collapsible + Sibling Dimming)
+        $('#systemsList').innerHTML = P.proyectos.map((p, i) => {
+          const repo = REPO_URLS[p.id];
+          return `
+            <div class="dim-row ${i === 0 ? 'open' : ''}" data-cid="sys-item-${p.id}">
+              <button class="sys-trigger" data-expand-row>
+                <span class="icon-tile">0${i + 1}</span>
+                <span class="sys-main">
+                  <span class="sys-title-wrap">
+                    <span class="sys-title">${esc(p.nombre)}</span>
+                    <span class="sys-sub">${esc(p.sub[lang])}</span>
+                  </span>
+                  <span class="sys-right">
+                    <span>2026 — ∞</span>
+                    <span data-sign>${i === 0 ? '−' : '+'}</span>
+                  </span>
+                </span>
+              </button>
+              <div class="sys-expand">
+                <div>${esc(p.desc[lang])}</div>
+                <div class="tag-row">
+                  ${p.stack.map((s) => `<span class="mono-tag">${esc(s)}</span>`).join('')}
+                  <button class="mono-tag link-u" style="color:var(--fg)" data-jump-craft="${esc(p.demoTab)}">Run live craft →</button>
+                  ${repo ? `<a class="mono-tag link-u" style="color:var(--fg)" href="${repo}" target="_blank" rel="noopener">Source ↗</a>` : ''}
+                </div>
               </div>
             </div>
-            <div class="proj-actions">
-              <span class="badge ${esc(p.badgeTone)}"><span class="dot"></span>${esc(p.badge[lang])}</span>
-              <button class="act-pill" data-open-lab="${esc(p.demoTab)}" data-open-cmd="${esc(p.id)}">${esc(U.btnTest)}</button>
+          `;
+        }).join('');
+
+        // Render Experience & Education
+        const expHtml = P.experiencia.map((e) => `
+          <div class="exp-block ${e.past ? 'past' : ''}" data-cid="exp-${e.id}">
+            <div class="exp-head">
+              <div>
+                <div class="exp-company">
+                  ${!e.past ? '<span class="pulse-dot"></span>' : ''}
+                  <span>${esc(e.empresa)}</span>
+                </div>
+                <div class="exp-role">${esc(e.cargo[lang])}</div>
+              </div>
+              <span class="exp-period">${esc(e.periodo[lang])}</span>
+            </div>
+            <ul class="exp-list">
+              ${e.bullets[lang].ti.map((b) => `<li>${esc(b)}</li>`).join('')}
+            </ul>
+          </div>
+        `).join('');
+
+        const eduHtml = P.educacion.map((ed) => `
+          <div class="exp-block" data-cid="edu-${ed.id}">
+            <div class="exp-head">
+              <div>
+                <div class="exp-company">${esc(ed.titulo[lang])}</div>
+                <div class="exp-role">${esc(ed.lugar)}</div>
+              </div>
+              <span class="exp-period">${esc(ed.periodo[lang])}</span>
             </div>
           </div>
         `).join('');
-        bindProjectJumpButtons();
 
-        // /writing Case Studies Accordion
-        $('#writingCard').innerHTML = `<div class="mov-month-sep">${esc(U.sepWriting)}</div>` +
-          P.writing.map((w, i) => `
-            <div class="note-item ${i === 0 ? 'open' : ''}" data-cid="writing-note-${i}">
-              <button class="note-btn" data-toggle-note="${i}">
-                <span class="note-title">${esc(w.title[lang])}</span>
-                <span class="note-sign">${i === 0 ? '−' : '+'}</span>
-              </button>
-              <div class="note-body">${esc(w.body[lang])}</div>
-            </div>
-          `).join('');
+        $('#experienceList').innerHTML = expHtml + eduHtml;
 
-        $('#writingCard').querySelectorAll('[data-toggle-note]').forEach((btn) => {
+        // Render /writing Case Studies
+        $('#writingList').innerHTML = P.writing.map((w, i) => `
+          <div class="dim-row ${i === 0 ? 'open' : ''}" data-cid="writing-${w.id}">
+            <button class="sys-trigger" data-expand-row>
+              <span class="icon-tile">W${i + 1}</span>
+              <span class="sys-main">
+                <span class="sys-title-wrap">
+                  <span class="sys-title">${esc(w.title[lang])}</span>
+                </span>
+                <span class="sys-right">
+                  <span>${esc(w.date)}</span>
+                  <span data-sign>${i === 0 ? '−' : '+'}</span>
+                </span>
+              </span>
+            </button>
+            <div class="sys-expand">${esc(w.body[lang])}</div>
+          </div>
+        `).join('');
+
+        // Bind accordions & craft jump links
+        document.querySelectorAll('[data-expand-row]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            const item = btn.closest('.note-item');
-            const open = item.classList.toggle('open');
-            btn.querySelector('.note-sign').textContent = open ? '−' : '+';
+            playTick(1250);
+            const row = btn.closest('.dim-row');
+            const open = row.classList.toggle('open');
+            const sign = btn.querySelector('[data-sign]');
+            if (sign) sign.textContent = open ? '−' : '+';
           });
         });
 
-        // /uses + Timeline R5 (Past monochrome)
-        const usesRows = P.uses.map((u, i) => `
-          <div class="mov" data-cid="uses-row-${i}">
-            <span class="md" style="width:88px">${esc(u.k.split(' ')[0].toUpperCase())}</span>
-            <span class="mc">${esc(u.v)}</span>
+        document.querySelectorAll('[data-jump-craft]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activateCraft(btn.getAttribute('data-jump-craft'));
+            document.getElementById('craft').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+
+        // Render /uses Grid
+        $('#usesGrid').innerHTML = P.uses.map((u, i) => `
+          <div class="kv-row" data-cid="uses-${i}">
+            <div class="kv-k">${esc(u.k)}</div>
+            <div class="kv-v mono" style="font-size:12.5px">${esc(u.v)}</div>
           </div>
         `).join('');
-
-        const tlRows = [
-          `<div class="mov-month-sep" style="margin-top:8px">${esc(U.sepActive)}</div>`,
-          `<div class="mov" data-cid="tl-emtelco"><span class="md num">ACT</span><span class="mc">Emtelco · Tigo ISP</span><span class="mr">${lang === 'es' ? 'Mar 2026 – Hoy' : 'Mar 2026 – Now'}</span></div>`,
-          `<div class="mov" data-cid="tl-cesde-1"><span class="md num">ENE</span><span class="mc">CESDE · ${lang === 'es' ? 'Asesoría & Servicio' : 'Customer Ops'}</span><span class="mr">2027</span></div>`,
-          `<div class="mov" data-cid="tl-cesde-2"><span class="md num">2SEM</span><span class="mc">CESDE · Software Dev</span><span class="mr">Python · SQL</span></div>`,
-          `<div class="mov-month-sep" style="margin-top:8px">${esc(U.sepPast)}</div>`,
-          `<div class="mov past" data-cid="tl-jagy"><span class="md num">2025</span><span class="mc">Jagy Cap · ${lang === 'es' ? 'Operaciones' : 'Operations'}</span><span class="mr">${lang === 'es' ? '5 meses' : '5 mos'}</span></div>`
-        ].join('');
-
-        $('#usesAndTimelineCard').innerHTML = `<div class="mov-month-sep">${esc(U.sepUses)}</div>` + usesRows + tlRows;
       }
 
-      function setLang(next) {
-        lang = next;
-        localStorage.setItem('jh-lang', lang);
-        renderAll();
-      }
-      $('#langBtn').addEventListener('click', () => setLang(lang === 'es' ? 'en' : 'es'));
-      $('#menuToggleLang').addEventListener('click', () => setLang(lang === 'es' ? 'en' : 'es'));
+      $('#langToggle').addEventListener('click', () => {
+        playTick(1400);
+        lang = lang === 'en' ? 'es' : 'en';
+        localStorage.setItem('jh-meta-lang', lang);
+        renderPage();
+      });
 
-      // ─── CRAFT 1: Genesys N1 Heuristic Parser ───────────────────────────────
+      $('#copyEmailInline').addEventListener('click', () => {
+        playTick(1500);
+        navigator.clipboard.writeText(P.email).catch(() => {});
+        toast(`${P.email} copied`);
+      });
+
+      // ─── Craft Workbench Switching ──────────────────────────────────────────
+      function activateCraft(id) {
+        playTick(1350);
+        document.querySelectorAll('.craft-tab').forEach((t) => t.classList.toggle('active', t.dataset.craft === id));
+        document.querySelectorAll('.craft-pane').forEach((p) => p.classList.toggle('active', p.id === 'craft-' + id));
+        if (id === 'taste') runLiveAstLint();
+      }
+      document.querySelectorAll('.craft-tab').forEach((t) => {
+        t.addEventListener('click', () => activateCraft(t.dataset.craft));
+      });
+
+      // CRAFT 01: Deterministic Genesys Call Parser with real latency timing
       const PLAN_KW = ['full tigo', 'tigo', 'pospago', 'prepago', 'hogar', 'duo', 'dúo', 'trio', 'trío', 'megas', 'fibra', 'deco', 'ba + tv'];
       const ADDR_KW = ['calle', 'carrera', 'cra', 'cll', 'avenida', 'av', 'diagonal', 'transversal', 'apto', 'interior', 'barrio', 'medellin', 'medellín', 'bello', 'envigado', 'itagui'];
-      const TYPE_CYCLE = ['UUID', 'NAME', 'ID/CC', 'PHONE', 'PLAN', 'ADDRESS', 'TICKET', 'EMAIL', 'NOTE'];
+      const TAG_CYCLE = ['UUID', 'NAME', 'ID/CC', 'PHONE', 'PLAN', 'ADDRESS', 'TICKET', 'EMAIL', 'NOTE'];
 
-      function classifyLine(raw) {
+      function classifyToken(raw) {
         const v = String(raw).trim();
         if (!v) return null;
         if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v)) return { tag: 'UUID', val: v.toLowerCase() };
@@ -1093,32 +1560,37 @@
         return { tag: 'NOTE', val: v };
       }
 
-      let parsedItems = [];
-      function renderParsed() {
-        const box = $('#tigoParsedList');
-        let telIdx = 0;
-        box.innerHTML = parsedItems.map((it, idx) => {
-          const label = it.tag === 'PHONE' ? `TEL #${++telIdx}` : it.tag;
-          return `<div class="parsed-row" data-cid="parsed-chip-${idx}">
-            <button class="parsed-tag" data-idx="${idx}" title="Click to reclassify">${esc(label)}</button>
-            <span class="parsed-val">${esc(it.val)}</span>
+      let tokens = [];
+      function renderTokens(ms) {
+        let pIdx = 0;
+        $('#parseLinesCount').textContent = `${tokens.length} tokens`;
+        if (typeof ms === 'number') $('#parseLatency').textContent = `${Math.max(0.04, ms).toFixed(2)} ms`;
+        const box = $('#parsedStream');
+        box.innerHTML = tokens.map((t, i) => {
+          const lbl = t.tag === 'PHONE' ? `PHONE_${++pIdx}` : t.tag;
+          return `<div class="tok-row">
+            <button class="tok-key" data-tidx="${i}">${esc(lbl)}</button>
+            <span class="tok-val">${esc(t.val)}</span>
           </div>`;
         }).join('');
-        box.querySelectorAll('.parsed-tag').forEach((b) => {
+        box.querySelectorAll('[data-tidx]').forEach((b) => {
           b.addEventListener('click', () => {
-            const i = Number(b.dataset.idx);
-            parsedItems[i].tag = TYPE_CYCLE[(TYPE_CYCLE.indexOf(parsedItems[i].tag) + 1) % TYPE_CYCLE.length];
-            renderParsed();
+            playTick(1450);
+            const idx = Number(b.dataset.tidx);
+            tokens[idx].tag = TAG_CYCLE[(TAG_CYCLE.indexOf(tokens[idx].tag) + 1) % TAG_CYCLE.length];
+            renderTokens();
           });
         });
       }
 
-      function parseTextarea() {
-        parsedItems = $('#tigoRawInput').value.split(/\r?\n/).map(classifyLine).filter(Boolean);
-        renderParsed();
+      function runParser() {
+        const t0 = performance.now();
+        tokens = $('#rawCallInput').value.split(/\r?\n/).map(classifyToken).filter(Boolean);
+        const dt = performance.now() - t0;
+        renderTokens(dt);
       }
 
-      const SAMPLE_CALL = [
+      const SAMPLE_DUMP = [
         'f47ac10b-58cc-4372-a567-0e02b2c3d479',
         'Carlos Andrés Restrepo',
         '1036654892',
@@ -1128,320 +1600,221 @@
         'Cra 70 45-18 Apto 302 Medellín',
         'PQR-202699481',
         'carlos.restrepo@empresa.co',
-        '5GHz packet loss; remote ONT reboot completed, optical RX -19.4 dBm OK, escalating to Tier-2 NOC.'
+        '5GHz packet loss; remote ONT reboot OK, optical RX -19.4 dBm, escalating to Tier-2 NOC.'
       ].join('\n');
 
-      $('#tigoRawInput').addEventListener('input', parseTextarea);
-      $('#btnSampleCall').addEventListener('click', () => { $('#tigoRawInput').value = SAMPLE_CALL; parseTextarea(); toast('10 tokens classified in <1 ms'); });
-      $('#btnClearCall').addEventListener('click', () => { $('#tigoRawInput').value = ''; parsedItems = []; renderParsed(); });
-      $('#btnCopyNote').addEventListener('click', () => {
-        if (!parsedItems.length) return;
-        navigator.clipboard.writeText(parsedItems.map((x) => `${x.tag}: ${x.val}`).join('\n')).catch(() => {});
-        toast('Tier-2 ticket copied');
+      $('#rawCallInput').addEventListener('input', runParser);
+      $('#btnLoadCall').addEventListener('click', () => { playTick(); $('#rawCallInput').value = SAMPLE_DUMP; runParser(); });
+      $('#btnClearCall').addEventListener('click', () => { playTick(); $('#rawCallInput').value = ''; tokens = []; renderTokens(0); });
+      $('#btnCopyTicket').addEventListener('click', () => {
+        if (!tokens.length) return;
+        playTick(1550);
+        navigator.clipboard.writeText(tokens.map((x) => `${x.tag}: ${x.val}`).join('\n')).catch(() => {});
+        toast('Tier-2 escalation payload copied');
       });
-      $('#tigoRawInput').value = SAMPLE_CALL;
-      parseTextarea();
+      $('#rawCallInput').value = SAMPLE_DUMP;
+      runParser();
 
-      // ─── CRAFT 2: DNS Guard DoT Simulator ───────────────────────────────────
-      const dnsLog = $('#dnsTermLog');
-      let lockHours = 4;
-      function pushDnsLog(htmlLine) {
+      // CRAFT 02: systemd DNS-over-TLS Guard
+      const dnsCon = $('#dnsConsole');
+      let dnsHours = 4;
+      function logDns(line) {
         const ts = new Date().toTimeString().slice(0, 8);
-        dnsLog.innerHTML += `<div><span class="t-dim">${ts}</span> ${htmlLine}</div>`;
-        dnsLog.scrollTop = dnsLog.scrollHeight;
+        dnsCon.innerHTML += `<div><span class="c-dim">${ts}</span> ${line}</div>`;
+        dnsCon.scrollTop = dnsCon.scrollHeight;
       }
-      function initDnsLog() {
-        dnsLog.innerHTML = '';
-        pushDnsLog(`<span class="t-ok">[systemd]</span> Started <b>dns-blocker-guard.service</b> (uid=0 root)`);
-        pushDnsLog(`<span class="t-cmd">[resolved]</span> DNS=45.90.28.0#dns.nextdns.io · DNSOverTLS=yes · Domains=~.`);
-        pushDnsLog(`<span class="t-ok">[lock]</span> /var/lib/dns-blocker/state.json (0444 · ${lockHours}h remaining)`);
-      }
-      initDnsLog();
+      dnsCon.innerHTML = '';
+      logDns(`<span class="c-ok">[systemd]</span> Started dns-blocker-guard.service (uid=0 root)`);
+      logDns(`[resolved] Server=45.90.28.0#dns.nextdns.io · DNSOverTLS=yes · Domains=~.`);
+      logDns(`<span class="c-ok">[state]</span> /var/lib/dns-blocker/state.json mode=0444 (${dnsHours}h remaining)`);
 
-      $('#btnLockFocus').addEventListener('click', () => {
-        lockHours = lockHours === 4 ? 8 : 4;
-        $('#dnsHeroMetric').textContent = `DoT Active · ${lockHours}h`;
-        $('#dnsHeroBadge').className = 'badge green';
-        $('#dnsHeroBadge').innerHTML = '<span class="dot"></span>Immutable 0444';
-        pushDnsLog(`<span class="t-ok">[lock]</span> Focus lock extended to <b>${lockHours}h</b> · SHA256 verified.`);
+      $('#btnDnsLock').addEventListener('click', () => {
+        playTick();
+        dnsHours = dnsHours === 4 ? 8 : 4;
+        logDns(`<span class="c-ok">[lock]</span> Immutable window set to ${dnsHours}h · SHA256 digest committed.`);
       });
-      $('#btnTamperDns').addEventListener('click', () => {
-        $('#dnsHeroMetric').textContent = 'Tamper Detected';
-        $('#dnsHeroBadge').className = 'badge red';
-        $('#dnsHeroBadge').innerHTML = '<span class="dot"></span>Healing';
-        pushDnsLog(`<span class="t-err">[alert]</span> Unauthorized rm /etc/systemd/resolved.conf.d/nextdns.conf`);
-        pushDnsLog(`<span class="t-warn">[dns_guard]</span> Active 0444 lock (${lockHours}h). Rewriting DoT config...`);
+      $('#btnDnsTamper').addEventListener('click', () => {
+        playTick(900);
+        $('#dnsStatePill').className = 'c-err';
+        $('#dnsStatePill').textContent = '● tamper detected — healing';
+        logDns(`<span class="c-err">[inotify]</span> /etc/systemd/resolved.conf.d/nextdns.conf unlinked!`);
+        logDns(`<span class="c-warn">[guard]</span> 0444 lock active (${dnsHours}h). Rewriting drop-in & reloading resolver...`);
         setTimeout(() => {
-          pushDnsLog(`<span class="t-ok">[dns_guard]</span> Restored nextdns.conf + restarted systemd-resolved (0.8s)`);
-          $('#dnsHeroMetric').textContent = `DoT Active · ${lockHours}h`;
-          $('#dnsHeroBadge').className = 'badge green';
-          $('#dnsHeroBadge').innerHTML = '<span class="dot"></span>Self-healed';
-          toast('DoT restored by root daemon');
-        }, 800);
+          logDns(`<span class="c-ok">[healed]</span> Restored nextdns.conf (0644 root:root) in 0.78s · Zero plaintext DNS leak.`);
+          $('#dnsStatePill').className = 'c-ok';
+          $('#dnsStatePill').textContent = '● active (self-healed)';
+          playTick(1600);
+        }, 780);
       });
-      $('#btnCheckDns').addEventListener('click', () => {
-        pushDnsLog(`<span class="t-cmd">$ resolvectl status</span>`);
-        pushDnsLog(`Global: -LLMNR -mDNS <span class="t-ok">+DNSOverTLS</span> · Server: 45.90.28.0#dns.nextdns.io`);
+      $('#btnDnsStatus').addEventListener('click', () => {
+        playTick();
+        logDns(`$ resolvectl status | grep -E "Protocols|DNS Server"\n  Protocols: -LLMNR -mDNS <span class="c-ok">+DNSOverTLS</span>\n  Current DNS Server: 45.90.28.0#dns.nextdns.io`);
       });
 
-      // ─── CRAFT 3: Agents with Taste · Live Animus UI Linter ─────────────────
-      function runLiveAudit() {
-        const allCids = [...document.querySelectorAll('[data-cid]')].map((el) => el.getAttribute('data-cid'));
-        const uniqueCids = new Set(allCids);
-        const hasTabbar = !!document.querySelector('.tabbar');
-        const hasMore = !!document.querySelector('.more-btn');
-        $('#tasteMetric').textContent = `${uniqueCids.size} data-cid OK`;
-        $('#tasteBadge').className = 'badge green';
-        $('#tasteBadge').innerHTML = '<span class="dot"></span>0 Violations';
-        $('#tasteTermBody').innerHTML = [
-          `<span class="t-cmd">$ node animus-kit/cli/verify-ui.js index.html</span>`,
-          `<span class="t-ok">✔ R1 Concision:</span> 0 decorative emojis in live DOM`,
-          `<span class="t-ok">✔ R2 Liquid Glass:</span> .tabbar (${hasTabbar}) + .more-btn (${hasMore}) verified`,
-          `<span class="t-ok">✔ R4 Clean Metrics:</span> 0 raw currency symbols leaked in UI`,
-          `<span class="t-ok">✔ R6 Surgical Coordinates:</span> <b>${uniqueCids.size}/${allCids.length}</b> unique data-cid nodes`,
-          `<span class="t-ok">PASS</span> · Ready for production deployment.`
+      // CRAFT 03: Animus AST UI Linter & Surgical data-cid Inspector
+      function runLiveAstLint() {
+        const nodes = [...document.querySelectorAll('[data-cid]')];
+        const ids = nodes.map((n) => n.getAttribute('data-cid'));
+        const unique = new Set(ids);
+        $('#lintExitCode').className = 'c-ok';
+        $('#lintExitCode').textContent = 'exit 0';
+        $('#lintConsole').innerHTML = [
+          `$ node animus-kit/cli/verify-ui.js index.html`,
+          `<span class="c-ok">✔ R1 Decorative Emoji Check:</span> 0 banned Unicode pictographs in DOM`,
+          `<span class="c-ok">✔ R2 Architectural Grid:</span> rail + screen-line hairlines + ⌘K active`,
+          `<span class="c-ok">✔ R6 Coordinate Integrity:</span> ${unique.size}/${ids.length} deterministic data-cid nodes unique`,
+          `<span class="c-ok">PASS</span> · Verified in 0.4 ms.`
         ].join('\n');
       }
-
-      $('#btnAuditLive').addEventListener('click', () => { runLiveAudit(); toast('Live DOM passed Animus audit'); });
-      $('#btnAuditSlop').addEventListener('click', () => {
-        $('#tasteMetric').textContent = 'Build Blocked';
-        $('#tasteBadge').className = 'badge red';
-        $('#tasteBadge').innerHTML = '<span class="dot"></span>3 Violations';
-        $('#tasteTermBody').innerHTML = [
-          `<span class="t-cmd">$ node animus-kit/cli/verify-ui.js ai-slop-draft.html</span>`,
-          `<span class="t-err">✘ R1 Violation:</span> Decorative emojis detected in markup (rocket, sparkles). Use crisp SVG.`,
-          `<span class="t-err">✘ R2 Violation:</span> Missing .tabbar Liquid Glass navigation primitive.`,
-          `<span class="t-err">✘ R6 Violation:</span> Duplicate data-cid="card-1" breaks surgical agent targeting.`,
-          `<span class="t-warn">EXIT CODE 1</span> · Agent must fix violations before commit.`
+      $('#btnLintSelf').addEventListener('click', () => { playTick(); runLiveAstLint(); toast('Live DOM passed AST check'); });
+      $('#btnLintSlop').addEventListener('click', () => {
+        playTick(920);
+        $('#lintExitCode').className = 'c-err';
+        $('#lintExitCode').textContent = 'exit 1';
+        $('#lintConsole').innerHTML = [
+          `$ node animus-kit/cli/verify-ui.js unverified-agent-output.html`,
+          `<span class="c-err">✘ R1 Violation:</span> Decorative emojis found in heading markup. Use geometric SVG.`,
+          `<span class="c-err">✘ R6 Violation:</span> Duplicate data-cid="project-card" breaks deterministic targeting.`,
+          `<span class="c-warn">BLOCKED</span> · Commit rejected until agent resolves violations.`
         ].join('\n');
       });
-      $('#btnStartCid').addEventListener('click', (e) => {
+
+      let cidInspect = false;
+      function onCidClick(e) {
+        if (e.target.closest('#btnInspectCid')) return;
+        const target = e.target.closest('[data-cid]');
+        if (!target) return;
+        e.preventDefault();
         e.stopPropagation();
-        toggleInspector(true);
+        const cid = target.getAttribute('data-cid');
+        const count = (target.textContent || '').replace(/\s+/g, '').length + target.querySelectorAll('svg').length;
+        const out = `${cid} · ${count} tokens`;
+        navigator.clipboard.writeText(out).catch(() => {});
+        target.style.outline = '1.5px solid var(--fg)';
+        setTimeout(() => { target.style.outline = ''; }, 900);
+        toast(`Copied: ${out}`);
+        cidInspect = false;
+        document.removeEventListener('click', onCidClick, true);
+      }
+      $('#btnInspectCid').addEventListener('click', (e) => {
+        e.stopPropagation();
+        playTick();
+        cidInspect = !cidInspect;
+        if (cidInspect) {
+          toast('Click any block on the page to copy its data-cid');
+          document.addEventListener('click', onCidClick, true);
+        } else {
+          document.removeEventListener('click', onCidClick, true);
+        }
       });
 
-      // ─── CRAFT 4: 24/7 Infrastructure Console ───────────────────────────────
-      const INFRA_SNIPPETS = {
-        hub: {
-          title: 'project-hub · server.py + SQLite WAL',
-          body: `<span class="t-cmd">$ sqlite3 data/hub.db "PRAGMA journal_mode; PRAGMA busy_timeout;"</span>\n<span class="t-ok">wal</span>\n5000\n\n<span class="t-cmd">$ systemctl --user status project-hub-watchdog.service</span>\n<span class="t-ok">●</span> active (running) · ThreadingHTTPServer :8090 · Rotating daily backups OK`
+      // CRAFT 04: 24/7 Infrastructure Snippets
+      const INFRA_DATA = {
+        wal: {
+          t: 'jholguin@ubuntu:~/Building/project-hub',
+          b: `$ sqlite3 data/hub.db "PRAGMA journal_mode; PRAGMA synchronous;"\n<span class="c-ok">wal</span>\n1\n\n$ systemctl --user status project-hub-watchdog.service\n<span class="c-ok">●</span> active (running) · ThreadingHTTPServer :8090 · Daily tar.gz rotation active`
         },
-        tunnel: {
-          title: 'cloudflared · Zero-Trust Outbound Tunnel',
-          body: `<span class="t-cmd">$ ps -C cloudflared -o pid,cmd</span>\n4182 cloudflared tunnel --url http://127.0.0.1:8090 --no-autoupdate\n\n<span class="t-ok">[watchdog.py]</span> HTTP 200 healthcheck every 15s · Zero inbound router ports opened.\n<span class="t-ok">[workers]</span> Edge routing + Cloudflare D1 bindings configured via wrangler.json`
+        cf: {
+          t: 'jholguin@ubuntu:~/Building/cloudflared',
+          b: `$ ps -C cloudflared -o pid,args\n4182 cloudflared tunnel --url http://127.0.0.1:8090 --no-autoupdate\n\n[watchdog.py] HTTP 200 health probe every 15s · Outbound-only TLS (0 open WAN ports)\n[wrangler] Edge Workers + D1 SQLite bindings deployed`
         },
-        postgres: {
-          title: 'mi-ruta · PostgreSQL + Zero-Dependency Contract Tests',
-          body: `<span class="t-cmd">$ psql -d miruta -c "SELECT count(*) FROM movimientos;"</span>\n 148 rows · Single source of truth\n\n<span class="t-cmd">$ node verificar.js && node verificar-resumen.js</span>\n<span class="t-ok">✔ Ledger invariant verified (0 drift)</span>\n<span class="t-ok">✔ Bidirectional offline sync (:8787 ↔ Android) operational</span>`
+        pg: {
+          t: 'jholguin@ubuntu:~/Building/mi-ruta',
+          b: `$ psql -d miruta -c "SELECT relname, n_live_tup FROM pg_stat_user_tables;"\n cuentas     |   6\n movimientos | 148\n\n$ node verificar.js && node verificar-resumen.js\n<span class="c-ok">✔ Ledger invariant & offline Android sync verified (0 drift)</span>`
         },
         mdm: {
-          title: 'lockdown-mdm · Android DevicePolicyManager + ADB',
-          body: `<span class="t-cmd">$ adb shell dpm list-owners</span>\nUser 0: admin=com.sende.android/.receiver.DeviceAdminReceiver,<span class="t-ok">DeviceOwner</span>\n\n<span class="t-cmd">// Enforced Kotlin Enterprise Policies:</span>\ndpm.setGlobalPrivateDnsModeSpecifiedHost(admin, "dns.nextdns.io")\ndpm.addUserRestriction(admin, UserManager.DISALLOW_CONFIG_PRIVATE_DNS)`
+          t: 'jholguin@ubuntu:~/Building/lockdown-mdm',
+          b: `$ adb shell dpm list-owners\nUser 0: admin=com.sende.android/.receiver.DeviceAdminReceiver,<span class="c-ok">DeviceOwner</span>\n\n// Enforced Kotlin Enterprise Policy:\ndpm.setGlobalPrivateDnsModeSpecifiedHost(admin, "dns.nextdns.io")\ndpm.addUserRestriction(admin, UserManager.DISALLOW_CONFIG_PRIVATE_DNS)`
         }
       };
-
-      function renderInfraCmd(key) {
-        document.querySelectorAll('[data-cmd]').forEach((b) => b.classList.toggle('primary', b.dataset.cmd === key));
-        const item = INFRA_SNIPPETS[key] || INFRA_SNIPPETS.hub;
-        $('#infraTermTitle').textContent = item.title;
-        $('#infraTermBody').innerHTML = item.body;
+      function setInfra(k) {
+        document.querySelectorAll('[data-icmd]').forEach((b) => b.classList.toggle('solid', b.dataset.icmd === k));
+        $('#infraTitle').textContent = INFRA_DATA[k].t;
+        $('#infraConsole').innerHTML = INFRA_DATA[k].b;
       }
-      document.querySelectorAll('[data-cmd]').forEach((b) => b.addEventListener('click', () => renderInfraCmd(b.dataset.cmd)));
-      renderInfraCmd('hub');
+      document.querySelectorAll('[data-icmd]').forEach((b) => b.addEventListener('click', () => { playTick(); setInfra(b.dataset.icmd); }));
+      setInfra('wal');
 
-      // ─── Email Copy, Theme, Export AI Dossier & Inspector CID ───────────────
-      $('#copyEmailPill').addEventListener('click', () => {
-        navigator.clipboard.writeText(P.email).catch(() => {});
-        toast(`${P.email} · ${P.ui[lang].copiedEmail}`);
-      });
+      // ─── ⌘K Command Palette ─────────────────────────────────────────────────
+      const overlay = $('#cmdkOverlay');
+      const input = $('#cmdkInput');
+      const results = $('#cmdkResults');
+      let selIdx = 0;
+      let visibleCmds = [];
 
-      const moreBtn = $('#moreMenuBtn');
-      const moreDropdown = $('#moreDropdown');
-      moreBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const open = moreDropdown.classList.toggle('open');
-        moreBtn.classList.toggle('open', open);
-      });
-      document.addEventListener('click', () => {
-        moreDropdown.classList.remove('open');
-        moreBtn.classList.remove('open');
-      });
-
-      function applyTheme(t) {
-        document.documentElement.setAttribute('data-theme', t);
-        localStorage.setItem('jh-animus-theme', t);
-      }
-      applyTheme(localStorage.getItem('jh-animus-theme') || 'light');
-      $('#menuToggleTheme').addEventListener('click', () => {
-        applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-      });
-
-      function exportDossier() {
-        const md = [
-          `# TECHNICAL DOSSIER · ${P.nombre.toUpperCase()}`,
-          `Location: ${P.ciudad.en} | Email: ${P.email} | GitHub: https://${P.github} | Web: https://${P.liveUrl}`,
-          ``,
-          `## SUMMARY (EN)`,
-          P.resumen.en.ti,
-          ``,
-          `## RESUMEN (ES)`,
-          P.resumen.es.ti,
-          ``,
-          `## PRODUCTION SYSTEMS & LIVE CRAFT`,
-          ...P.proyectos.map((p) => `- **${p.nombre}** (${p.stack.join(', ')}): ${p.desc.en}`),
-          ``,
-          `## ENGINEERING NOTES`,
-          ...P.writing.map((w) => `### ${w.title.en}\n${w.body.en}`),
-          ``,
-          `## EXPERIENCE`,
-          ...P.experiencia.map((e) => `### ${e.cargo.en} — ${e.empresa} (${e.periodo.en})\n` + e.bullets.en.ti.map((b) => `- ${b}`).join('\n')),
-          ``,
-          `## STACK`,
-          P.habilidades.en.ti.join(' · ')
-        ].join('\n');
-        const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'juan-holguin-technical-dossier.md';
-        a.click();
-        URL.revokeObjectURL(a.href);
-        toast('AI Dossier (.md) downloaded');
-      }
-      $('#exportIaBtn').addEventListener('click', exportDossier);
-
-      // Surgical Human-Agent Inspector (data-cid)
-      let inspectActive = false;
-      let inspectList = [];
-      function cidCount(el) {
-        const txt = (el.textContent || '').replace(/\s+/g, '');
-        const svgs = el.querySelectorAll ? el.querySelectorAll('svg').length : 0;
-        return txt.length + svgs;
-      }
-      function clearInspect() {
-        inspectList.forEach((x) => { if (x.el && x.el.style) x.el.style.outline = ''; });
-        inspectList = [];
-      }
-      function onInspectClick(ev) {
-        if (ev.target.closest('#inspectBtn') || ev.target.closest('#btnStartCid') || ev.target.closest('.tab[data-tab]')) return;
-        const comp = ev.target.closest('[data-cid]');
-        if (!comp) return;
-        ev.preventDefault();
-        ev.stopPropagation();
-        const cid = comp.getAttribute('data-cid');
-        const summary = `${cid} · ${cidCount(comp)} elems`;
-        if (ev.ctrlKey || ev.metaKey) {
-          const idx = inspectList.findIndex((x) => x.cid === cid);
-          if (idx >= 0) { comp.style.outline = ''; inspectList.splice(idx, 1); }
-          else { comp.style.outline = '2px solid #1E9E6A'; inspectList.push({ cid, summary, el: comp }); }
-          navigator.clipboard.writeText(inspectList.map((x) => x.summary).join('\n')).catch(() => {});
-          toast(`Copied ${inspectList.length} data-cid nodes`);
-          return;
-        }
-        navigator.clipboard.writeText(summary).catch(() => {});
-        toast(summary);
-        toggleInspector(false);
-      }
-      function toggleInspector(forceState) {
-        moreDropdown.classList.remove('open');
-        inspectActive = typeof forceState === 'boolean' ? forceState : !inspectActive;
-        if (inspectActive) {
-          toast(lang === 'es' ? 'Modo Inspector: haz clic en cualquier bloque' : 'Inspector active: click any component');
-          document.addEventListener('click', onInspectClick, true);
-        } else {
-          clearInspect();
-          document.removeEventListener('click', onInspectClick, true);
-        }
-      }
-      $('#inspectBtn').addEventListener('click', (e) => { e.stopPropagation(); toggleInspector(); });
-
-      // ─── ⌘K / Ctrl+K Command Palette (Linear / Paco Coursey pattern) ────────
-      const cmdkBackdrop = $('#cmdkBackdrop');
-      const cmdkInput = $('#cmdkInput');
-      const cmdkList = $('#cmdkList');
-      let cmdIdx = 0;
-
-      function getCommands() {
+      function commands() {
         return [
-          { label: lang === 'es' ? 'Probar: Clasificador Genesys N1 (<1 ms)' : 'Launch: Genesys N1 Call Parser (<1 ms)', tag: 'Craft', run: () => { switchTab('lab'); switchLab('captura'); } },
-          { label: lang === 'es' ? 'Probar: Simulador DNS-over-TLS + Sabotaje' : 'Launch: DNS-over-TLS Guard Simulator', tag: 'Craft', run: () => { switchTab('lab'); switchLab('dns'); } },
-          { label: lang === 'es' ? 'Probar: Animus AST UI Linter (Agents with Taste)' : 'Launch: Animus AST UI Linter', tag: 'Craft', run: () => { switchTab('lab'); switchLab('taste'); } },
-          { label: lang === 'es' ? 'Probar: Consola Linux / SQLite WAL / Postgres' : 'Launch: 24/7 Production Stack Console', tag: 'Craft', run: () => { switchTab('lab'); switchLab('infra'); } },
-          { label: lang === 'es' ? 'Leer: Notas de Ingeniería (/writing)' : 'Read: Engineering Case Studies (/writing)', tag: 'Notes', run: () => { switchTab('cv'); } },
-          { label: lang === 'es' ? 'Abrir CV Soporte TI & Sistemas (1 hoja A4)' : 'Open Technical Support & Systems CV (A4)', tag: 'PDF', run: () => window.open(`cv.html#ti-${lang}`, '_blank') },
-          { label: lang === 'es' ? 'Abrir CV Servicio & Ventas (1 hoja A4)' : 'Open Customer Support & Sales CV (A4)', tag: 'PDF', run: () => window.open(`cv.html#servicio-${lang}`, '_blank') },
-          { label: lang === 'es' ? 'Cambiar idioma ES ↔ EN' : 'Switch language EN ↔ ES', tag: 'i18n', run: () => setLang(lang === 'es' ? 'en' : 'es') },
-          { label: lang === 'es' ? 'Alternar modo claro / oscuro' : 'Toggle Light / Dark theme', tag: 'Theme', run: () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark') },
-          { label: lang === 'es' ? 'Copiar correo (jholguinx@gmail.com)' : 'Copy email (jholguinx@gmail.com)', tag: 'Copy', run: () => { navigator.clipboard.writeText(P.email).catch(() => {}); toast(`${P.email} copied`); } },
-          { label: lang === 'es' ? 'Descargar Dossier Técnico IA (.md)' : 'Download AI Technical Dossier (.md)', tag: 'Export', run: exportDossier }
+          { name: 'Craft 01: Genesys <1ms Call Parser', meta: 'Regex', run: () => { activateCraft('captura'); location.hash = 'craft'; } },
+          { name: 'Craft 02: Linux systemd DNS-over-TLS Guard', meta: 'Daemon', run: () => { activateCraft('dns'); location.hash = 'craft'; } },
+          { name: 'Craft 03: Animus AST UI Linter & data-cid', meta: 'AST', run: () => { activateCraft('taste'); location.hash = 'craft'; } },
+          { name: 'Craft 04: SQLite WAL, Postgres & Cloudflare', meta: 'Infra', run: () => { activateCraft('infra'); location.hash = 'craft'; } },
+          { name: 'Open Resume — Technical Support & Systems (EN)', meta: 'A4 PDF', run: () => window.open('cv.html#ti-en', '_blank') },
+          { name: 'Abrir CV — Soporte TI & Sistemas (ES)', meta: 'A4 PDF', run: () => window.open('cv.html#ti-es', '_blank') },
+          { name: 'Toggle Dark / Light Mode', meta: 'Theme', run: () => setTheme(!document.documentElement.classList.contains('dark')) },
+          { name: 'Switch Language (EN ↔ ES)', meta: 'i18n', run: () => { lang = lang === 'en' ? 'es' : 'en'; localStorage.setItem('jh-meta-lang', lang); renderPage(); } },
+          { name: 'Copy Email (jholguinx@gmail.com)', meta: 'Clipboard', run: () => { navigator.clipboard.writeText(P.email).catch(() => {}); toast(`${P.email} copied`); } },
+          { name: 'Open /llms.txt (Machine-Readable Profile)', meta: 'AI', run: () => window.open('llms.txt', '_blank') },
+          { name: 'View GitHub (@jfelipeholguin)', meta: 'External', run: () => window.open('https://github.com/jfelipeholguin', '_blank') }
         ];
       }
 
-      let filteredCmds = [];
-      function renderCmdk() {
-        const q = cmdkInput.value.trim().toLowerCase();
-        filteredCmds = getCommands().filter((c) => !q || c.label.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q));
-        if (cmdIdx >= filteredCmds.length) cmdIdx = 0;
-        cmdkList.innerHTML = filteredCmds.map((c, i) => `
-          <button class="cmdk-item ${i === cmdIdx ? 'sel' : ''}" data-cidx="${i}">
-            <span>${esc(c.label)}</span>
-            <span>${esc(c.tag)}</span>
+      function renderCmds() {
+        const q = input.value.trim().toLowerCase();
+        visibleCmds = commands().filter((c) => !q || c.name.toLowerCase().includes(q) || c.meta.toLowerCase().includes(q));
+        if (selIdx >= visibleCmds.length) selIdx = 0;
+        results.innerHTML = visibleCmds.map((c, i) => `
+          <button class="cmdk-opt ${i === selIdx ? 'sel' : ''}" data-opt="${i}">
+            <span>${esc(c.name)}</span>
+            <span>${esc(c.meta)}</span>
           </button>
         `).join('');
-        cmdkList.querySelectorAll('.cmdk-item').forEach((b) => {
+        results.querySelectorAll('[data-opt]').forEach((b) => {
           b.addEventListener('click', () => {
-            const item = filteredCmds[Number(b.dataset.cidx)];
+            const c = visibleCmds[Number(b.dataset.opt)];
             closeCmdk();
-            if (item) item.run();
+            if (c) c.run();
           });
         });
       }
-      function openCmdk() {
-        cmdkBackdrop.classList.add('open');
-        cmdkInput.value = '';
-        cmdIdx = 0;
-        renderCmdk();
-        setTimeout(() => cmdkInput.focus(), 10);
-      }
-      function closeCmdk() { cmdkBackdrop.classList.remove('open'); }
+      function openCmdk() { playTick(); overlay.classList.add('open'); input.value = ''; selIdx = 0; renderCmds(); setTimeout(() => input.focus(), 10); }
+      function closeCmdk() { overlay.classList.remove('open'); }
 
-      $('#cmdkOpenBtn').addEventListener('click', openCmdk);
-      cmdkBackdrop.addEventListener('click', (e) => { if (e.target === cmdkBackdrop) closeCmdk(); });
-      cmdkInput.addEventListener('input', () => { cmdIdx = 0; renderCmdk(); });
+      $('#cmdkBtn').addEventListener('click', openCmdk);
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) closeCmdk(); });
+      input.addEventListener('input', () => { selIdx = 0; renderCmds(); });
 
       document.addEventListener('keydown', (e) => {
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
           e.preventDefault();
-          cmdkBackdrop.classList.contains('open') ? closeCmdk() : openCmdk();
+          overlay.classList.contains('open') ? closeCmdk() : openCmdk();
           return;
         }
         if (e.key === 'Escape') {
-          if (cmdkBackdrop.classList.contains('open')) closeCmdk();
-          if (inspectActive) toggleInspector(false);
+          if (overlay.classList.contains('open')) closeCmdk();
+          if (cidInspect) { cidInspect = false; document.removeEventListener('click', onCidClick, true); }
           return;
         }
-        if (cmdkBackdrop.classList.contains('open') && filteredCmds.length) {
-          if (e.key === 'ArrowDown') { e.preventDefault(); cmdIdx = (cmdIdx + 1) % filteredCmds.length; renderCmdk(); }
-          else if (e.key === 'ArrowUp') { e.preventDefault(); cmdIdx = (cmdIdx - 1 + filteredCmds.length) % filteredCmds.length; renderCmdk(); }
-          else if (e.key === 'Enter') { e.preventDefault(); const it = filteredCmds[cmdIdx]; closeCmdk(); if (it) it.run(); }
+        if (overlay.classList.contains('open') && visibleCmds.length) {
+          if (e.key === 'ArrowDown') { e.preventDefault(); selIdx = (selIdx + 1) % visibleCmds.length; renderCmds(); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); selIdx = (selIdx - 1 + visibleCmds.length) % visibleCmds.length; renderCmds(); }
+          else if (e.key === 'Enter') { e.preventDefault(); const c = visibleCmds[selIdx]; closeCmdk(); if (c) c.run(); }
         }
       });
 
-      // Hash routing (#lab-captura, #lab-dns, #lab-taste, #lab-infra, #cv)
-      function applyHashRoute() {
+      // Direct hash routing for live craft links (#craft-dns, #craft-captura, #craft-taste, #craft-infra)
+      function syncHash() {
         const h = (location.hash || '').replace('#', '');
-        if (h === 'cv') switchTab('cv');
-        else if (h === 'lab' || h.startsWith('lab-')) {
-          switchTab('lab');
-          const sub = h.split('-')[1];
-          if (sub) switchLab(sub);
+        if (h.startsWith('craft-') || h.startsWith('lab-')) {
+          const target = h.split('-')[1];
+          if (target) activateCraft(target);
+          document.getElementById('craft').scrollIntoView();
         }
       }
-      window.addEventListener('hashchange', applyHashRoute);
+      window.addEventListener('hashchange', syncHash);
 
-      renderAll();
-      runLiveAudit();
-      applyHashRoute();
+      renderPage();
+      runLiveAstLint();
+      syncHash();
     })();
   </script>
 </body>

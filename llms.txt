@@ -1,0 +1,50 @@
+# Juan Holguín — Technical Support & Systems Engineer
+
+> Tier-1 ISP Support Specialist (Tigo · Emtelco) and Systems Builder based in Medellín, Colombia (UTC-5 / EST). Building deterministic software on Ubuntu Linux 24.04 LTS: privilege-separated systemd daemons, DNS-over-TLS self-healing guards, <1ms telecom call parsers, 24/7 Python + SQLite WAL / PostgreSQL services, and UI governance toolkits for AI coding agents.
+
+- Website: https://jfelipeholguin.github.io
+- GitHub: https://github.com/jfelipeholguin
+- Resume (EN, 1-page A4): https://jfelipeholguin.github.io/cv.html#ti-en
+- Resume (ES, 1-page A4): https://jfelipeholguin.github.io/cv.html#ti-es
+- Email: jholguinx@gmail.com
+- Timezone: America/Bogota (UTC-5, aligned with US Eastern Time)
+
+## Core Stack
+
+- **Systems & Networking:** Ubuntu Linux 24.04 LTS, bash, systemd (user & system units), journalctl, DNS, DNS-over-TLS (NextDNS / systemd-resolved), Cloudflare Zero-Trust Tunnels, Cloudflare Workers & D1.
+- **Backend & Databases:** Python 3 (multi-threaded HTTP servers, watchdog supervisors), PostgreSQL, SQLite (WAL mode), Node.js zero-dependency contract testing.
+- **Frontend & Design Engineering:** JavaScript (ES6+), TypeScript, React 18, Next.js, HTML5, CSS Grid/Tokens, Deterministic Agentic UI Governance (`animus-kit`).
+- **Support & Operations:** Genesys Cloud, Telecom CRM workflows, Tier-1 Fiber/HFC/Wi-Fi/Mobile troubleshooting, SLA/AHT/FCR compliance, PQR & Tier-2 NOC escalation, Android ADB & Device Owner MDM.
+
+## Engineered Systems & Open-Source Craft
+
+1. **Captura Tigo N1 (`<1 ms` Heuristic Call Parser)**
+   - Live Demo: https://jfelipeholguin.github.io/#craft-captura
+   - Zero-dependency deterministic regex waterfall classifying raw Genesys call clipboard dumps (UUID, National ID, callback numbers, ISP plan, address, alphanumeric ticket ID) in under 1 millisecond with dual localStorage + SQLite persistence.
+
+2. **DNS Guard DoT (`dns-blocker`)**
+   - Source: https://github.com/jfelipeholguin/dns-blocker
+   - Live Simulator: https://jfelipeholguin.github.io/#craft-dns
+   - Privilege-separated Linux daemon architecture (`systemd --user` UI + root `dns-blocker-guard.service`) enforcing NextDNS over TLS on `systemd-resolved` (`Domains=~.`) with an immutable `0444` lock state and `<1s` automatic config restoration upon unauthorized deletion.
+
+3. **Animus Kit (`animus-kit`)**
+   - Source: https://github.com/jfelipeholguin/animus-kit
+   - Live AST Linter: https://jfelipeholguin.github.io/#craft-taste
+   - Design governance toolkit for AI coding agents: CSS token primitives, `inspector-cid.js` surgical DOM coordinate bridge (`data-cid`), and zero-dependency `verify-ui.js` validator.
+
+4. **Project Hub 24/7 & Mi Ruta SQL Sync**
+   - Multi-threaded Python HTTP server backed by SQLite WAL, daily rotating backups, watchdog process self-healing, outbound Cloudflare Tunnel, and PostgreSQL bidirectional offline sync verified by Node contract suites.
+
+5. **App Killer & Lockdown MDM**
+   - Source: https://github.com/jfelipeholguin/app-killer
+   - Android DevicePolicyManager (Device Owner) enforcement for encrypted Private DNS and package management via Python + ADB.
+
+## Experience
+
+- **Emtelco S.A.S. (Tigo Colombia ISP Account)** — *Tier-1 Technical Support & Inside Sales Advisor* (Mar 2026 – Present, Medellín)
+- **Jagy Cap** — *Operations & Quality Control Associate* (2025, 5 months, Medellín)
+
+## Education
+
+- **CESDE (Medellín)** — *Technical Certificate in Commercial Advisory & Customer Operations* (Expected Jan 2027)
+- **CESDE (Medellín)** — *Software Development Program* (2 semesters completed: Python, SQL, Web, Logic)
