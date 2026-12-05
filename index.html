@@ -971,7 +971,6 @@
       </a>
 
       <nav class="nav-links" data-cid="desktop-nav">
-        <a href="#craft" id="navCraft">Craft</a>
         <a href="#systems" id="navSystems">Systems</a>
         <a href="#experience" id="navExp">Experience</a>
         <a href="#writing" id="navWriting">Writing</a>
@@ -1082,122 +1081,7 @@
 
     <div class="stripe-divider" aria-hidden="true"></div>
 
-    <!-- 4. INTERACTIVE /CRAFT WORKBENCH (LIVE IN BROWSER) -->
-    <section class="rail screen-line-top screen-line-bottom panel-sec" id="craft" data-cid="craft-panel">
-      <header class="panel-head screen-line-bottom">
-        <h2 class="panel-title"><span id="secCraftTitle">Interactive Craft</span><sup class="panel-sup">04</sup></h2>
-        <span class="panel-meta" id="secCraftSub">Zero-mockup live execution</span>
-      </header>
-
-      <div class="craft-nav" data-cid="craft-tabs">
-        <button class="craft-tab active" data-craft="captura" data-cid="craft-tab-01">
-          <span class="craft-idx">01 / REGEX</span>
-          <span class="craft-name">Genesys Call Parser</span>
-        </button>
-        <button class="craft-tab" data-craft="dns" data-cid="craft-tab-02">
-          <span class="craft-idx">02 / SYSTEMD</span>
-          <span class="craft-name">DNS-over-TLS Guard</span>
-        </button>
-        <button class="craft-tab" data-craft="taste" data-cid="craft-tab-03">
-          <span class="craft-idx">03 / AST LINT</span>
-          <span class="craft-name">Animus UI Governance</span>
-        </button>
-        <button class="craft-tab" data-craft="infra" data-cid="craft-tab-04">
-          <span class="craft-idx">04 / DAEMONS</span>
-          <span class="craft-name">SQLite WAL & Postgres</span>
-        </button>
-      </div>
-
-      <!-- CRAFT 01: Genesys N1 Heuristic Parser -->
-      <div class="craft-pane active" id="craft-captura" data-cid="craft-pane-captura">
-        <div class="craft-bar">
-          <p class="craft-caption" id="capCaptura">Deterministic regex waterfall classifying messy ISP call dumps into structured CRM tokens.</p>
-          <div class="btn-group">
-            <button class="btn-wire solid" id="btnLoadCall">Load live dump</button>
-            <button class="btn-wire" id="btnClearCall">Clear</button>
-            <button class="btn-wire" id="btnCopyTicket">Copy Tier-2 payload</button>
-          </div>
-        </div>
-        <div class="craft-split">
-          <div class="craft-col">
-            <div class="craft-col-head">
-              <span>clipboard.raw</span>
-              <span id="parseLinesCount">10 lines</span>
-            </div>
-            <textarea class="raw-textarea" id="rawCallInput" spellcheck="false" aria-label="Raw call input"></textarea>
-          </div>
-          <div class="craft-col">
-            <div class="craft-col-head">
-              <span>structured.tokens (click tag to cycle)</span>
-              <span class="c-ok" id="parseLatency">0.08 ms</span>
-            </div>
-            <div class="token-stream" id="parsedStream"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- CRAFT 02: systemd DNS-over-TLS Tamper Simulator -->
-      <div class="craft-pane" id="craft-dns" data-cid="craft-pane-dns">
-        <div class="craft-bar">
-          <p class="craft-caption" id="capDns">Privilege-separated Linux daemon pair: root <code>0444</code> lock state + automatic DoT recovery upon config deletion.</p>
-          <div class="btn-group">
-            <button class="btn-wire solid" id="btnDnsLock">Lock 4h (0444)</button>
-            <button class="btn-wire destructive" id="btnDnsTamper">rm nextdns.conf</button>
-            <button class="btn-wire" id="btnDnsStatus">resolvectl status</button>
-          </div>
-        </div>
-        <div class="console-frame">
-          <div class="console-head">
-            <span>dns-blocker-guard.service — journalctl -u dns-blocker-guard -f</span>
-            <span id="dnsStatePill" class="c-ok">● active (protected)</span>
-          </div>
-          <div class="console-body" id="dnsConsole"></div>
-        </div>
-      </div>
-
-      <!-- CRAFT 03: Agents with Taste · Animus AST Linter & data-cid Bridge -->
-      <div class="craft-pane" id="craft-taste" data-cid="craft-pane-taste">
-        <div class="craft-bar">
-          <p class="craft-caption" id="capTaste">Run my zero-dependency DOM/AST validator against this live document or inspect surgical <code>data-cid</code> coordinates.</p>
-          <div class="btn-group">
-            <button class="btn-wire solid" id="btnLintSelf">Audit live DOM</button>
-            <button class="btn-wire destructive" id="btnLintSlop">Test bad AI markup</button>
-            <button class="btn-wire" id="btnInspectCid">Inspect data-cid</button>
-          </div>
-        </div>
-        <div class="console-frame">
-          <div class="console-head">
-            <span>node animus-kit/cli/verify-ui.js</span>
-            <span id="lintExitCode" class="c-ok">exit 0</span>
-          </div>
-          <div class="console-body" id="lintConsole"></div>
-        </div>
-      </div>
-
-      <!-- CRAFT 04: 24/7 Infrastructure Readouts -->
-      <div class="craft-pane" id="craft-infra" data-cid="craft-pane-infra">
-        <div class="craft-bar">
-          <p class="craft-caption" id="capInfra">Production configs running locally on Ubuntu 24.04 LTS: SQLite WAL, Cloudflare Zero-Trust, Postgres & Android MDM.</p>
-          <div class="btn-group">
-            <button class="btn-wire solid" data-icmd="wal">SQLite WAL</button>
-            <button class="btn-wire" data-icmd="cf">Cloudflare Tunnel</button>
-            <button class="btn-wire" data-icmd="pg">PostgreSQL Sync</button>
-            <button class="btn-wire" data-icmd="mdm">Android MDM</button>
-          </div>
-        </div>
-        <div class="console-frame">
-          <div class="console-head">
-            <span id="infraTitle">jholguin@ubuntu:~/Building/project-hub</span>
-            <span>read-only</span>
-          </div>
-          <div class="console-body" id="infraConsole"></div>
-        </div>
-      </div>
-    </section>
-
-    <div class="stripe-divider" aria-hidden="true"></div>
-
-    <!-- 5. ENGINEERED SYSTEMS (Sibling-Dimming Collapsible Index) -->
+    <!-- 4. ENGINEERED SYSTEMS (Sibling-Dimming Collapsible Index) -->
     <section class="rail screen-line-top screen-line-bottom panel-sec" id="systems" data-cid="systems-panel">
       <header class="panel-head screen-line-bottom">
         <h2 class="panel-title"><span id="secSystemsTitle">Systems & Open Source</span><sup class="panel-sup">05</sup></h2>
@@ -1392,8 +1276,6 @@
         $('#ovEdu').innerHTML = C.ovEdu;
         $('#secAboutTitle').textContent = C.aboutTitle;
         $('#aboutBody').innerHTML = C.aboutHtml;
-        $('#secCraftTitle').textContent = C.craftTitle;
-        $('#secCraftSub').textContent = C.craftSub;
         $('#secSystemsTitle').textContent = C.sysTitle;
         $('#secExpTitle').textContent = C.expTitle;
         $('#secWritingTitle').textContent = C.writingTitle;
@@ -1426,7 +1308,6 @@
                 <div>${esc(p.desc[lang])}</div>
                 <div class="tag-row">
                   ${p.stack.map((s) => `<span class="mono-tag">${esc(s)}</span>`).join('')}
-                  <button class="mono-tag link-u" style="color:var(--fg)" data-jump-craft="${esc(p.demoTab)}">Run live craft →</button>
                   ${repo ? `<a class="mono-tag link-u" style="color:var(--fg)" href="${repo}" target="_blank" rel="noopener">Source ↗</a>` : ''}
                 </div>
               </div>
@@ -1486,7 +1367,7 @@
           </div>
         `).join('');
 
-        // Bind accordions & craft jump links
+        // Bind accordions
         document.querySelectorAll('[data-expand-row]').forEach((btn) => {
           btn.addEventListener('click', () => {
             playTick(1250);
@@ -1494,13 +1375,6 @@
             const open = row.classList.toggle('open');
             const sign = btn.querySelector('[data-sign]');
             if (sign) sign.textContent = open ? '−' : '+';
-          });
-        });
-
-        document.querySelectorAll('[data-jump-craft]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            activateCraft(btn.getAttribute('data-jump-craft'));
-            document.getElementById('craft').scrollIntoView({ behavior: 'smooth' });
           });
         });
 
@@ -1526,215 +1400,6 @@
         toast(`${P.email} copied`);
       });
 
-      // ─── Craft Workbench Switching ──────────────────────────────────────────
-      function activateCraft(id) {
-        playTick(1350);
-        document.querySelectorAll('.craft-tab').forEach((t) => t.classList.toggle('active', t.dataset.craft === id));
-        document.querySelectorAll('.craft-pane').forEach((p) => p.classList.toggle('active', p.id === 'craft-' + id));
-        if (id === 'taste') runLiveAstLint();
-      }
-      document.querySelectorAll('.craft-tab').forEach((t) => {
-        t.addEventListener('click', () => activateCraft(t.dataset.craft));
-      });
-
-      // CRAFT 01: Deterministic Genesys Call Parser with real latency timing
-      const PLAN_KW = ['full tigo', 'tigo', 'pospago', 'prepago', 'hogar', 'duo', 'dúo', 'trio', 'trío', 'megas', 'fibra', 'deco', 'ba + tv'];
-      const ADDR_KW = ['calle', 'carrera', 'cra', 'cll', 'avenida', 'av', 'diagonal', 'transversal', 'apto', 'interior', 'barrio', 'medellin', 'medellín', 'bello', 'envigado', 'itagui'];
-      const TAG_CYCLE = ['UUID', 'NAME', 'ID/CC', 'PHONE', 'PLAN', 'ADDRESS', 'TICKET', 'EMAIL', 'NOTE'];
-
-      function classifyToken(raw) {
-        const v = String(raw).trim();
-        if (!v) return null;
-        if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v)) return { tag: 'UUID', val: v.toLowerCase() };
-        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return { tag: 'EMAIL', val: v };
-        const digits = v.replace(/[\s.\-()]/g, '');
-        const onlyDigits = /^\d+$/.test(digits);
-        if (onlyDigits && digits.length === 10 && digits[0] === '3') return { tag: 'PHONE', val: digits };
-        const low = v.toLowerCase();
-        if (PLAN_KW.some((k) => low.includes(k))) return { tag: 'PLAN', val: v };
-        if (ADDR_KW.some((k) => new RegExp('\\b' + k + '\\b', 'i').test(low))) return { tag: 'ADDRESS', val: v };
-        if (onlyDigits && digits.length >= 6 && digits.length <= 10 && digits[0] !== '3') return { tag: 'ID/CC', val: digits };
-        if (/^[A-ZÁÉÍÓÚÑ][a-záéíóúñü]+(\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñü]+)+$/.test(v)) return { tag: 'NAME', val: v };
-        const alnum = v.replace(/[\s\-_./]/g, '');
-        if (/^[A-Za-z0-9]+$/.test(alnum) && /[A-Za-z]/.test(alnum) && /\d/.test(alnum) && alnum.length <= 18) return { tag: 'TICKET', val: v.toUpperCase() };
-        return { tag: 'NOTE', val: v };
-      }
-
-      let tokens = [];
-      function renderTokens(ms) {
-        let pIdx = 0;
-        $('#parseLinesCount').textContent = `${tokens.length} tokens`;
-        if (typeof ms === 'number') $('#parseLatency').textContent = `${Math.max(0.04, ms).toFixed(2)} ms`;
-        const box = $('#parsedStream');
-        box.innerHTML = tokens.map((t, i) => {
-          const lbl = t.tag === 'PHONE' ? `PHONE_${++pIdx}` : t.tag;
-          return `<div class="tok-row">
-            <button class="tok-key" data-tidx="${i}">${esc(lbl)}</button>
-            <span class="tok-val">${esc(t.val)}</span>
-          </div>`;
-        }).join('');
-        box.querySelectorAll('[data-tidx]').forEach((b) => {
-          b.addEventListener('click', () => {
-            playTick(1450);
-            const idx = Number(b.dataset.tidx);
-            tokens[idx].tag = TAG_CYCLE[(TAG_CYCLE.indexOf(tokens[idx].tag) + 1) % TAG_CYCLE.length];
-            renderTokens();
-          });
-        });
-      }
-
-      function runParser() {
-        const t0 = performance.now();
-        tokens = $('#rawCallInput').value.split(/\r?\n/).map(classifyToken).filter(Boolean);
-        const dt = performance.now() - t0;
-        renderTokens(dt);
-      }
-
-      const SAMPLE_DUMP = [
-        'f47ac10b-58cc-4372-a567-0e02b2c3d479',
-        'Carlos Andrés Restrepo',
-        '1036654892',
-        '3004829104',
-        '3147721098',
-        'Full Tigo Dúo Fibra 300 Megas + TV',
-        'Cra 70 45-18 Apto 302 Medellín',
-        'PQR-202699481',
-        'carlos.restrepo@empresa.co',
-        '5GHz packet loss; remote ONT reboot OK, optical RX -19.4 dBm, escalating to Tier-2 NOC.'
-      ].join('\n');
-
-      $('#rawCallInput').addEventListener('input', runParser);
-      $('#btnLoadCall').addEventListener('click', () => { playTick(); $('#rawCallInput').value = SAMPLE_DUMP; runParser(); });
-      $('#btnClearCall').addEventListener('click', () => { playTick(); $('#rawCallInput').value = ''; tokens = []; renderTokens(0); });
-      $('#btnCopyTicket').addEventListener('click', () => {
-        if (!tokens.length) return;
-        playTick(1550);
-        navigator.clipboard.writeText(tokens.map((x) => `${x.tag}: ${x.val}`).join('\n')).catch(() => {});
-        toast('Tier-2 escalation payload copied');
-      });
-      $('#rawCallInput').value = SAMPLE_DUMP;
-      runParser();
-
-      // CRAFT 02: systemd DNS-over-TLS Guard
-      const dnsCon = $('#dnsConsole');
-      let dnsHours = 4;
-      function logDns(line) {
-        const ts = new Date().toTimeString().slice(0, 8);
-        dnsCon.innerHTML += `<div><span class="c-dim">${ts}</span> ${line}</div>`;
-        dnsCon.scrollTop = dnsCon.scrollHeight;
-      }
-      dnsCon.innerHTML = '';
-      logDns(`<span class="c-ok">[systemd]</span> Started dns-blocker-guard.service (uid=0 root)`);
-      logDns(`[resolved] Server=45.90.28.0#dns.nextdns.io · DNSOverTLS=yes · Domains=~.`);
-      logDns(`<span class="c-ok">[state]</span> /var/lib/dns-blocker/state.json mode=0444 (${dnsHours}h remaining)`);
-
-      $('#btnDnsLock').addEventListener('click', () => {
-        playTick();
-        dnsHours = dnsHours === 4 ? 8 : 4;
-        logDns(`<span class="c-ok">[lock]</span> Immutable window set to ${dnsHours}h · SHA256 digest committed.`);
-      });
-      $('#btnDnsTamper').addEventListener('click', () => {
-        playTick(900);
-        $('#dnsStatePill').className = 'c-err';
-        $('#dnsStatePill').textContent = '● tamper detected — healing';
-        logDns(`<span class="c-err">[inotify]</span> /etc/systemd/resolved.conf.d/nextdns.conf unlinked!`);
-        logDns(`<span class="c-warn">[guard]</span> 0444 lock active (${dnsHours}h). Rewriting drop-in & reloading resolver...`);
-        setTimeout(() => {
-          logDns(`<span class="c-ok">[healed]</span> Restored nextdns.conf (0644 root:root) in 0.78s · Zero plaintext DNS leak.`);
-          $('#dnsStatePill').className = 'c-ok';
-          $('#dnsStatePill').textContent = '● active (self-healed)';
-          playTick(1600);
-        }, 780);
-      });
-      $('#btnDnsStatus').addEventListener('click', () => {
-        playTick();
-        logDns(`$ resolvectl status | grep -E "Protocols|DNS Server"\n  Protocols: -LLMNR -mDNS <span class="c-ok">+DNSOverTLS</span>\n  Current DNS Server: 45.90.28.0#dns.nextdns.io`);
-      });
-
-      // CRAFT 03: Animus AST UI Linter & Surgical data-cid Inspector
-      function runLiveAstLint() {
-        const nodes = [...document.querySelectorAll('[data-cid]')];
-        const ids = nodes.map((n) => n.getAttribute('data-cid'));
-        const unique = new Set(ids);
-        $('#lintExitCode').className = 'c-ok';
-        $('#lintExitCode').textContent = 'exit 0';
-        $('#lintConsole').innerHTML = [
-          `$ node animus-kit/cli/verify-ui.js index.html`,
-          `<span class="c-ok">✔ R1 Decorative Emoji Check:</span> 0 banned Unicode pictographs in DOM`,
-          `<span class="c-ok">✔ R2 Architectural Grid:</span> rail + screen-line hairlines + ⌘K active`,
-          `<span class="c-ok">✔ R6 Coordinate Integrity:</span> ${unique.size}/${ids.length} deterministic data-cid nodes unique`,
-          `<span class="c-ok">PASS</span> · Verified in 0.4 ms.`
-        ].join('\n');
-      }
-      $('#btnLintSelf').addEventListener('click', () => { playTick(); runLiveAstLint(); toast('Live DOM passed AST check'); });
-      $('#btnLintSlop').addEventListener('click', () => {
-        playTick(920);
-        $('#lintExitCode').className = 'c-err';
-        $('#lintExitCode').textContent = 'exit 1';
-        $('#lintConsole').innerHTML = [
-          `$ node animus-kit/cli/verify-ui.js unverified-agent-output.html`,
-          `<span class="c-err">✘ R1 Violation:</span> Decorative emojis found in heading markup. Use geometric SVG.`,
-          `<span class="c-err">✘ R6 Violation:</span> Duplicate data-cid="project-card" breaks deterministic targeting.`,
-          `<span class="c-warn">BLOCKED</span> · Commit rejected until agent resolves violations.`
-        ].join('\n');
-      });
-
-      let cidInspect = false;
-      function onCidClick(e) {
-        if (e.target.closest('#btnInspectCid')) return;
-        const target = e.target.closest('[data-cid]');
-        if (!target) return;
-        e.preventDefault();
-        e.stopPropagation();
-        const cid = target.getAttribute('data-cid');
-        const count = (target.textContent || '').replace(/\s+/g, '').length + target.querySelectorAll('svg').length;
-        const out = `${cid} · ${count} tokens`;
-        navigator.clipboard.writeText(out).catch(() => {});
-        target.style.outline = '1.5px solid var(--fg)';
-        setTimeout(() => { target.style.outline = ''; }, 900);
-        toast(`Copied: ${out}`);
-        cidInspect = false;
-        document.removeEventListener('click', onCidClick, true);
-      }
-      $('#btnInspectCid').addEventListener('click', (e) => {
-        e.stopPropagation();
-        playTick();
-        cidInspect = !cidInspect;
-        if (cidInspect) {
-          toast('Click any block on the page to copy its data-cid');
-          document.addEventListener('click', onCidClick, true);
-        } else {
-          document.removeEventListener('click', onCidClick, true);
-        }
-      });
-
-      // CRAFT 04: 24/7 Infrastructure Snippets
-      const INFRA_DATA = {
-        wal: {
-          t: 'jholguin@ubuntu:~/Building/project-hub',
-          b: `$ sqlite3 data/hub.db "PRAGMA journal_mode; PRAGMA synchronous;"\n<span class="c-ok">wal</span>\n1\n\n$ systemctl --user status project-hub-watchdog.service\n<span class="c-ok">●</span> active (running) · ThreadingHTTPServer :8090 · Daily tar.gz rotation active`
-        },
-        cf: {
-          t: 'jholguin@ubuntu:~/Building/cloudflared',
-          b: `$ ps -C cloudflared -o pid,args\n4182 cloudflared tunnel --url http://127.0.0.1:8090 --no-autoupdate\n\n[watchdog.py] HTTP 200 health probe every 15s · Outbound-only TLS (0 open WAN ports)\n[wrangler] Edge Workers + D1 SQLite bindings deployed`
-        },
-        pg: {
-          t: 'jholguin@ubuntu:~/Building/mi-ruta',
-          b: `$ psql -d miruta -c "SELECT relname, n_live_tup FROM pg_stat_user_tables;"\n cuentas     |   6\n movimientos | 148\n\n$ node verificar.js && node verificar-resumen.js\n<span class="c-ok">✔ Ledger invariant & offline Android sync verified (0 drift)</span>`
-        },
-        mdm: {
-          t: 'jholguin@ubuntu:~/Building/lockdown-mdm',
-          b: `$ adb shell dpm list-owners\nUser 0: admin=com.sende.android/.receiver.DeviceAdminReceiver,<span class="c-ok">DeviceOwner</span>\n\n// Enforced Kotlin Enterprise Policy:\ndpm.setGlobalPrivateDnsModeSpecifiedHost(admin, "dns.nextdns.io")\ndpm.addUserRestriction(admin, UserManager.DISALLOW_CONFIG_PRIVATE_DNS)`
-        }
-      };
-      function setInfra(k) {
-        document.querySelectorAll('[data-icmd]').forEach((b) => b.classList.toggle('solid', b.dataset.icmd === k));
-        $('#infraTitle').textContent = INFRA_DATA[k].t;
-        $('#infraConsole').innerHTML = INFRA_DATA[k].b;
-      }
-      document.querySelectorAll('[data-icmd]').forEach((b) => b.addEventListener('click', () => { playTick(); setInfra(b.dataset.icmd); }));
-      setInfra('wal');
-
       // ─── ⌘K Command Palette ─────────────────────────────────────────────────
       const overlay = $('#cmdkOverlay');
       const input = $('#cmdkInput');
@@ -1744,10 +1409,9 @@
 
       function commands() {
         return [
-          { name: 'Craft 01: Genesys <1ms Call Parser', meta: 'Regex', run: () => { activateCraft('captura'); location.hash = 'craft'; } },
-          { name: 'Craft 02: Linux systemd DNS-over-TLS Guard', meta: 'Daemon', run: () => { activateCraft('dns'); location.hash = 'craft'; } },
-          { name: 'Craft 03: Animus AST UI Linter & data-cid', meta: 'AST', run: () => { activateCraft('taste'); location.hash = 'craft'; } },
-          { name: 'Craft 04: SQLite WAL, Postgres & Cloudflare', meta: 'Infra', run: () => { activateCraft('infra'); location.hash = 'craft'; } },
+          { name: 'Jump to Systems & Open Source', meta: 'Section', run: () => { location.hash = 'systems'; } },
+          { name: 'Jump to Experience & Education', meta: 'Section', run: () => { location.hash = 'experience'; } },
+          { name: 'Jump to Engineering Notes (/writing)', meta: 'Section', run: () => { location.hash = 'writing'; } },
           { name: 'Open Resume — Technical Support & Systems (EN)', meta: 'A4 PDF', run: () => window.open('cv.html#ti-en', '_blank') },
           { name: 'Abrir CV — Soporte TI & Sistemas (ES)', meta: 'A4 PDF', run: () => window.open('cv.html#ti-es', '_blank') },
           { name: 'Toggle Dark / Light Mode', meta: 'Theme', run: () => setTheme(!document.documentElement.classList.contains('dark')) },
@@ -1791,7 +1455,6 @@
         }
         if (e.key === 'Escape') {
           if (overlay.classList.contains('open')) closeCmdk();
-          if (cidInspect) { cidInspect = false; document.removeEventListener('click', onCidClick, true); }
           return;
         }
         if (overlay.classList.contains('open') && visibleCmds.length) {
@@ -1801,20 +1464,7 @@
         }
       });
 
-      // Direct hash routing for live craft links (#craft-dns, #craft-captura, #craft-taste, #craft-infra)
-      function syncHash() {
-        const h = (location.hash || '').replace('#', '');
-        if (h.startsWith('craft-') || h.startsWith('lab-')) {
-          const target = h.split('-')[1];
-          if (target) activateCraft(target);
-          document.getElementById('craft').scrollIntoView();
-        }
-      }
-      window.addEventListener('hashchange', syncHash);
-
       renderPage();
-      runLiveAstLint();
-      syncHash();
     })();
   </script>
 </body>
