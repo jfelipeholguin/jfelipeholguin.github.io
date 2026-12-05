@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Juan Holguín — Creador de Experiencias (CE)</title>
-  <meta name="description" content="Portafolio de Juan Holguín: Creador de Experiencias (CE) en telecomunicaciones y estudiante de Desarrollo de Software en Medellín, Colombia.">
+  <title>Juan Holguín</title>
+  <meta name="description" content="Juan Holguín — Creador de Experiencias (CE) y Desarrollo de Software en Medellín, Colombia.">
   <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Context">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,8 +25,8 @@
       --selection-bg: #09090b;
       --selection-fg: #fafafa;
       --ok: #10b981;
-      --header-h: 48px;
-      --sep-h: 24px;
+      --header-h: 46px;
+      --sep-h: 22px;
       --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       --font-serif: 'Instrument Serif', Georgia, serif;
@@ -178,25 +178,14 @@
       gap: 12px;
       padding: 0 12px 0 16px;
     }
-    .brand-mark {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .home-link {
       font-family: var(--font-mono);
       font-size: 13px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
+      font-weight: 500;
+      color: var(--muted-fg);
+      transition: color 0.15s ease;
     }
-    .brand-sq {
-      width: 20px;
-      height: 20px;
-      display: inline-grid;
-      place-items: center;
-      background: var(--fg);
-      color: var(--bg);
-      font-size: 10.5px;
-      font-weight: 600;
-    }
+    .home-link:hover { color: var(--fg); }
 
     .nav-links {
       display: flex;
@@ -218,34 +207,25 @@
     }
 
     .cmd-trigger {
-      height: 28px;
-      padding: 0 8px 0 9px;
+      height: 27px;
+      padding: 0 8px;
       border: 1px solid var(--border);
       border-radius: 6px;
       background: var(--surface);
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 12px;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
       color: var(--muted-fg);
       transition: border-color 0.15s ease, color 0.15s ease;
     }
     .cmd-trigger:hover { border-color: var(--subtle-fg); color: var(--fg); }
-    .cmd-trigger kbd {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      padding: 1px 4px;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      background: var(--bg);
-      color: var(--muted-fg);
-    }
 
     .icon-btn {
-      height: 28px;
-      min-width: 28px;
+      height: 27px;
+      min-width: 27px;
       padding: 0 6px;
-      border: 1px solid transparent;
       border-radius: 6px;
       display: inline-flex;
       align-items: center;
@@ -259,10 +239,10 @@
     .icon-btn:hover { background: var(--muted); color: var(--fg); }
     .icon-btn svg { width: 15px; height: 15px; }
 
-    /* Profile Hero */
+    /* Profile Hero (Single JH monogram) */
     .profile-grid {
       display: grid;
-      grid-template-columns: 120px 1fr;
+      grid-template-columns: 116px 1fr;
     }
     .avatar-cell {
       border-right: 1px solid var(--line);
@@ -273,8 +253,8 @@
       background: var(--surface);
     }
     .avatar-monogram {
-      width: 80px;
-      height: 80px;
+      width: 76px;
+      height: 76px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -282,7 +262,7 @@
       place-items: center;
       position: relative;
       font-family: var(--font-serif);
-      font-size: 34px;
+      font-size: 32px;
       letter-spacing: -0.03em;
       color: var(--fg);
     }
@@ -299,7 +279,7 @@
       justify-content: space-between;
     }
     .profile-banner {
-      height: 44px;
+      height: 40px;
       border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
@@ -320,7 +300,7 @@
       background: var(--ok);
       box-shadow: 0 0 0 3px color-mix(in oklab, var(--ok) 22%, transparent);
     }
-    .profile-identity { padding: 16px 20px; }
+    .profile-identity { padding: 14px 20px; }
     .profile-name {
       margin: 0;
       font-size: 26px;
@@ -329,16 +309,16 @@
       line-height: 1.15;
     }
     .profile-tagline {
-      margin: 5px 0 0;
+      margin: 4px 0 0;
       font-size: 14px;
       color: var(--muted-fg);
     }
 
-    /* Overview 2-Column Metadata Grid (Single-source, zero duplicates) */
+    /* Compact 2-Column Metadata Strip (Only Location/Time + Email) */
     .overview-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      padding: 14px 16px;
+      padding: 12px 16px;
       gap: 10px 24px;
       position: relative;
     }
@@ -355,7 +335,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 13.5px;
+      font-size: 13px;
       min-width: 0;
     }
     .ov-icon {
@@ -389,7 +369,7 @@
     /* Panel System */
     .panel-sec { scroll-margin-top: calc(var(--header-h) + var(--sep-h)); }
     .panel-head {
-      padding: 12px 16px;
+      padding: 11px 16px;
       display: flex;
       align-items: baseline;
       justify-content: space-between;
@@ -397,7 +377,7 @@
     }
     .panel-title {
       margin: 0;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 500;
       letter-spacing: -0.025em;
       line-height: 1.2;
@@ -432,8 +412,8 @@
     }
     .sys-trigger:hover { background: var(--hover-bg); }
     .icon-tile {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       margin: 0 14px;
       border: 1px solid var(--border);
       border-radius: 7px;
@@ -450,15 +430,15 @@
       flex: 1;
       min-width: 0;
       border-left: 1px dashed var(--line);
-      padding: 12px 16px;
+      padding: 11px 16px;
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
     }
     .sys-title-wrap { min-width: 0; flex: 1; }
-    .sys-title { font-size: 14.5px; font-weight: 500; color: var(--fg); }
-    .sys-sub { font-size: 13px; color: var(--muted-fg); margin-left: 8px; }
+    .sys-title { font-size: 14px; font-weight: 500; color: var(--fg); }
+    .sys-sub { font-size: 12.5px; color: var(--muted-fg); margin-left: 8px; }
     .sys-right {
       display: inline-flex;
       align-items: center;
@@ -471,33 +451,23 @@
     .sys-expand {
       display: none;
       border-top: 1px dashed var(--line);
-      margin-left: 60px;
+      margin-left: 58px;
       border-left: 1px dashed var(--line);
-      padding: 12px 16px 14px;
+      padding: 11px 16px 13px;
       font-size: 13.5px;
       color: var(--muted-fg);
-      line-height: 1.62;
+      line-height: 1.6;
     }
     .dim-row.open .sys-expand { display: block; }
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-    }
-    .mono-tag {
+    .sys-links {
+      margin-top: 8px;
       font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 5px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted-fg);
+      font-size: 11.5px;
     }
 
     /* Experience & Education */
     .exp-block {
-      padding: 16px;
+      padding: 14px 16px;
       border-bottom: 1px solid var(--line);
     }
     .exp-block:last-child { border-bottom: 0; }
@@ -510,32 +480,31 @@
       flex-wrap: wrap;
     }
     .exp-company {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 500;
       color: var(--fg);
       display: inline-flex;
       align-items: center;
       gap: 8px;
     }
-    .exp-role { font-size: 13.5px; color: var(--muted-fg); margin-top: 2px; }
-    .exp-period { font-family: var(--font-mono); font-size: 12px; color: var(--muted-fg); }
+    .exp-role { font-size: 13px; color: var(--muted-fg); margin-top: 2px; }
+    .exp-period { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted-fg); }
     .exp-list {
-      margin: 10px 0 0;
+      margin: 8px 0 0;
       padding-left: 18px;
       color: var(--muted-fg);
       font-size: 13.5px;
-      line-height: 1.6;
+      line-height: 1.58;
     }
-    .exp-list li { margin-bottom: 4px; }
+    .exp-list li { margin-bottom: 3px; }
 
     /* Footer */
     .site-footer {
-      padding: 14px 16px;
+      padding: 12px 16px;
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
       gap: 12px;
-      flex-wrap: wrap;
       font-family: var(--font-mono);
       font-size: 11.5px;
       color: var(--muted-fg);
@@ -556,7 +525,7 @@
     .cmdk-overlay.open { display: flex; }
     .cmdk-dialog {
       width: 100%;
-      max-width: 480px;
+      max-width: 460px;
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -571,10 +540,10 @@
       color: var(--fg);
       font-family: var(--font-sans);
       font-size: 14px;
-      padding: 13px 16px;
+      padding: 12px 16px;
       outline: none;
     }
-    .cmdk-results { max-height: 280px; overflow-y: auto; padding: 6px; }
+    .cmdk-results { max-height: 260px; overflow-y: auto; padding: 6px; }
     .cmdk-opt {
       width: 100%;
       display: flex;
@@ -612,7 +581,7 @@
       .nav-links { display: none; }
       .profile-grid { grid-template-columns: 1fr; }
       .avatar-cell { border-right: 0; border-bottom: 1px solid var(--line); justify-content: flex-start; padding: 14px 16px; }
-      .avatar-monogram { width: 64px; height: 64px; font-size: 28px; }
+      .avatar-monogram { width: 62px; height: 62px; font-size: 26px; }
       .overview-grid { grid-template-columns: 1fr; }
       .overview-grid::after { display: none; }
       .sys-sub { display: none; }
@@ -631,37 +600,31 @@
 </head>
 <body>
 
-  <!-- Sticky Header -->
+  <!-- Sticky Header (no duplicate JH logo) -->
   <header class="site-header" data-cid="site-header">
     <div class="rail screen-line-top screen-line-bottom header-inner">
-      <a href="#" class="brand-mark" data-cid="brand-mark" aria-label="Home">
-        <span class="brand-sq">JH</span>
-      </a>
+      <a href="#" class="home-link" data-cid="brand-mark" aria-label="Home">~/</a>
 
       <nav class="nav-links" data-cid="desktop-nav">
-        <a href="#systems" id="navSystems">Systems</a>
-        <a href="#experience" id="navExp">Experience</a>
-        <a href="cv.html#ti-en" target="_blank" rel="noopener" id="navResume">Resume</a>
+        <a href="#systems" id="navSystems">Sistemas</a>
+        <a href="#experience" id="navExp">Experiencia</a>
+        <a href="cv.html#ti-es" target="_blank" rel="noopener" id="navResume">Hoja de Vida</a>
       </nav>
 
       <div class="header-tools" data-cid="header-tools">
         <button class="cmd-trigger" id="cmdkBtn" data-cid="cmdk-trigger" aria-label="Command menu">
-          <span id="uiSearchLbl">Search</span>
           <kbd>⌘K</kbd>
         </button>
-        <button class="icon-btn" id="langToggle" data-cid="lang-toggle" title="Switch language">ES</button>
-        <button class="icon-btn" id="soundToggle" data-cid="sound-toggle" title="Toggle tactile click sound" aria-label="Toggle sound">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path id="soundWaves" d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-        </button>
-        <button class="icon-btn" id="themeToggle" data-cid="theme-toggle" title="Toggle theme" aria-label="Toggle dark mode">
+        <button class="icon-btn" id="langToggle" data-cid="lang-toggle" title="Cambiar idioma">EN</button>
+        <button class="icon-btn" id="themeToggle" data-cid="theme-toggle" title="Cambiar tema" aria-label="Toggle dark mode">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main style="padding: 0 8px 48px">
-    <!-- 1. PROFILE HEADER (Single occurrence of Name & Status) -->
+  <main style="padding: 0 8px 40px">
+    <!-- 1. PROFILE HEADER (Single JH monogram, single Name, clean role tagline) -->
     <section class="rail screen-line-bottom profile-grid" data-cid="profile-header">
       <div class="avatar-cell">
         <div class="avatar-monogram" aria-hidden="true">JH</div>
@@ -670,13 +633,13 @@
         <div class="profile-banner dot-grid">
           <span class="status-live">
             <span class="pulse-dot"></span>
-            <span id="uiStatusBanner">Available for Customer Experience & Software roles</span>
+            <span id="uiStatusBanner">Disponible para Experiencia al Cliente & Desarrollo</span>
           </span>
         </div>
         <div class="profile-identity">
           <h1 class="profile-name">Juan Holguín</h1>
           <p class="profile-tagline" id="uiTagline">
-            Customer Experience Creator (CE) — bridging <span class="serif-italic" style="font-size:17px;color:var(--fg)">telecom customer operations</span> with software development.
+            Creador de Experiencias (CE) — uniendo <span class="serif-italic" style="font-size:17px;color:var(--fg)">operación al cliente</span> con desarrollo de software.
           </p>
         </div>
       </div>
@@ -684,19 +647,9 @@
 
     <div class="stripe-divider" aria-hidden="true"></div>
 
-    <!-- 2. OVERVIEW METADATA PANEL (Single occurrence of Role, Education, Location/Time, Email) -->
+    <!-- 2. METADATA STRIP (Unique facts only: Time/Location & Email) -->
     <section class="rail screen-line-top screen-line-bottom" data-cid="overview-panel">
       <div class="overview-grid">
-        <div class="ov-item" data-cid="ov-role">
-          <span class="ov-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
-          <span class="ov-text" id="ovRole">Customer Experience Creator (CE) <span class="muted">@ Emtelco · Tigo</span></span>
-        </div>
-
-        <div class="ov-item" data-cid="ov-edu">
-          <span class="ov-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
-          <span class="ov-text" id="ovEdu">Software Dev & Customer Ops <span class="muted">@ CESDE</span></span>
-        </div>
-
         <div class="ov-item" data-cid="ov-time">
           <span class="ov-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></span>
           <span class="ov-text mono"><span id="liveClock">--:--:--</span> <span class="muted">· Medellín, CO (UTC-5)</span></span>
@@ -714,7 +667,7 @@
     <!-- 3. SYSTEMS & OPEN SOURCE -->
     <section class="rail screen-line-top screen-line-bottom panel-sec" id="systems" data-cid="systems-panel">
       <header class="panel-head screen-line-bottom">
-        <h2 class="panel-title"><span id="secSystemsTitle">Systems & Open Source</span><sup class="panel-sup">05</sup></h2>
+        <h2 class="panel-title"><span id="secSystemsTitle">Sistemas</span><sup class="panel-sup">05</sup></h2>
         <a class="panel-meta link-u" href="https://github.com/jfelipeholguin" target="_blank" rel="noopener">github.com/jfelipeholguin ↗</a>
       </header>
       <div class="dim-list" id="systemsList"></div>
@@ -725,20 +678,16 @@
     <!-- 4. EXPERIENCE & EDUCATION -->
     <section class="rail screen-line-top screen-line-bottom panel-sec" id="experience" data-cid="experience-panel">
       <header class="panel-head screen-line-bottom">
-        <h2 class="panel-title" id="secExpTitle">Experience & Education</h2>
-        <a class="panel-meta link-u" id="expCvLink" href="cv.html#ti-en" target="_blank" rel="noopener">1-Page A4 PDF ↗</a>
+        <h2 class="panel-title" id="secExpTitle">Experiencia & Formación</h2>
       </header>
       <div id="experienceList"></div>
     </section>
 
     <div class="stripe-divider" aria-hidden="true"></div>
 
-    <!-- FOOTER (No repeated name or city) -->
+    <!-- FOOTER (Machine & source links only, zero repetition) -->
     <footer class="rail screen-line-top screen-line-bottom site-footer" data-cid="site-footer">
-      <span id="footerRole">Customer Experience · Software Development</span>
       <span>
-        <a class="link-u" href="cv.html#ti-en" target="_blank" rel="noopener">CV (EN)</a> ·
-        <a class="link-u" href="cv.html#ti-es" target="_blank" rel="noopener">CV (ES)</a> ·
         <a class="link-u" href="llms.txt" target="_blank" rel="noopener">llms.txt</a> ·
         <a class="link-u" href="https://github.com/jfelipeholguin/animus-kit" target="_blank" rel="noopener">animus-kit</a>
       </span>
@@ -748,12 +697,12 @@
   <!-- ⌘K Command Palette -->
   <div class="cmdk-overlay" id="cmdkOverlay" data-cid="cmdk-overlay">
     <div class="cmdk-dialog" role="dialog" aria-modal="true" aria-label="Command Palette">
-      <input class="cmdk-input" id="cmdkInput" type="text" placeholder="Type a command or jump to a section…" autocomplete="off">
+      <input class="cmdk-input" id="cmdkInput" type="text" placeholder="Ir a una sección o acción…" autocomplete="off">
       <div class="cmdk-results" id="cmdkResults"></div>
     </div>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Copiado</div>
 
   <script src="data.js"></script>
   <script>
@@ -763,25 +712,6 @@
       const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
       let lang = localStorage.getItem('jh-meta-lang') || 'es';
-      let soundOn = localStorage.getItem('jh-sound') !== 'off';
-
-      let audioCtx = null;
-      function playTick(freq = 1350) {
-        if (!soundOn) return;
-        try {
-          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-          gain.gain.setValueAtTime(0.018, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.018);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 0.019);
-        } catch (_) {}
-      }
 
       function toast(msg) {
         const el = $('#toast');
@@ -816,45 +746,29 @@
       const preferDark = location.search.includes('dark') || (savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches);
       setTheme(preferDark);
       $('#themeToggle').addEventListener('click', () => {
-        playTick(1100);
         setTheme(!document.documentElement.classList.contains('dark'));
       });
 
-      $('#soundToggle').addEventListener('click', () => {
-        soundOn = !soundOn;
-        localStorage.setItem('jh-sound', soundOn ? 'on' : 'off');
-        $('#soundWaves').style.opacity = soundOn ? '1' : '0.2';
-        if (soundOn) playTick(1500);
-        toast(soundOn ? 'Sound on' : 'Sound muted');
-      });
-      $('#soundWaves').style.opacity = soundOn ? '1' : '0.2';
-
       const COPY = {
         en: {
-          search: 'Search',
           navSystems: 'Systems',
           navExp: 'Experience',
           navResume: 'Resume',
           status: 'Available for Customer Experience & Software roles',
-          tagline: 'Customer Experience Creator (CE) — bridging <span class="serif-italic" style="font-size:17.5px;color:var(--fg)">telecom customer operations</span> with software development.',
-          ovRole: 'Customer Experience Creator (CE) <span class="muted">@ Emtelco · Tigo</span>',
-          ovEdu: 'Software Dev & Customer Ops <span class="muted">@ CESDE</span>',
-          sysTitle: 'Systems & Open Source',
+          tagline: 'Customer Experience Creator (CE) — bridging <span class="serif-italic" style="font-size:17px;color:var(--fg)">customer operations</span> with software development.',
+          sysTitle: 'Systems',
           expTitle: 'Experience & Education',
-          footerRole: 'Customer Experience · Software Development'
+          cmdPlaceholder: 'Jump to section or action…'
         },
         es: {
-          search: 'Buscar',
           navSystems: 'Sistemas',
           navExp: 'Experiencia',
           navResume: 'Hoja de Vida',
           status: 'Disponible para Experiencia al Cliente & Desarrollo',
-          tagline: 'Creador de Experiencias (CE) — uniendo <span class="serif-italic" style="font-size:17.5px;color:var(--fg)">operación al cliente en telecomunicaciones</span> con desarrollo de software.',
-          ovRole: 'Creador de Experiencias (CE) <span class="muted">@ Emtelco · Tigo</span>',
-          ovEdu: 'Desarrollo de Software & Servicio <span class="muted">@ CESDE</span>',
-          sysTitle: 'Sistemas & Código Abierto',
+          tagline: 'Creador de Experiencias (CE) — uniendo <span class="serif-italic" style="font-size:17px;color:var(--fg)">operación al cliente</span> con desarrollo de software.',
+          sysTitle: 'Sistemas',
           expTitle: 'Experiencia & Formación',
-          footerRole: 'Experiencia al Cliente · Desarrollo de Software'
+          cmdPlaceholder: 'Ir a una sección o acción…'
         }
       };
 
@@ -868,21 +782,15 @@
         const C = COPY[lang];
         document.documentElement.lang = lang;
         $('#langToggle').textContent = lang === 'en' ? 'ES' : 'EN';
-        $('#uiSearchLbl').textContent = C.search;
         $('#navSystems').textContent = C.navSystems;
         $('#navExp').textContent = C.navExp;
         $('#navResume').textContent = C.navResume;
+        $('#navResume').href = `cv.html#ti-${lang}`;
         $('#uiStatusBanner').textContent = C.status;
         $('#uiTagline').innerHTML = C.tagline;
-        $('#ovRole').innerHTML = C.ovRole;
-        $('#ovEdu').innerHTML = C.ovEdu;
         $('#secSystemsTitle').textContent = C.sysTitle;
         $('#secExpTitle').textContent = C.expTitle;
-        $('#footerRole').textContent = C.footerRole;
-
-        const cvHref = `cv.html#ti-${lang}`;
-        $('#navResume').href = cvHref;
-        $('#expCvLink').href = cvHref;
+        $('#cmdkInput').placeholder = C.cmdPlaceholder;
 
         $('#systemsList').innerHTML = P.proyectos.map((p, i) => {
           const repo = REPO_URLS[p.id];
@@ -903,10 +811,7 @@
               </button>
               <div class="sys-expand">
                 <div>${esc(p.desc[lang])}</div>
-                <div class="tag-row">
-                  ${p.stack.map((s) => `<span class="mono-tag">${esc(s)}</span>`).join('')}
-                  ${repo ? `<a class="mono-tag link-u" style="color:var(--fg)" href="${repo}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}
-                </div>
+                ${repo ? `<div class="sys-links"><a class="link-u" style="color:var(--fg)" href="${repo}" target="_blank" rel="noopener">GitHub ↗</a></div>` : ''}
               </div>
             </div>
           `;
@@ -946,7 +851,6 @@
 
         document.querySelectorAll('[data-expand-row]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            playTick(1250);
             const row = btn.closest('.dim-row');
             const open = row.classList.toggle('open');
             const sign = btn.querySelector('[data-sign]');
@@ -956,16 +860,14 @@
       }
 
       $('#langToggle').addEventListener('click', () => {
-        playTick(1400);
         lang = lang === 'en' ? 'es' : 'en';
         localStorage.setItem('jh-meta-lang', lang);
         renderPage();
       });
 
       $('#copyEmailInline').addEventListener('click', () => {
-        playTick(1500);
         navigator.clipboard.writeText(P.email).catch(() => {});
-        toast(`${P.email} copied`);
+        toast(`${P.email}`);
       });
 
       // ─── ⌘K Command Palette ─────────────────────────────────────────────────
@@ -977,14 +879,11 @@
 
       function commands() {
         return [
-          { name: 'Systems & Open Source', meta: 'Section', run: () => { location.hash = 'systems'; } },
-          { name: 'Experience & Education', meta: 'Section', run: () => { location.hash = 'experience'; } },
-          { name: 'Open Resume — CE & Software Dev (EN)', meta: 'A4 PDF', run: () => window.open('cv.html#ti-en', '_blank') },
-          { name: 'Abrir CV — Creador de Experiencias & Software (ES)', meta: 'A4 PDF', run: () => window.open('cv.html#ti-es', '_blank') },
-          { name: 'Toggle Dark / Light Mode', meta: 'Theme', run: () => setTheme(!document.documentElement.classList.contains('dark')) },
-          { name: 'Switch Language (ES ↔ EN)', meta: 'i18n', run: () => { lang = lang === 'en' ? 'es' : 'en'; localStorage.setItem('jh-meta-lang', lang); renderPage(); } },
-          { name: 'Copy Email (jholguinx@gmail.com)', meta: 'Clipboard', run: () => { navigator.clipboard.writeText(P.email).catch(() => {}); toast(`${P.email} copied`); } },
-          { name: 'View GitHub (@jfelipeholguin)', meta: 'External', run: () => window.open('https://github.com/jfelipeholguin', '_blank') }
+          { name: lang === 'es' ? 'Ir a Sistemas' : 'Go to Systems', meta: '#systems', run: () => { location.hash = 'systems'; } },
+          { name: lang === 'es' ? 'Ir a Experiencia & Formación' : 'Go to Experience & Education', meta: '#experience', run: () => { location.hash = 'experience'; } },
+          { name: lang === 'es' ? 'Abrir Hoja de Vida (A4 PDF)' : 'Open Resume (A4 PDF)', meta: 'PDF', run: () => window.open(`cv.html#ti-${lang}`, '_blank') },
+          { name: lang === 'es' ? 'Cambiar tema claro / oscuro' : 'Toggle Dark / Light Mode', meta: 'Theme', run: () => setTheme(!document.documentElement.classList.contains('dark')) },
+          { name: lang === 'es' ? 'Copiar correo' : 'Copy email', meta: P.email, run: () => { navigator.clipboard.writeText(P.email).catch(() => {}); toast(P.email); } }
         ];
       }
 
@@ -1006,7 +905,7 @@
           });
         });
       }
-      function openCmdk() { playTick(); overlay.classList.add('open'); input.value = ''; selIdx = 0; renderCmds(); setTimeout(() => input.focus(), 10); }
+      function openCmdk() { overlay.classList.add('open'); input.value = ''; selIdx = 0; renderCmds(); setTimeout(() => input.focus(), 10); }
       function closeCmdk() { overlay.classList.remove('open'); }
 
       $('#cmdkBtn').addEventListener('click', openCmdk);
