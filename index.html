@@ -644,18 +644,7 @@
 
     <div class="stripe-divider" aria-hidden="true"></div>
 
-    <!-- 3. SYSTEMS & OPEN SOURCE -->
-    <section class="rail screen-line-top screen-line-bottom panel-sec" id="systems" data-cid="systems-panel">
-      <header class="panel-head screen-line-bottom">
-        <h2 class="panel-title"><span id="secSystemsTitle">Sistemas</span><sup class="panel-sup">05</sup></h2>
-        <a class="panel-meta link-u" href="https://github.com/jfelipeholguin" target="_blank" rel="noopener">github.com/jfelipeholguin ↗</a>
-      </header>
-      <div class="dim-list" id="systemsList"></div>
-    </section>
-
-    <div class="stripe-divider" aria-hidden="true"></div>
-
-    <!-- 4. EXPERIENCE & EDUCATION -->
+    <!-- 3. EXPERIENCE & EDUCATION -->
     <section class="rail screen-line-top screen-line-bottom panel-sec" id="experience" data-cid="experience-panel">
       <header class="panel-head screen-line-bottom">
         <h2 class="panel-title" id="secExpTitle">Experiencia & Formación</h2>
@@ -717,7 +706,6 @@
           navExp: 'Experience',
           status: 'Available for Customer Experience & Software roles',
           tagline: 'Customer Experience Creator (CE) — bridging <span class="serif-italic" style="font-size:17px;color:var(--fg)">customer operations</span> with software development.',
-          sysTitle: 'Systems',
           expTitle: 'Experience & Education',
           cmdPlaceholder: 'Jump to section or action…'
         },
@@ -725,16 +713,9 @@
           navExp: 'Experiencia',
           status: 'Disponible para Experiencia al Cliente & Desarrollo',
           tagline: 'Creador de Experiencias (CE) — uniendo <span class="serif-italic" style="font-size:17px;color:var(--fg)">operación al cliente</span> con desarrollo de software.',
-          sysTitle: 'Sistemas',
           expTitle: 'Experiencia & Formación',
           cmdPlaceholder: 'Ir a una sección o acción…'
         }
-      };
-
-      const REPO_URLS = {
-        'dns-blocker': 'https://github.com/jfelipeholguin/dns-blocker',
-        'animus-kit': 'https://github.com/jfelipeholguin/animus-kit',
-        'mi-ruta': 'https://github.com/jfelipeholguin/app-killer'
       };
 
       function renderPage() {
@@ -744,34 +725,8 @@
         $('#navExp').textContent = C.navExp;
         $('#uiStatusBanner').textContent = C.status;
         $('#uiTagline').innerHTML = C.tagline;
-        $('#secSystemsTitle').textContent = C.sysTitle;
         $('#secExpTitle').textContent = C.expTitle;
         $('#cmdkInput').placeholder = C.cmdPlaceholder;
-
-        $('#systemsList').innerHTML = P.proyectos.map((p, i) => {
-          const repo = REPO_URLS[p.id];
-          return `
-            <div class="dim-row ${i === 0 ? 'open' : ''}" data-cid="sys-item-${p.id}">
-              <button class="sys-trigger" data-expand-row>
-                <span class="icon-tile">0${i + 1}</span>
-                <span class="sys-main">
-                  <span class="sys-title-wrap">
-                    <span class="sys-title">${esc(p.nombre)}</span>
-                    <span class="sys-sub">${esc(p.sub[lang])}</span>
-                  </span>
-                  <span class="sys-right">
-                    <span>2026</span>
-                    <span data-sign>${i === 0 ? '−' : '+'}</span>
-                  </span>
-                </span>
-              </button>
-              <div class="sys-expand">
-                <div>${esc(p.desc[lang])}</div>
-                ${repo ? `<div class="sys-links"><a class="link-u" style="color:var(--fg)" href="${repo}" target="_blank" rel="noopener">GitHub ↗</a></div>` : ''}
-              </div>
-            </div>
-          `;
-        }).join('');
 
         const expHtml = P.experiencia.map((e) => `
           <div class="exp-block ${e.past ? 'past' : ''}" data-cid="exp-${e.id}">
@@ -804,15 +759,6 @@
         `).join('');
 
         $('#experienceList').innerHTML = expHtml + eduHtml;
-
-        document.querySelectorAll('[data-expand-row]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const row = btn.closest('.dim-row');
-            const open = row.classList.toggle('open');
-            const sign = btn.querySelector('[data-sign]');
-            if (sign) sign.textContent = open ? '−' : '+';
-          });
-        });
       }
 
       $('#langToggle').addEventListener('click', () => {
@@ -835,7 +781,6 @@
 
       function commands() {
         return [
-          { name: lang === 'es' ? 'Ir a Sistemas' : 'Go to Systems', meta: '#systems', run: () => { location.hash = 'systems'; } },
           { name: lang === 'es' ? 'Ir a Experiencia & Formación' : 'Go to Experience & Education', meta: '#experience', run: () => { location.hash = 'experience'; } },
           { name: lang === 'es' ? 'Abrir Hoja de Vida (A4 PDF)' : 'Open Resume (A4 PDF)', meta: 'PDF', run: () => window.open(`cv.html#ti-${lang}`, '_blank') },
           { name: lang === 'es' ? 'Cambiar tema claro / oscuro' : 'Toggle Dark / Light Mode', meta: 'Theme', run: () => setTheme(!document.documentElement.classList.contains('dark')) },
