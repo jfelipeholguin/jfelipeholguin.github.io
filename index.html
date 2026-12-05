@@ -314,22 +314,11 @@
       color: var(--muted-fg);
     }
 
-    /* Compact 2-Column Metadata Strip (Only Location/Time + Email) */
+    /* Compact Metadata Strip (Email only) */
     .overview-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      display: flex;
+      align-items: center;
       padding: 12px 16px;
-      gap: 10px 24px;
-      position: relative;
-    }
-    .overview-grid::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      border-left: 1px dashed var(--line);
-      pointer-events: none;
     }
     .ov-item {
       display: flex;
@@ -600,15 +589,11 @@
 </head>
 <body>
 
-  <!-- Sticky Header (no duplicate JH logo) -->
+  <!-- Sticky Header -->
   <header class="site-header" data-cid="site-header">
     <div class="rail screen-line-top screen-line-bottom header-inner">
-      <a href="#" class="home-link" data-cid="brand-mark" aria-label="Home">~/</a>
-
       <nav class="nav-links" data-cid="desktop-nav">
-        <a href="#systems" id="navSystems">Sistemas</a>
         <a href="#experience" id="navExp">Experiencia</a>
-        <a href="cv.html#ti-es" target="_blank" rel="noopener" id="navResume">Hoja de Vida</a>
       </nav>
 
       <div class="header-tools" data-cid="header-tools">
@@ -647,14 +632,9 @@
 
     <div class="stripe-divider" aria-hidden="true"></div>
 
-    <!-- 2. METADATA STRIP (Unique facts only: Time/Location & Email) -->
+    <!-- 2. METADATA STRIP (Email only) -->
     <section class="rail screen-line-top screen-line-bottom" data-cid="overview-panel">
       <div class="overview-grid">
-        <div class="ov-item" data-cid="ov-time">
-          <span class="ov-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></span>
-          <span class="ov-text mono"><span id="liveClock">--:--:--</span> <span class="muted">· Medellín, CO (UTC-5)</span></span>
-        </div>
-
         <div class="ov-item" data-cid="ov-email">
           <span class="ov-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg></span>
           <button class="ov-text link-u mono" id="copyEmailInline">jholguinx@gmail.com</button>
@@ -721,23 +701,6 @@
         el._t = setTimeout(() => el.classList.remove('show'), 2000);
       }
 
-      function tickClock() {
-        try {
-          const now = new Date().toLocaleTimeString('en-GB', {
-            timeZone: 'America/Bogota',
-            hour12: false,
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit'
-          });
-          $('#liveClock').textContent = now;
-        } catch (_) {
-          $('#liveClock').textContent = new Date().toTimeString().slice(0, 8);
-        }
-      }
-      tickClock();
-      setInterval(tickClock, 1000);
-
       function setTheme(dark) {
         document.documentElement.classList.toggle('dark', dark);
         localStorage.setItem('jh-meta-theme', dark ? 'dark' : 'light');
@@ -751,9 +714,7 @@
 
       const COPY = {
         en: {
-          navSystems: 'Systems',
           navExp: 'Experience',
-          navResume: 'Resume',
           status: 'Available for Customer Experience & Software roles',
           tagline: 'Customer Experience Creator (CE) — bridging <span class="serif-italic" style="font-size:17px;color:var(--fg)">customer operations</span> with software development.',
           sysTitle: 'Systems',
@@ -761,9 +722,7 @@
           cmdPlaceholder: 'Jump to section or action…'
         },
         es: {
-          navSystems: 'Sistemas',
           navExp: 'Experiencia',
-          navResume: 'Hoja de Vida',
           status: 'Disponible para Experiencia al Cliente & Desarrollo',
           tagline: 'Creador de Experiencias (CE) — uniendo <span class="serif-italic" style="font-size:17px;color:var(--fg)">operación al cliente</span> con desarrollo de software.',
           sysTitle: 'Sistemas',
@@ -782,10 +741,7 @@
         const C = COPY[lang];
         document.documentElement.lang = lang;
         $('#langToggle').textContent = lang === 'en' ? 'ES' : 'EN';
-        $('#navSystems').textContent = C.navSystems;
         $('#navExp').textContent = C.navExp;
-        $('#navResume').textContent = C.navResume;
-        $('#navResume').href = `cv.html#ti-${lang}`;
         $('#uiStatusBanner').textContent = C.status;
         $('#uiTagline').innerHTML = C.tagline;
         $('#secSystemsTitle').textContent = C.sysTitle;
