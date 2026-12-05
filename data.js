@@ -1,96 +1,31 @@
 // Single Source of Truth · Living Portfolio & Swiss Editorial A4 CVs (ES / EN)
 window.PERFIL = {
   nombre: 'Juan Holguín',
-  ciudad: { es: 'Medellín, Colombia (UTC-5)', en: 'Medellín, Colombia (UTC-5 / EST)' },
+  ciudad: { es: 'Medellín, Colombia (UTC-5)', en: 'Medellín, Colombia (UTC-5)' },
   email: 'jholguinx@gmail.com',
   telefono: '',
   github: 'github.com/jfelipeholguin',
   liveUrl: 'jfelipeholguin.github.io',
 
-  ui: {
-    es: {
-      locationShort: 'Medellín',
-      available: 'Disponible',
-      heroRole: 'Support & Systems Engineer',
-      heroSub: 'Linux Ubuntu 24.04 · Python · SQL · DNS/TLS · Operación Tigo N1',
-      metricSystems: '5 Sistemas',
-      badgeSystems: 'En producción local',
-      metricOps: 'Tigo · Emtelco',
-      badgeOps: 'Soporte N1 & Ventas',
-      btnTest: 'Probar',
-      tabHome: 'Inicio',
-      tabCraft: 'Craft',
-      tabNotes: 'Notas & CV',
-      cmdPlaceholder: 'Escribe un comando o busca un sistema…',
-      menuInspect: 'Inspeccionar UI (data-cid)',
-      menuTheme: 'Cambiar tema',
-      menuLang: 'Switch to English (EN)',
-      menuExport: 'Exportar Dossier IA (.md)',
-      menuCvTi: 'CV Soporte TI & Sistemas (A4)',
-      menuCvSac: 'CV Servicio & Ventas (A4)',
-      copiedEmail: 'Correo copiado',
-      cvCardTiTitle: 'CV Soporte TI & Sistemas',
-      cvCardTiSub: 'Support Engineer · NOC/N1 · Auxiliar TI · Linux & SQL (ES / EN)',
-      cvCardSacTitle: 'CV Atención Digital & Ventas',
-      cvCardSacSub: 'Telecomunicaciones · Chat Remoto · PQR & Venta Cruzada',
-      openPdf: 'Abrir A4',
-      sepWriting: 'NOTAS DE INGENIERÍA (/WRITING)',
-      sepUses: 'ENTORNO REAL DE OPERACIÓN (/USES)',
-      sepActive: 'PRESENTE & HITOS ACTIVOS',
-      sepPast: 'HISTORIAL CERRADO'
-    },
-    en: {
-      locationShort: 'Medellín · EST',
-      available: 'Available',
-      heroRole: 'Technical Support & Systems',
-      heroSub: 'Ubuntu 24.04 · Python · PostgreSQL/SQLite · DNS-over-TLS · Telecom N1',
-      metricSystems: '5 Systems',
-      badgeSystems: 'Live in browser',
-      metricOps: 'Tigo · Emtelco',
-      badgeOps: 'Tier-1 ISP Support',
-      btnTest: 'Launch',
-      tabHome: 'Index',
-      tabCraft: 'Craft',
-      tabNotes: 'Notes & CV',
-      cmdPlaceholder: 'Type a command or jump to a live demo…',
-      menuInspect: 'Inspect UI (data-cid)',
-      menuTheme: 'Toggle theme',
-      menuLang: 'Cambiar a Español (ES)',
-      menuExport: 'Export AI Dossier (.md)',
-      menuCvTi: 'Technical Support & Systems CV (A4)',
-      menuCvSac: 'Customer Support & Sales CV (A4)',
-      copiedEmail: 'Email copied',
-      cvCardTiTitle: 'Technical Support & Infra CV',
-      cvCardTiSub: 'Support Engineer · Tier 1/2 · Linux, DNS, SQL & Scripting (EN / ES)',
-      cvCardSacTitle: 'Customer Operations & Sales CV',
-      cvCardSacSub: 'ISP Support · Digital Chat · SLA & Cross-selling',
-      openPdf: 'Open A4',
-      sepWriting: 'ENGINEERING NOTES (/WRITING)',
-      sepUses: 'PRODUCTION ENVIRONMENT (/USES)',
-      sepActive: 'CURRENT & ACTIVE MILESTONES',
-      sepPast: 'PAST ARCHIVE'
-    }
-  },
-
   titulares: {
     es: {
-      ti: 'Soporte Técnico N1/N2 · Automatización Linux · SQL & Redes',
-      servicio: 'Asesor Comercial y de Soporte N1 · Telecomunicaciones (Tigo)'
+      ti: 'Creador de Experiencias (CE) · Desarrollo de Software & Automatización',
+      servicio: 'Creador de Experiencias (CE) · Servicio al Cliente & Venta Cruzada'
     },
     en: {
-      ti: 'Technical Support Engineer (Tier 1/2) · Linux, SQL, DNS & Automation',
-      servicio: 'Customer Support & Inside Sales Specialist · Telecom (ISP)'
+      ti: 'Customer Experience Creator (CE) · Software Development & Automation',
+      servicio: 'Customer Experience Creator (CE) · Service & Inside Sales'
     }
   },
 
   resumen: {
     es: {
-      ti: 'Especialista de soporte N1 en telecomunicaciones (cuenta Tigo en Emtelco) con formación en Desarrollo de Software (CESDE). Combino atención de incidentes reales de conectividad bajo SLA estricto con ingeniería práctica sobre Ubuntu Linux 24.04 LTS: construyo clasificadores heurísticos para Genesys (<1 ms), demonios systemd con DNS-over-TLS inmutable, servidores Python 24/7 con SQLite WAL / PostgreSQL y túneles Cloudflare Zero-Trust.',
-      servicio: 'Asesor comercial y de soporte en la cuenta Tigo (Emtelco) para servicios Hogar (fibra/HFC, Wi-Fi, TV) y Móvil (planes, datos, facturación). Enfocado en resolución en primer contacto (FCR), trazabilidad impecable de PQR/radicados en Genesys y cierre consultivo de venta cruzada, respaldado por formación técnica en CESDE.'
+      ti: 'Creador de Experiencias (CE) en Emtelco (cuenta Tigo Colombia) con 2 semestres de Desarrollo de Software en CESDE. Combino la atención directa de clientes Hogar y Móvil bajo indicadores de calidad con la creación de herramientas web y automatizaciones prácticas en Python, JavaScript y SQL.',
+      servicio: 'Creador de Experiencias (CE) en la cuenta Tigo (Emtelco), canal telefónico para servicios Hogar (internet, TV, telefonía) y Móvil (planes, datos, facturación). Enfocado en resolución en primer contacto, gestión trazable de PQR/radicados en Genesys y cierre consultivo de venta cruzada.'
     },
     en: {
-      ti: 'Tier-1 Telecom Support Specialist (Tigo account at Emtelco) with Software Development training (CESDE) in Medellín (UTC-5). I bridge high-volume customer incident triage under strict SLAs with hands-on systems engineering on Ubuntu 24.04 LTS—building <1 ms heuristic call parsers, dual-daemon systemd DNS-over-TLS guards, 24/7 Python + SQLite WAL / PostgreSQL services, Cloudflare Tunnels, and deterministic UI governance kits.',
-      servicio: 'Customer Support and Inside Sales Specialist on the Tigo telecom account (Emtelco), handling Home Fiber/HFC, Wi-Fi, TV, and Mobile billing/data inquiries. Proven track record in First-Contact Resolution (FCR), structured Genesys CRM ticketing, PQR escalation, and consultative cross-selling.'
+      ti: 'Customer Experience Creator (CE) at Emtelco (Tigo Colombia account) with 2 semesters of Software Development at CESDE. I combine direct Home & Mobile customer operations under strict quality metrics with practical web tooling and automation in Python, JavaScript, and SQL.',
+      servicio: 'Customer Experience Creator (CE) on the Tigo account (Emtelco), handling inbound Home (internet, TV, voice) and Mobile (plans, data, billing) inquiries. Focused on first-contact resolution, accurate Genesys PQR/ticket tracking, and consultative cross-selling.'
     }
   },
 
@@ -100,34 +35,34 @@ window.PERFIL = {
       tag: 'ACT',
       past: false,
       cargo: {
-        es: 'Asesor de Soporte N1, Servicio y Venta Cruzada · Cuenta Tigo',
-        en: 'Tier-1 Technical Support & Sales Advisor · Tigo ISP Account'
+        es: 'Creador de Experiencias (CE) · Cuenta Tigo',
+        en: 'Customer Experience Creator (CE) · Tigo Account'
       },
       empresa: 'Emtelco S.A.S.',
       periodo: { es: 'Mar 2026 – Actual', en: 'Mar 2026 – Present' },
       bullets: {
         es: {
           ti: [
-            'Diagnóstico técnico de primer nivel en servicios Hogar (fibra/HFC, Wi-Fi, ONT/módem, TV) y Móvil, ejecutando pruebas guiadas de conectividad y escalamiento documentado a Nivel 2.',
-            'Gestión integral de tickets, radicados, traslados y PQR sobre Genesys Cloud y CRM de telecomunicaciones cumpliendo indicadores ANS (SLA), TMO y FCR.',
-            'Diseñé por iniciativa propia un motor heurístico en JavaScript + SQLite (Captura Tigo) capaz de estructurar en <1 ms UUIDs, cédulas, líneas y radicados para eliminar errores manuales.'
+            'Atención telefónica a clientes Hogar y Móvil de Tigo: gestión de solicitudes, facturación, traslados, cambios de plan y PQR en Genesys.',
+            'Asesoría comercial y cierre de venta cruzada (mejora de planes hogar y servicios móviles) cumpliendo metas de calidad y tiempos de atención.',
+            'Construí por iniciativa propia una herramienta web en JavaScript + SQLite (Captura Tigo) para clasificar automáticamente datos de llamada y reducir errores de registro.'
           ],
           servicio: [
-            'Atención multicanal telefónica para clientes Hogar y Móvil: soporte de red, facturación, cambios de plan, traslados y retención.',
-            'Cierre constante de venta cruzada (upgrades de velocidad hogar, planes pospago y servicios adicionales) durante llamadas de servicio.',
-            'Tipificación exacta de radicados y PQR en Genesys Cloud manteniendo altos estándares de calidad y empatía.'
+            'Atención integral en línea Hogar y Móvil: solución de requerimientos, facturación, cambios de plan, traslados y retención.',
+            'Venta cruzada constante (upgrades de velocidad hogar, planes pospago y servicios adicionales) durante la llamada de servicio.',
+            'Registro preciso de interacciones, radicados y PQR en Genesys cumpliendo indicadores de TMO, calidad y satisfacción.'
           ]
         },
         en: {
           ti: [
-            'Deliver Tier-1 troubleshooting for Home ISP (Fiber/HFC, Wi-Fi, ONT/modem, IPTV) and Mobile services, isolating connectivity faults and escalating structured repro notes to Tier-2 NOC.',
-            'Manage high-volume incident tickets, service relocations, and PQR workflows in Genesys Cloud & telecom CRMs within strict SLA, AHT, and FCR targets.',
-            'Engineered a standalone <1 ms heuristic parser (JavaScript + SQLite) to auto-classify raw Genesys UUIDs, national IDs, phone lines, and ticket IDs from clipboard dumps.'
+            'Deliver inbound customer experience for Tigo Home & Mobile accounts: handling billing, service relocations, plan changes, and PQR tracking in Genesys.',
+            'Drive consultative cross-selling (broadband upgrades and mobile plans) while meeting quality and handle-time benchmarks.',
+            'Built a standalone JavaScript + SQLite web tool (Captura Tigo) to auto-classify call details and eliminate manual logging errors.'
           ],
           servicio: [
-            'Handle inbound Home & Mobile customer inquiries covering connectivity troubleshooting, billing, plan upgrades, and service relocations.',
-            'Drive consistent cross-selling revenue (broadband speed upgrades and mobile postpaid plans) embedded within support interactions.',
-            'Maintain rigorous ticket hygiene and PQR documentation in Genesys Cloud under strict quality and CSAT benchmarks.'
+            'Handle inbound Home & Mobile customer inquiries covering billing, plan upgrades, service relocations, and retention.',
+            'Drive consistent cross-selling revenue embedded within customer service interactions.',
+            'Maintain accurate ticket hygiene and PQR documentation in Genesys under strict quality and CSAT benchmarks.'
           ]
         }
       }
@@ -137,18 +72,18 @@ window.PERFIL = {
       tag: '2025',
       past: true,
       cargo: {
-        es: 'Operario de Producción y Control Operativo',
-        en: 'Operations & Quality Control Associate'
+        es: 'Operario de Producción',
+        en: 'Production Operator'
       },
       empresa: 'Jagy Cap',
       periodo: { es: '2025 · 5 meses', en: '2025 · 5 months' },
       bullets: {
         es: {
-          ti: ['Cumplimiento estricto de estándares operativos de planta, trazabilidad por lote y metas diarias de calidad.'],
-          servicio: ['Cumplimiento estricto de estándares operativos, control de calidad y metas diarias de turno.']
+          ti: ['Cumplimiento de estándares operativos, control de calidad por lote y metas diarias de producción.'],
+          servicio: ['Cumplimiento de estándares operativos, control de calidad y metas diarias de turno.']
         },
         en: {
-          ti: ['Executed standardized production workflows, batch quality verification, and daily operational targets.'],
+          ti: ['Executed standardized production workflows, batch quality checks, and daily operational targets.'],
           servicio: ['Executed standardized production workflows, quality checks, and daily shift targets.']
         }
       }
@@ -162,9 +97,9 @@ window.PERFIL = {
       past: false,
       titulo: {
         es: 'Técnico Laboral en Asesoría Comercial y de Servicio',
-        en: 'Technical Certificate in Commercial Advisory & Customer Operations'
+        en: 'Technical Certificate in Commercial Advisory & Customer Service'
       },
-      lugar: 'CESDE · Medellín',
+      lugar: 'CESDE',
       periodo: { es: 'Certificación: Ene 2027', en: 'Expected: Jan 2027' }
     },
     {
@@ -172,160 +107,96 @@ window.PERFIL = {
       tag: '2SEM',
       past: false,
       titulo: {
-        es: 'Técnico en Desarrollo de Software (2 semestres aprobados)',
-        en: 'Software Development Program (2 semesters completed)'
+        es: 'Desarrollo de Software (2 semestres cursados)',
+        en: 'Software Development (2 semesters completed)'
       },
-      lugar: 'CESDE · Medellín',
-      periodo: { es: ' Lógica, Python, SQL & Web', en: 'Logic, Python, SQL & Web' }
+      lugar: 'CESDE',
+      periodo: { es: 'Lógica, Python, SQL & Web', en: 'Logic, Python, SQL & Web' }
     }
   ],
 
   habilidades: {
     es: {
       ti: [
-        'Linux Ubuntu 24.04 LTS (CLI, bash)', 'systemd & journalctl', 'Redes: IPv4, DNS, DNS-over-TLS',
-        'Python 3 (HTTP servers, daemons)', 'PostgreSQL & SQLite (WAL)', 'JavaScript ES6+ · HTML5 · CSS3',
-        'Cloudflare Tunnel, Workers & D1', 'Android SDK · ADB · Device Owner MDM',
-        'Git & GitHub CLI', 'Genesys Cloud · Soporte N1 · ANS/SLA'
+        'JavaScript · HTML5 · CSS3', 'Python 3', 'SQL (SQLite, PostgreSQL)',
+        'Linux (Ubuntu)', 'Git & GitHub', 'Genesys & CRM',
+        'Experiencia al Cliente (CE)', 'Venta Cruzada & PQR'
       ],
       servicio: [
-        'Genesys Cloud & CRM Telecom', 'Diagnóstico N1 Hogar (Fibra, Wi-Fi, TV)', 'Soporte Móvil & Facturación',
-        'Venta Cruzada Consultiva', 'Gestión de PQR y Radicados', 'Indicadores TMO, FCR y CSAT',
-        'Redacción y Ortografía Impecable', 'Excel, Ofimática y Automatización IA'
+        'Genesys & CRM', 'Atención Hogar y Móvil', 'Venta Cruzada Consultiva',
+        'Gestión de PQR y Radicados', 'Indicadores TMO, FCR y CSAT',
+        'Comunicación Asertiva', 'Ofimática & Herramientas Digitales'
       ]
     },
     en: {
       ti: [
-        'Ubuntu Linux 24.04 LTS (bash, CLI)', 'systemd Daemons & journalctl', 'Networking: DNS, DoT, HTTP/TLS',
-        'Python 3 (HTTP APIs, Watchdogs)', 'PostgreSQL & SQLite (WAL mode)', 'JavaScript ES6+ · React/Next.js',
-        'Cloudflare Tunnels, Workers & Pages', 'Android ADB & DevicePolicyManager',
-        'Git & GitHub Workflows', 'Genesys Cloud · Tier-1 Triage · SLAs'
+        'JavaScript · HTML5 · CSS3', 'Python 3', 'SQL (SQLite, PostgreSQL)',
+        'Linux (Ubuntu)', 'Git & GitHub', 'Genesys & CRM',
+        'Customer Experience (CE)', 'Cross-Selling & PQR'
       ],
       servicio: [
-        'Genesys Cloud & Telecom CRMs', 'Tier-1 ISP Troubleshooting', 'Billing & Account Reconciliation',
-        'Consultative Cross-Selling', 'PQR & Escalation Management', 'SLA, AHT & FCR Metrics',
-        'Clear Written Communication', 'Spreadsheets & AI Workflow Tooling'
+        'Genesys & Telecom CRMs', 'Home & Mobile Service', 'Consultative Cross-Selling',
+        'PQR & Ticket Management', 'SLA, AHT & CSAT Metrics',
+        'Clear Communication', 'Spreadsheets & Digital Tooling'
       ]
     }
   },
 
   idiomas: {
-    es: 'Español nativo · Inglés técnico A2 (lectura fluida de logs/documentación; conversación B1 en progreso)',
-    en: 'Spanish (Native) · English (Technical reading/docs fluent; A2/B1 spoken in active daily training)'
+    es: 'Español nativo · Inglés básico (en formación)',
+    en: 'Spanish (Native) · English (Basic, in active training)'
   },
 
   proyectos: [
     {
       id: 'captura-tigo',
-      nombre: 'Captura Tigo N1',
-      sub: { es: 'JS · Python · SQLite · Heurística <1 ms', en: 'JS · Python · SQLite · <1 ms Call Parser' },
-      badge: { es: 'Craft vivo', en: 'Live Craft' },
-      badgeTone: 'green',
-      demoTab: 'captura',
+      nombre: 'Captura Tigo',
+      sub: { es: 'JS · Python · SQLite · Clasificador de llamadas', en: 'JS · Python · SQLite · Call Data Parser' },
       stack: ['JavaScript', 'Python', 'SQLite'],
       desc: {
-        es: 'Motor heurístico sin dependencias que clasifica en <1 ms volcados crudos de llamadas Genesys (UUID, cédula, múltiples celulares, plan Tigo, dirección y radicado) con persistencia local.',
-        en: 'Zero-dependency heuristic parser classifying raw Genesys telecom call dumps (UUID, national ID, phone lines, ISP plan, address, ticket ID) in <1 ms with local SQLite persistence.'
+        es: 'Herramienta web para capturar y clasificar automáticamente datos de una llamada (UUID, cédula, teléfonos, plan, dirección y radicado) con guardado local.',
+        en: 'Web tool to capture and auto-classify customer call details (UUID, national ID, phone numbers, plan, address, ticket ID) with local persistence.'
       }
     },
     {
       id: 'dns-blocker',
-      nombre: 'DNS Guard DoT',
-      sub: { es: 'Python · systemd · DNS-over-TLS · 0444', en: 'Python · systemd · DNS-over-TLS · Self-healing' },
-      badge: { es: 'Craft vivo', en: 'Live Craft' },
-      badgeTone: 'green',
-      demoTab: 'dns',
+      nombre: 'DNS Blocker',
+      sub: { es: 'Python · systemd · DNS-over-TLS', en: 'Python · systemd · DNS-over-TLS' },
       stack: ['Python', 'systemd', 'DNS-over-TLS'],
       desc: {
-        es: 'Separación de privilegios en Linux (servicio usuario + demonio root) que fuerza DNS-over-TLS en systemd-resolved con estado inmutable 0444 y auto-reparación en 0.8 s ante sabotaje.',
-        en: 'Privilege-separated Linux daemon pair enforcing NextDNS over TLS via systemd-resolved, backed by root 0444 lock state and sub-second self-healing against config tampering.'
+        es: 'Bloqueo DNS con NextDNS sobre TLS en systemd-resolved, con modo enfoque bloqueado y servicio vigilante de sistema.',
+        en: 'DNS filtering with NextDNS over TLS on systemd-resolved, featuring a locked focus mode and system watchdog service.'
       }
     },
     {
       id: 'animus-kit',
-      nombre: 'Animus UI Kit & Linter',
-      sub: { es: 'SKILL.md · AST Linter · Inspector data-cid', en: 'Agentic UI Governance · AST Linter · data-cid' },
-      badge: { es: 'Craft vivo', en: 'Live Craft' },
-      badgeTone: 'green',
-      demoTab: 'taste',
-      stack: ['Node CLI', 'CSS Tokens', 'DOM Inspector'],
+      nombre: 'Animus UI Kit',
+      sub: { es: 'Tokens CSS · Inspector data-cid · Validador', en: 'CSS Tokens · data-cid Inspector · Linter' },
+      stack: ['Node CLI', 'CSS Tokens', 'DOM'],
       desc: {
-        es: 'Sistema de diseño determinista para agentes IA ("Agents with Taste"): tokens editoriales, puente de inspección quirúrgica data-cid y validador automático verify-ui.js.',
-        en: 'Deterministic design governance for AI coding agents ("Agents with Taste"): editorial tokens, surgical data-cid DOM coordinate bridge, and automated verify-ui.js linter.'
+        es: 'Librería de tokens editoriales, inspector de componentes data-cid y validador automático de reglas UI.',
+        en: 'Editorial design tokens library, data-cid component inspector, and automated UI rules validator.'
       }
     },
     {
       id: 'project-hub',
-      nombre: 'Project Hub 24/7',
+      nombre: 'Project Hub',
       sub: { es: 'Python HTTP · SQLite WAL · Cloudflare Tunnel', en: 'Python HTTP · SQLite WAL · Cloudflare Tunnel' },
-      badge: { es: 'Consola', en: 'Console' },
-      badgeTone: 'blue',
-      demoTab: 'infra',
       stack: ['Python', 'SQLite WAL', 'Cloudflare'],
       desc: {
-        es: 'Servidor multi-hilo en Python con SQLite en modo WAL, respaldos automáticos, supervisor watchdog con auto-reinicio y exposición Zero-Trust vía cloudflared.',
-        en: 'Multi-threaded Python HTTP hub backed by SQLite WAL, automated rotating backups, self-restarting watchdog daemon, and outbound Cloudflare Zero-Trust tunnel.'
+        es: 'Manejador local de proyectos con servidor HTTP en Python, SQLite en modo WAL, respaldos y túnel Cloudflare.',
+        en: 'Local project manager with Python HTTP server, SQLite WAL persistence, backups, and Cloudflare Tunnel access.'
       }
     },
     {
       id: 'mi-ruta',
-      nombre: 'Mi Ruta Postgres & MDM',
-      sub: { es: 'PostgreSQL · Sync Offline · Android MDM', en: 'PostgreSQL · Offline Sync · Android MDM' },
-      badge: { es: 'Consola', en: 'Console' },
-      badgeTone: 'blue',
-      demoTab: 'infra',
-      stack: ['PostgreSQL', 'Node Tests', 'Android ADB'],
+      nombre: 'Mi Ruta & App Killer',
+      sub: { es: 'PostgreSQL · Sync Offline · Android ADB', en: 'PostgreSQL · Offline Sync · Android ADB' },
+      stack: ['PostgreSQL', 'Python', 'ADB'],
       desc: {
-        es: 'Motor relacional en PostgreSQL con sincronización offline LAN/Android verificada por contratos Node, complementado con herramientas Android Device Owner vía ADB.',
-        en: 'PostgreSQL single-source engine with conflict-free offline sync and zero-dependency Node contract tests, paired with Android Device Owner MDM policies via ADB.'
+        es: 'App de finanzas personales con PostgreSQL y sincronización offline, junto a herramientas de gestión Android vía ADB.',
+        en: 'Personal finance app backed by PostgreSQL with offline sync, alongside Android management tools via ADB.'
       }
     }
-  ],
-
-  writing: [
-    {
-      id: 'note-genesys',
-      date: '2026 · 01',
-      title: {
-        es: 'Triaje N1 en <1 ms: eliminando errores de tipificación en llamadas de telecomunicaciones',
-        en: 'Sub-millisecond N1 Triage: Eliminating CRM Typo Drift in Live Telecom Calls'
-      },
-      body: {
-        es: 'Problema: En una llamada real de soporte ISP, el agente recibe UUID de Genesys, cédula, 2 teléfonos, dirección y radicado en segundos; alternar entre 6 campos rompe el ritmo y genera reprocesos. Diseño: Un único input sin pérdida de foco que evalúa cada línea contra una cascada determinista de expresiones regulares (UUID v4 → Email → Celular 10d prefijo 3 → Keywords Plan/Dirección → CC 6-10d → Alfanumérico Radicado) con reconciliación localStorage + SQLite. Resultado: Clasificación en <1 ms y notas de escalamiento N2 limpias en 1 clic.',
-        en: 'Problem: During live ISP support calls, agents juggle Genesys UUIDs, national IDs, multiple callback lines, addresses, and ticket IDs across slow tabs. Architecture: A single focus-locked input running a deterministic regex waterfall (UUID → Email → 10-digit mobile → Plan/Address tokens → National ID → Alphanumeric ticket) with dual localStorage + SQLite persistence. Result: <1 ms parsing latency and standardized Tier-2 escalation notes.'
-      }
-    },
-    {
-      id: 'note-dns',
-      date: '2026 · 02',
-      title: {
-        es: 'DNS-over-TLS a prueba de sabotaje en Linux con separación de privilegios systemd',
-        en: 'Tamper-Resistant DNS-over-TLS on Linux via Dual-Daemon systemd Privilege Separation'
-      },
-      body: {
-        es: 'Problema: Los bloqueadores por navegador o /etc/hosts se desactivan con un clic o sufren fugas DNS. Diseño: Dividí la arquitectura en dos servicios: una UI sin privilegios (systemd --user) y un guardián root (dns-blocker-guard.service) dueño de /var/lib/dns-blocker/state.json (modo 0444) y /etc/systemd/resolved.conf.d/nextdns.conf (DNSOverTLS=yes, Domains=~.). Si el archivo es borrado durante una ventana activa, el guardián detecta la discrepancia y regenera el túnel TLS en <1 s.',
-        en: 'Problem: Browser extensions and /etc/hosts rules are trivially bypassed and leak plaintext DNS. Architecture: Split privilege across an unprivileged user UI service (systemd --user) and a root watchdog (dns-blocker-guard.service) owning an immutable 0444 state file and systemd-resolved DoT drop-in (Domains=~.). Any unauthorized deletion triggers automatic config regeneration and resolver reload in <1 s.'
-      }
-    },
-    {
-      id: 'note-taste',
-      date: '2026 · 03',
-      title: {
-        es: 'Agents with Taste: gobernando código generado por IA con SKILL.md, data-cid y validación AST',
-        en: 'Agents with Taste: Governing AI-Generated UIs with SKILL.md, data-cid, and AST Linting'
-      },
-      body: {
-        es: 'Problema: Los agentes de código tienden a producir interfaces saturadas de emojis, títulos redundantes y estilos inconsistentes. Diseño: Empaqueté mis reglas editoriales en Animus Kit: tokens CSS estrictos, numeración de componentes en vivo (inspector-cid.js que copia "data-cid · N elementos" al portapapeles para edición quirúrgica humano↔agente) y un linter Node (verify-ui.js) que bloquea cualquier entrega con violaciones estructurales.',
-        en: 'Problem: Coding agents default to visual clutter—decorative emojis, redundant headings, and inconsistent spacing. Architecture: Built Animus Kit: strict CSS design tokens, a live DOM coordinate bridge (inspector-cid.js copying "data-cid · N elements" on click for surgical human-to-agent edits), and an automated Node validator (verify-ui.js) enforcing zero-slop constraints before deployment.'
-      }
-    }
-  ],
-
-  uses: [
-    { k: 'OS & Kernel', v: 'Ubuntu 24.04.4 LTS · Linux 6.17 x86_64' },
-    { k: 'Hardware', v: 'Huawei MateBook D14 · Core i3-10110U · NVMe' },
-    { k: 'Daemons & Net', v: 'systemd · NextDNS DoT · Cloudflare Tunnel' },
-    { k: 'Data & Code', v: 'PostgreSQL · SQLite WAL · Python 3 · Node' },
-    { k: 'Agentic Stack', v: 'Animus Kit CLI (akit) · GitHub CLI · Linear MCP' }
   ]
 };
