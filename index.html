@@ -276,23 +276,7 @@
     .profile-main {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-    }
-    .profile-banner {
-      min-height: 40px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      padding: 8px 18px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      line-height: 1.4;
-      color: var(--muted-fg);
-    }
-    .status-live {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
+      justify-content: center;
     }
     .pulse-dot {
       width: 6px;
@@ -300,8 +284,16 @@
       border-radius: 50%;
       background: var(--ok);
       box-shadow: 0 0 0 3px color-mix(in oklab, var(--ok) 22%, transparent);
+      flex-shrink: 0;
     }
-    .profile-identity { padding: 14px 20px; }
+    .profile-identity { padding: 16px 20px; }
+    .profile-name-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .profile-name {
       margin: 0;
       font-size: 26px;
@@ -309,9 +301,17 @@
       letter-spacing: -0.03em;
       line-height: 1.15;
     }
+    .avail-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted-fg);
+    }
     .profile-tagline {
       margin: 4px 0 0;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--muted-fg);
     }
 
@@ -522,9 +522,10 @@
     .site-footer {
       padding: 12px 16px;
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
       align-items: center;
       gap: 12px;
+      flex-wrap: wrap;
       font-family: var(--font-mono);
       font-size: 11.5px;
       color: var(--muted-fg);
@@ -608,7 +609,6 @@
       .profile-grid { grid-template-columns: 1fr; }
       .avatar-cell { border-right: 0; border-bottom: 1px solid var(--line); justify-content: flex-start; padding: 14px 16px; }
       .avatar-monogram { width: 58px; height: 58px; font-size: 24px; }
-      .profile-banner { padding: 8px 16px; }
       .profile-identity { padding: 14px 16px; }
       .profile-name { font-size: 24px; }
       .overview-grid { padding: 12px 16px; }
@@ -654,36 +654,19 @@
         <div class="avatar-monogram" aria-hidden="true">JH</div>
       </div>
       <div class="profile-main">
-        <div class="profile-banner dot-grid">
-          <span class="status-live">
-            <span class="pulse-dot"></span>
-            <span id="uiStatusBanner">Disponible para Experiencia al Cliente & Desarrollo</span>
-          </span>
-        </div>
         <div class="profile-identity">
-          <h1 class="profile-name">Juan Holguín</h1>
-          <p class="profile-tagline" id="uiTagline">
-            Creador de Experiencias (CE) — uniendo <span class="serif-italic" style="font-size:17px;color:var(--fg)">operación al cliente</span> con desarrollo de software.
-          </p>
+          <div class="profile-name-row">
+            <h1 class="profile-name">Juan Holguín</h1>
+            <span class="avail-tag"><span class="pulse-dot"></span><span id="uiStatusBanner">Disponible</span></span>
+          </div>
+          <p class="profile-tagline" id="uiTagline">Creador de Experiencias (CE) · Desarrollo de Software</p>
         </div>
       </div>
     </section>
 
     <div class="stripe-divider" aria-hidden="true"></div>
 
-    <!-- 2. METADATA STRIP (Email only) -->
-    <section class="rail screen-line-top screen-line-bottom" data-cid="overview-panel">
-      <div class="overview-grid">
-        <div class="ov-item" data-cid="ov-email">
-          <span class="ov-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg></span>
-          <button class="ov-text link-u mono" id="copyEmailInline">jholguinx@gmail.com</button>
-        </div>
-      </div>
-    </section>
-
-    <div class="stripe-divider" aria-hidden="true"></div>
-
-    <!-- 3. EXPERIENCE & EDUCATION -->
+    <!-- 2. EXPERIENCE & EDUCATION -->
     <section class="rail screen-line-top screen-line-bottom panel-sec" id="experience" data-cid="experience-panel">
       <header class="panel-head screen-line-bottom">
         <h2 class="panel-title" id="secExpTitle">Experiencia & Formación</h2>
@@ -693,8 +676,9 @@
 
     <div class="stripe-divider" aria-hidden="true"></div>
 
-    <!-- FOOTER (Machine & source links only, zero repetition) -->
+    <!-- FOOTER (Discreet email + machine/source links) -->
     <footer class="rail screen-line-top screen-line-bottom site-footer" data-cid="site-footer">
+      <button class="link-u" id="copyEmailInline">jholguinx@gmail.com</button>
       <span>
         <a class="link-u" href="llms.txt" target="_blank" rel="noopener">llms.txt</a> ·
         <a class="link-u" href="https://github.com/jfelipeholguin/animus-kit" target="_blank" rel="noopener">animus-kit</a>
@@ -743,15 +727,15 @@
       const COPY = {
         en: {
           navExp: 'Experience',
-          status: 'Available for Customer Experience & Software roles',
-          tagline: 'Customer Experience Creator (CE) — bridging <span class="serif-italic" style="font-size:17px;color:var(--fg)">customer operations</span> with software development.',
+          status: 'Available',
+          tagline: 'Customer Experience Creator (CE) · Software Development',
           expTitle: 'Experience & Education',
           cmdPlaceholder: 'Jump to section or action…'
         },
         es: {
           navExp: 'Experiencia',
-          status: 'Disponible para Experiencia al Cliente & Desarrollo',
-          tagline: 'Creador de Experiencias (CE) — uniendo <span class="serif-italic" style="font-size:17px;color:var(--fg)">operación al cliente</span> con desarrollo de software.',
+          status: 'Disponible',
+          tagline: 'Creador de Experiencias (CE) · Desarrollo de Software',
           expTitle: 'Experiencia & Formación',
           cmdPlaceholder: 'Ir a una sección o acción…'
         }
