@@ -2,7 +2,7 @@
 <html lang="es-CO">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>CV · Juan Holguín</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -193,6 +193,24 @@
       background: var(--tag-bg);
       color: var(--ink);
       border: 1px solid var(--line);
+    }
+
+    @media screen and (max-width: 820px) {
+      body { background: var(--paper); font-size: 10pt; }
+      .toolbar { padding: 10px 12px; gap: 6px; }
+      .t-btn { height: 34px; padding: 0 11px; font-size: 12px; touch-action: manipulation; }
+      .sheet {
+        width: 100%;
+        margin: 0;
+        border: 0;
+        padding: 18px 16px 32px;
+      }
+      .cv-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .cv-name { font-size: 26pt; }
+      .cv-meta { text-align: left; }
+      .item-head { flex-direction: column; gap: 2px; }
+      .proj-grid, .two-col { grid-template-columns: 1fr; gap: 10px; }
+      .proj-top { flex-direction: column; gap: 2px; }
     }
 
     @media print {
