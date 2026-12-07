@@ -479,14 +479,34 @@
     }
     .exp-role { font-size: 13px; color: var(--muted-fg); margin-top: 2px; }
     .exp-period { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted-fg); }
-    .exp-list {
-      margin: 8px 0 0;
-      padding-left: 18px;
-      color: var(--muted-fg);
-      font-size: 13.5px;
-      line-height: 1.58;
+    .exp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
     }
-    .exp-list li { margin-bottom: 3px; }
+    .exp-details {
+      display: none;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+    }
+    .exp-block.open .exp-details { display: block; }
+    .exp-toggle {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted-fg);
+      margin-left: 8px;
+    }
+    .exp-toggle:hover { color: var(--fg); }
+    .exp-list {
+      margin: 0;
+      padding-left: 16px;
+      color: var(--muted-fg);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .exp-list li { margin-bottom: 4px; }
 
     /* Footer */
     .site-footer {
@@ -747,11 +767,16 @@
                 </div>
                 <div class="exp-role">${esc(e.cargo[lang])}</div>
               </div>
-              <span class="exp-period">${esc(e.periodo[lang])}</span>
+              <span class="exp-period">${esc(e.periodo[lang])}<button class="exp-toggle" data-exp-toggle aria-label="Detalle">+</button></span>
             </div>
-            <ul class="exp-list">
-              ${e.bullets[lang].ti.map((b) => `<li>${esc(b)}</li>`).join('')}
-            </ul>
+            <div class="exp-tags">
+              ${(e.tags ? e.tags[lang] : []).map((t) => `<span class="mono-tag">${esc(t)}</span>`).join('')}
+            </div>
+            <div class="exp-details">
+              <ul class="exp-list">
+                ${e.bullets[lang].ti.map((b) => `<li>${esc(b)}</li>`).join('')}
+              </ul>
+            </div>
           </div>
         `).join('');
 
@@ -768,6 +793,14 @@
         `).join('');
 
         $('#experienceList').innerHTML = expHtml + eduHtml;
+
+        document.querySelectorAll('[data-exp-toggle]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const block = btn.closest('.exp-block');
+            const open = block.classList.toggle('open');
+            btn.textContent = open ? '−' : '+';
+          });
+        });
       }
 
       $('#langToggle').addEventListener('click', () => {

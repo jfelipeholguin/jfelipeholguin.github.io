@@ -40,6 +40,10 @@ window.PERFIL = {
       },
       empresa: 'Emtelco S.A.S.',
       periodo: { es: 'Mar 2026 – Actual', en: 'Mar 2026 – Present' },
+      tags: {
+        es: ['Hogar & Móvil', 'Genesys · PQR', 'Venta cruzada', 'App Captura (JS/SQLite)'],
+        en: ['Home & Mobile', 'Genesys · PQR', 'Cross-selling', 'Captura App (JS/SQLite)']
+      },
       bullets: {
         es: {
           ti: [
@@ -77,6 +81,10 @@ window.PERFIL = {
       },
       empresa: 'Jagy Cap',
       periodo: { es: '2025 · 5 meses', en: '2025 · 5 months' },
+      tags: {
+        es: ['Control de calidad', 'Metas de producción'],
+        en: ['Quality control', 'Production targets']
+      },
       bullets: {
         es: {
           ti: ['Cumplimiento de estándares operativos, control de calidad por lote y metas diarias de producción.'],
