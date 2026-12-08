@@ -462,6 +462,24 @@
     }
     .exp-role { font-size: 13px; color: var(--muted-fg); margin-top: 2px; }
     .exp-period { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted-fg); }
+    .edu-block {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .edu-block:last-child { border-bottom: 0; }
+    .edu-title {
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--fg);
+      opacity: 0.8;
+      line-height: 1.35;
+    }
+    .edu-meta {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted-fg);
+      margin-top: 2px;
+    }
     .exp-tags {
       display: flex;
       flex-wrap: wrap;
@@ -645,12 +663,22 @@
 
     <div class="stripe-divider" aria-hidden="true"></div>
 
-    <!-- 2. EXPERIENCE & EDUCATION -->
+    <!-- 2. EXPERIENCE -->
     <section class="rail screen-line-top screen-line-bottom panel-sec" id="experience" data-cid="experience-panel">
       <header class="panel-head screen-line-bottom">
-        <h2 class="panel-title" id="secExpTitle">Experiencia & Formación</h2>
+        <h2 class="panel-title" id="secExpTitle">Experiencia</h2>
       </header>
       <div id="experienceList"></div>
+    </section>
+
+    <div class="stripe-divider" aria-hidden="true"></div>
+
+    <!-- 3. EDUCATION (Secondary, compact) -->
+    <section class="rail screen-line-top screen-line-bottom panel-sec" id="education" data-cid="education-panel">
+      <header class="panel-head screen-line-bottom">
+        <h2 class="panel-title" id="secEduTitle">Formación</h2>
+      </header>
+      <div id="educationList"></div>
     </section>
 
     <div class="stripe-divider" aria-hidden="true"></div>
@@ -706,12 +734,14 @@
       const COPY = {
         en: {
           navExp: 'Experience',
-          expTitle: 'Experience & Education',
+          expTitle: 'Experience',
+          eduTitle: 'Education',
           cmdPlaceholder: 'Jump to section or action…'
         },
         es: {
           navExp: 'Experiencia',
-          expTitle: 'Experiencia & Formación',
+          expTitle: 'Experiencia',
+          eduTitle: 'Formación',
           cmdPlaceholder: 'Ir a una sección o acción…'
         }
       };
@@ -722,6 +752,7 @@
         $('#langToggle').textContent = lang === 'en' ? 'ES' : 'EN';
         $('#navExp').textContent = C.navExp;
         $('#secExpTitle').textContent = C.expTitle;
+        $('#secEduTitle').textContent = C.eduTitle;
         $('#cmdkInput').placeholder = C.cmdPlaceholder;
 
         const expHtml = P.experiencia.map((e) => `
@@ -748,18 +779,14 @@
         `).join('');
 
         const eduHtml = P.educacion.map((ed) => `
-          <div class="exp-block" data-cid="edu-${ed.id}">
-            <div class="exp-head">
-              <div>
-                <div class="exp-company">${esc(ed.titulo[lang])}</div>
-                <div class="exp-role">${esc(ed.lugar)}</div>
-              </div>
-              <span class="exp-period">${esc(ed.periodo[lang])}</span>
-            </div>
+          <div class="edu-block" data-cid="edu-${ed.id}">
+            <div class="edu-title">${esc(ed.titulo[lang])}</div>
+            <div class="edu-meta">${esc(ed.lugar)} · ${esc(ed.periodo[lang])}</div>
           </div>
         `).join('');
 
-        $('#experienceList').innerHTML = expHtml + eduHtml;
+        $('#experienceList').innerHTML = expHtml;
+        $('#educationList').innerHTML = eduHtml;
 
         document.querySelectorAll('[data-exp-toggle]').forEach((btn) => {
           btn.addEventListener('click', () => {
