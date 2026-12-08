@@ -175,52 +175,16 @@
       height: var(--header-h);
       display: flex;
       align-items: center;
+      justify-content: flex-end;
       gap: 12px;
       padding: 0 12px 0 16px;
     }
-    .home-link {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--muted-fg);
-      transition: color 0.15s ease;
-    }
-    .home-link:hover { color: var(--fg); }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-left: auto;
-      font-size: 13px;
-      color: var(--muted-fg);
-    }
-    .nav-links a { transition: color 0.15s ease; }
-    .nav-links a:hover { color: var(--fg); }
 
     .header-tools {
       display: flex;
       align-items: center;
       gap: 6px;
-      padding-left: 10px;
-      border-left: 1px solid var(--line);
     }
-
-    .cmd-trigger {
-      height: 27px;
-      padding: 0 8px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--surface);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted-fg);
-      transition: border-color 0.15s ease, color 0.15s ease;
-    }
-    .cmd-trigger:hover { border-color: var(--subtle-fg); color: var(--fg); }
 
     .icon-btn {
       height: 27px;
@@ -632,14 +596,7 @@
   <!-- Sticky Header -->
   <header class="site-header" data-cid="site-header">
     <div class="rail screen-line-top screen-line-bottom header-inner">
-      <nav class="nav-links" data-cid="desktop-nav">
-        <a href="#experience" id="navExp">Experiencia</a>
-      </nav>
-
       <div class="header-tools" data-cid="header-tools">
-        <button class="cmd-trigger" id="cmdkBtn" data-cid="cmdk-trigger" aria-label="Command menu">
-          <kbd>⌘K</kbd>
-        </button>
         <button class="icon-btn" id="langToggle" data-cid="lang-toggle" title="Cambiar idioma">EN</button>
         <button class="icon-btn" id="themeToggle" data-cid="theme-toggle" title="Cambiar tema" aria-label="Toggle dark mode">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -693,14 +650,6 @@
     </footer>
   </main>
 
-  <!-- ⌘K Command Palette -->
-  <div class="cmdk-overlay" id="cmdkOverlay" data-cid="cmdk-overlay">
-    <div class="cmdk-dialog" role="dialog" aria-modal="true" aria-label="Command Palette">
-      <input class="cmdk-input" id="cmdkInput" type="text" placeholder="Ir a una sección o acción…" autocomplete="off">
-      <div class="cmdk-results" id="cmdkResults"></div>
-    </div>
-  </div>
-
   <div class="toast" id="toast" role="status" aria-live="polite">Copiado</div>
 
   <script src="data.js"></script>
@@ -733,16 +682,12 @@
 
       const COPY = {
         en: {
-          navExp: 'Experience',
           expTitle: 'Experience',
-          eduTitle: 'Education',
-          cmdPlaceholder: 'Jump to section or action…'
+          eduTitle: 'Education'
         },
         es: {
-          navExp: 'Experiencia',
           expTitle: 'Experiencia',
-          eduTitle: 'Formación',
-          cmdPlaceholder: 'Ir a una sección o acción…'
+          eduTitle: 'Formación'
         }
       };
 
@@ -750,10 +695,8 @@
         const C = COPY[lang];
         document.documentElement.lang = lang;
         $('#langToggle').textContent = lang === 'en' ? 'ES' : 'EN';
-        $('#navExp').textContent = C.navExp;
         $('#secExpTitle').textContent = C.expTitle;
         $('#secEduTitle').textContent = C.eduTitle;
-        $('#cmdkInput').placeholder = C.cmdPlaceholder;
 
         const expHtml = P.experiencia.map((e) => `
           <div class="exp-block ${e.past ? 'past' : ''}" data-cid="exp-${e.id}">
@@ -806,64 +749,6 @@
       $('#copyEmailInline').addEventListener('click', () => {
         navigator.clipboard.writeText(P.email).catch(() => {});
         toast(`${P.email}`);
-      });
-
-      // ─── ⌘K Command Palette ─────────────────────────────────────────────────
-      const overlay = $('#cmdkOverlay');
-      const input = $('#cmdkInput');
-      const results = $('#cmdkResults');
-      let selIdx = 0;
-      let visibleCmds = [];
-
-      function commands() {
-        return [
-          { name: lang === 'es' ? 'Ir a Experiencia & Formación' : 'Go to Experience & Education', meta: '#experience', run: () => { location.hash = 'experience'; } },
-          { name: lang === 'es' ? 'Abrir Hoja de Vida (A4 PDF)' : 'Open Resume (A4 PDF)', meta: 'PDF', run: () => window.open(`cv.html#ti-${lang}`, '_blank') },
-          { name: lang === 'es' ? 'Cambiar tema claro / oscuro' : 'Toggle Dark / Light Mode', meta: 'Theme', run: () => setTheme(!document.documentElement.classList.contains('dark')) },
-          { name: lang === 'es' ? 'Copiar correo' : 'Copy email', meta: P.email, run: () => { navigator.clipboard.writeText(P.email).catch(() => {}); toast(P.email); } }
-        ];
-      }
-
-      function renderCmds() {
-        const q = input.value.trim().toLowerCase();
-        visibleCmds = commands().filter((c) => !q || c.name.toLowerCase().includes(q) || c.meta.toLowerCase().includes(q));
-        if (selIdx >= visibleCmds.length) selIdx = 0;
-        results.innerHTML = visibleCmds.map((c, i) => `
-          <button class="cmdk-opt ${i === selIdx ? 'sel' : ''}" data-opt="${i}">
-            <span>${esc(c.name)}</span>
-            <span>${esc(c.meta)}</span>
-          </button>
-        `).join('');
-        results.querySelectorAll('[data-opt]').forEach((b) => {
-          b.addEventListener('click', () => {
-            const c = visibleCmds[Number(b.dataset.opt)];
-            closeCmdk();
-            if (c) c.run();
-          });
-        });
-      }
-      function openCmdk() { overlay.classList.add('open'); input.value = ''; selIdx = 0; renderCmds(); setTimeout(() => input.focus(), 10); }
-      function closeCmdk() { overlay.classList.remove('open'); }
-
-      $('#cmdkBtn').addEventListener('click', openCmdk);
-      overlay.addEventListener('click', (e) => { if (e.target === overlay) closeCmdk(); });
-      input.addEventListener('input', () => { selIdx = 0; renderCmds(); });
-
-      document.addEventListener('keydown', (e) => {
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-          e.preventDefault();
-          overlay.classList.contains('open') ? closeCmdk() : openCmdk();
-          return;
-        }
-        if (e.key === 'Escape') {
-          if (overlay.classList.contains('open')) closeCmdk();
-          return;
-        }
-        if (overlay.classList.contains('open') && visibleCmds.length) {
-          if (e.key === 'ArrowDown') { e.preventDefault(); selIdx = (selIdx + 1) % visibleCmds.length; renderCmds(); }
-          else if (e.key === 'ArrowUp') { e.preventDefault(); selIdx = (selIdx - 1 + visibleCmds.length) % visibleCmds.length; renderCmds(); }
-          else if (e.key === 'Enter') { e.preventDefault(); const c = visibleCmds[selIdx]; closeCmdk(); if (c) c.run(); }
-        }
       });
 
       renderPage();
