@@ -20,7 +20,6 @@
 
 ## Projects
 
-- **Captura Tigo:** Web tool in JavaScript, Python & SQLite to auto-classify call data.
 - **DNS Blocker:** https://github.com/jfelipeholguin/dns-blocker
 - **Animus UI Kit:** https://github.com/jfelipeholguin/animus-kit
 - **Project Hub / Mi Ruta / App Killer:** https://github.com/jfelipeholguin/app-killer

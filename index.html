@@ -294,19 +294,6 @@
       letter-spacing: -0.025em;
       line-height: 1.2;
     }
-    .role-band {
-      padding: 15px 20px;
-    }
-    .profile-tagline {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 500;
-      letter-spacing: -0.015em;
-      color: var(--fg);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
 
     /* Compact Metadata Strip (Email only) */
     .overview-grid {
@@ -360,9 +347,12 @@
     }
     .panel-title {
       margin: 0;
-      font-size: 18px;
+      font-family: var(--font-mono);
+      font-size: 11px;
       font-weight: 500;
-      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted-fg);
       line-height: 1.2;
     }
     .panel-sup {
@@ -604,8 +594,6 @@
       .avatar-monogram { width: 48px; height: 48px; font-size: 20px; }
       .profile-identity { padding: 12px 16px; }
       .profile-name { font-size: 20px; }
-      .role-band { padding: 12px 16px; }
-      .profile-tagline { font-size: 14px; }
       .overview-grid { padding: 12px 16px; }
       .exp-block { padding: 14px 16px; }
       .exp-head { flex-direction: column; gap: 2px; }
@@ -657,14 +645,7 @@
 
     <div class="stripe-divider" aria-hidden="true"></div>
 
-    <!-- 2. VALUE PROPOSITION (What I do, independent block) -->
-    <section class="rail screen-line-top screen-line-bottom role-band" data-cid="role-band">
-      <p class="profile-tagline" id="uiTagline">Creador de Experiencias · Software</p>
-    </section>
-
-    <div class="stripe-divider" aria-hidden="true"></div>
-
-    <!-- 3. EXPERIENCE & EDUCATION -->
+    <!-- 2. EXPERIENCE & EDUCATION -->
     <section class="rail screen-line-top screen-line-bottom panel-sec" id="experience" data-cid="experience-panel">
       <header class="panel-head screen-line-bottom">
         <h2 class="panel-title" id="secExpTitle">Experiencia & Formación</h2>
@@ -725,13 +706,11 @@
       const COPY = {
         en: {
           navExp: 'Experience',
-          tagline: 'Customer Experience · Software',
           expTitle: 'Experience & Education',
           cmdPlaceholder: 'Jump to section or action…'
         },
         es: {
           navExp: 'Experiencia',
-          tagline: 'Creador de Experiencias · Software',
           expTitle: 'Experiencia & Formación',
           cmdPlaceholder: 'Ir a una sección o acción…'
         }
@@ -742,7 +721,6 @@
         document.documentElement.lang = lang;
         $('#langToggle').textContent = lang === 'en' ? 'ES' : 'EN';
         $('#navExp').textContent = C.navExp;
-        $('#uiTagline').innerHTML = C.tagline;
         $('#secExpTitle').textContent = C.expTitle;
         $('#cmdkInput').placeholder = C.cmdPlaceholder;
 

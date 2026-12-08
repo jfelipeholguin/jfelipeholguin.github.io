@@ -21,11 +21,11 @@ window.PERFIL = {
   resumen: {
     es: {
       ti: 'Creador de Experiencias (CE) en Emtelco (cuenta Tigo Colombia) con 2 semestres de Desarrollo de Software en CESDE. Combino la atención directa de clientes Hogar y Móvil bajo indicadores de calidad con la creación de herramientas web y automatizaciones prácticas en Python, JavaScript y SQL.',
-      servicio: 'Creador de Experiencias (CE) en la cuenta Tigo (Emtelco), canal telefónico para servicios Hogar (internet, TV, telefonía) y Móvil (planes, datos, facturación). Enfocado en resolución en primer contacto, gestión trazable de PQR/radicados en Genesys y cierre consultivo de venta cruzada.'
+      servicio: 'Creador de Experiencias (CE) en la cuenta Tigo (Emtelco), canal telefónico para servicios Hogar (internet, TV, telefonía) y Móvil (planes, datos, facturación). Enfocado en resolución en primer contacto, gestión trazable de PQR/radicados en CRM y cierre consultivo de venta cruzada.'
     },
     en: {
       ti: 'Customer Experience Creator (CE) at Emtelco (Tigo Colombia account) with 2 semesters of Software Development at CESDE. I combine direct Home & Mobile customer operations under strict quality metrics with practical web tooling and automation in Python, JavaScript, and SQL.',
-      servicio: 'Customer Experience Creator (CE) on the Tigo account (Emtelco), handling inbound Home (internet, TV, voice) and Mobile (plans, data, billing) inquiries. Focused on first-contact resolution, accurate Genesys PQR/ticket tracking, and consultative cross-selling.'
+      servicio: 'Customer Experience Creator (CE) on the Tigo account (Emtelco), handling inbound Home (internet, TV, voice) and Mobile (plans, data, billing) inquiries. Focused on first-contact resolution, accurate CRM PQR/ticket tracking, and consultative cross-selling.'
     }
   },
 
@@ -41,32 +41,30 @@ window.PERFIL = {
       empresa: 'Emtelco S.A.S.',
       periodo: { es: 'Mar 2026 – Actual', en: 'Mar 2026 – Present' },
       tags: {
-        es: ['Hogar & Móvil', 'Genesys · PQR', 'Venta cruzada', 'App Captura (JS/SQLite)'],
-        en: ['Home & Mobile', 'Genesys · PQR', 'Cross-selling', 'Captura App (JS/SQLite)']
+        es: ['Hogar & Móvil', 'CRM · PQR', 'Venta cruzada'],
+        en: ['Home & Mobile', 'CRM · PQR', 'Cross-selling']
       },
       bullets: {
         es: {
           ti: [
-            'Atención telefónica a clientes Hogar y Móvil de Tigo: gestión de solicitudes, facturación, traslados, cambios de plan y PQR en Genesys.',
-            'Asesoría comercial y cierre de venta cruzada (mejora de planes hogar y servicios móviles) cumpliendo metas de calidad y tiempos de atención.',
-            'Construí por iniciativa propia una herramienta web en JavaScript + SQLite (Captura Tigo) para clasificar automáticamente datos de llamada y reducir errores de registro.'
+            'Atención telefónica a clientes Hogar y Móvil de Tigo: gestión de solicitudes, facturación, traslados, cambios de plan y PQR en CRM.',
+            'Asesoría comercial y cierre de venta cruzada (mejora de planes hogar y servicios móviles) cumpliendo metas de calidad y tiempos de atención.'
           ],
           servicio: [
             'Atención integral en línea Hogar y Móvil: solución de requerimientos, facturación, cambios de plan, traslados y retención.',
             'Venta cruzada constante (upgrades de velocidad hogar, planes pospago y servicios adicionales) durante la llamada de servicio.',
-            'Registro preciso de interacciones, radicados y PQR en Genesys cumpliendo indicadores de TMO, calidad y satisfacción.'
+            'Registro preciso de interacciones, radicados y PQR en CRM cumpliendo indicadores de TMO, calidad y satisfacción.'
           ]
         },
         en: {
           ti: [
-            'Deliver inbound customer experience for Tigo Home & Mobile accounts: handling billing, service relocations, plan changes, and PQR tracking in Genesys.',
-            'Drive consultative cross-selling (broadband upgrades and mobile plans) while meeting quality and handle-time benchmarks.',
-            'Built a standalone JavaScript + SQLite web tool (Captura Tigo) to auto-classify call details and eliminate manual logging errors.'
+            'Deliver inbound customer experience for Tigo Home & Mobile accounts: handling billing, service relocations, plan changes, and PQR tracking in CRM.',
+            'Drive consultative cross-selling (broadband upgrades and mobile plans) while meeting quality and handle-time benchmarks.'
           ],
           servicio: [
             'Handle inbound Home & Mobile customer inquiries covering billing, plan upgrades, service relocations, and retention.',
             'Drive consistent cross-selling revenue embedded within customer service interactions.',
-            'Maintain accurate ticket hygiene and PQR documentation in Genesys under strict quality and CSAT benchmarks.'
+            'Maintain accurate ticket hygiene and PQR documentation in CRM under strict quality and CSAT benchmarks.'
           ]
         }
       }
@@ -127,11 +125,11 @@ window.PERFIL = {
     es: {
       ti: [
         'JavaScript · HTML5 · CSS3', 'Python 3', 'SQL (SQLite, PostgreSQL)',
-        'Linux (Ubuntu)', 'Git & GitHub', 'Genesys & CRM',
+        'Linux (Ubuntu)', 'Git & GitHub', 'CRM',
         'Experiencia al Cliente (CE)', 'Venta Cruzada & PQR'
       ],
       servicio: [
-        'Genesys & CRM', 'Atención Hogar y Móvil', 'Venta Cruzada Consultiva',
+        'CRM', 'Atención Hogar y Móvil', 'Venta Cruzada Consultiva',
         'Gestión de PQR y Radicados', 'Indicadores TMO, FCR y CSAT',
         'Comunicación Asertiva', 'Ofimática & Herramientas Digitales'
       ]
@@ -139,11 +137,11 @@ window.PERFIL = {
     en: {
       ti: [
         'JavaScript · HTML5 · CSS3', 'Python 3', 'SQL (SQLite, PostgreSQL)',
-        'Linux (Ubuntu)', 'Git & GitHub', 'Genesys & CRM',
+        'Linux (Ubuntu)', 'Git & GitHub', 'CRM',
         'Customer Experience (CE)', 'Cross-Selling & PQR'
       ],
       servicio: [
-        'Genesys & Telecom CRMs', 'Home & Mobile Service', 'Consultative Cross-Selling',
+        'Telecom CRMs', 'Home & Mobile Service', 'Consultative Cross-Selling',
         'PQR & Ticket Management', 'SLA, AHT & CSAT Metrics',
         'Clear Communication', 'Spreadsheets & Digital Tooling'
       ]
@@ -156,16 +154,6 @@ window.PERFIL = {
   },
 
   proyectos: [
-    {
-      id: 'captura-tigo',
-      nombre: 'Captura Tigo',
-      sub: { es: 'JS · Python · SQLite · Clasificador de llamadas', en: 'JS · Python · SQLite · Call Data Parser' },
-      stack: ['JavaScript', 'Python', 'SQLite'],
-      desc: {
-        es: 'Herramienta web para capturar y clasificar automáticamente datos de una llamada (UUID, cédula, teléfonos, plan, dirección y radicado) con guardado local.',
-        en: 'Web tool to capture and auto-classify customer call details (UUID, national ID, phone numbers, plan, address, ticket ID) with local persistence.'
-      }
-    },
     {
       id: 'dns-blocker',
       nombre: 'DNS Blocker',
