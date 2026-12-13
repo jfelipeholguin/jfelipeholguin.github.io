@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vacantes &amp; Ruta · Juan Holguín</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --fg: #111111;
+      --muted-fg: #666666;
+      --subtle-fg: #999999;
+      --line: #e7e7e7;
+      --border: #dcdcdc;
+      --pattern: rgba(17, 17, 17, 0.055);
+      --ok: #10b981;
+      --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+      --sep-h: 22px;
+    }
+    html.dark {
+      --bg: #09090b;
+      --surface: #111113;
+      --fg: #f4f4f5;
+      --muted-fg: #a1a1aa;
+      --subtle-fg: #71717a;
+      --line: #232327;
+      --border: #2e2e33;
+      --pattern: rgba(255, 255, 255, 0.045);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+    .rail {
+      max-width: 768px;
+      margin: 0 auto;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+    }
+    .line-t { border-top: 1px solid var(--line); }
+    .line-b { border-bottom: 1px solid var(--line); }
+
+    .stripe {
+      position: relative;
+      height: var(--sep-h);
+      max-width: 768px;
+      margin: 0 auto;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+    }
+    .stripe::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      left: -100vw;
+      width: 200vw;
+      background-image: repeating-linear-gradient(
+        315deg,
+        var(--pattern) 0,
+        var(--pattern) 1px,
+        transparent 0,
+        transparent 50%
+      );
+      background-size: 10px 10px;
+      pointer-events: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in oklab, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 0 8px;
+    }
+    .head-in {
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 14px;
+    }
+    .head-title {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .head-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted-fg);
+      margin-left: 6px;
+    }
+    .icon-btn {
+      height: 28px;
+      width: 28px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted-fg);
+    }
+    .icon-btn:hover { background: var(--surface); color: var(--fg); }
+    .icon-btn svg { width: 15px; height: 15px; }
+
+    main { padding: 0 8px 40px; }
+
+    /* Filter bar */
+    .filters {
+      display: flex;
+      gap: 6px;
+      padding: 10px 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted-fg);
+      white-space: nowrap;
+      transition: all 0.12s ease;
+    }
+    .pill.active {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+    }
+
+    /* Section eyebrow */
+    .sec-head {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sec-label {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted-fg);
+    }
+    .sec-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--subtle-fg);
+    }
+
+    /* Job Row */
+    .job {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      display: block;
+    }
+    .job:last-child { border-bottom: 0; }
+    .job-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .job-link {
+      font-size: 14.5px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--fg);
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+    .job-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .job-arrow {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--subtle-fg);
+    }
+    .job-sal {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--fg);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .job-meta {
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted-fg);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .job-tags {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted-fg);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 2px 7px;
+    }
+
+    /* Strategic Skills */
+    .skill-row {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .skill-row:last-child { border-bottom: 0; }
+    .skill-name {
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ok);
+      flex-shrink: 0;
+    }
+    .skill-why {
+      font-size: 12.5px;
+      color: var(--muted-fg);
+      margin-top: 2px;
+    }
+    .skill-prio {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted-fg);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 2px 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      header, main { padding-left: 0; padding-right: 0; }
+      .rail, .stripe { border-left: 0; border-right: 0; }
+      .job-top { flex-direction: column; gap: 3px; }
+      .skill-row { flex-direction: column; gap: 6px; }
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('jh-meta-theme');
+        var d = location.search.indexOf('dark') !== -1 || (s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (d) document.documentElement.classList.add('dark');
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <header>
+    <div class="rail line-t line-b head-in">
+      <div>
+        <span class="head-title">Vacantes</span>
+        <span class="head-sub">Dic 2026</span>
+      </div>
+      <button class="icon-btn" id="themeToggle" aria-label="Cambiar tema">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Strategic Skills -->
+    <section class="rail line-b" aria-label="Habilidades estratégicas">
+      <div class="sec-head line-b">
+        <h2 class="sec-label">Habilidades estratégicas</h2>
+        <span class="sec-count">Colombia + Remoto</span>
+      </div>
+      <div class="skill-row">
+        <div>
+          <div class="skill-name"><span class="dot"></span>Inglés conversacional (B2+)</div>
+          <div class="skill-why">Desbloquea startups YC y vacantes remotas en USD (×3–×5 salario).</div>
+        </div>
+        <span class="skill-prio">PRIORIDAD 1</span>
+      </div>
+      <div class="skill-row">
+        <div>
+          <div class="skill-name"><span class="dot"></span>Tecnología universitaria (ADSO / Sistemas)</div>
+          <div class="skill-why">SENA, ITM o Pascual Bravo; elimina filtros de grado en empresas TI de Colombia.</div>
+        </div>
+        <span class="skill-prio">PRIORIDAD 2</span>
+      </div>
+      <div class="skill-row">
+        <div>
+          <div class="skill-name">CRM + SQL + Soporte APIs</div>
+          <div class="skill-why">HubSpot / Salesforce, consultas SQL básicas y lectura de logs HTTP/JSON.</div>
+        </div>
+        <span class="skill-prio">IMPULSO CORTO</span>
+      </div>
+    </section>
+
+    <div class="stripe" aria-hidden="true"></div>
+
+    <!-- Offers Panel -->
+    <section class="rail line-t line-b" aria-label="Ofertas recopiladas">
+      <div class="filters line-b" id="filters">
+        <button class="pill active" data-lvl="all">Todas (16)</button>
+        <button class="pill" data-lvl="1">Nivel 1 · Medellín (8)</button>
+        <button class="pill" data-lvl="2">Nivel 2 · USD LATAM (4)</button>
+        <button class="pill" data-lvl="3">Nivel 3 · YC / Global (4)</button>
+      </div>
+      <div id="jobsList"></div>
+    </section>
+  </main>
+
+  <script>
+    const JOBS = [
+      // Nivel 1 · Medellín
+      {
+        lvl: 1,
+        puesto: 'Soporte Mesa de Ayuda (TI)',
+        empresa: 'HENKIA · Medellín (Híbrido)',
+        salario: '$1.929.000 COP',
+        cierre: '31 ene 2027',
+        skills: ['Soporte TI N1', 'Tickets', 'Hardware / Software', 'Servicio'],
+        url: 'https://www.magneto365.com/co/empleos/soporte-mesa-de-ayuda-ti-medellin-1175853'
+      },
+      {
+        lvl: 1,
+        puesto: 'Auxiliar TI / Técnico en Sistemas',
+        empresa: 'Comfenalco Antioquia · Medellín',
+        salario: '$1.75M – $3.0M COP',
+        cierre: '31 dic 2026',
+        skills: ['Soporte TI', 'Redes', 'Backups', 'Programación básica'],
+        url: 'https://www.magneto365.com/co/empleos/auxiliar-ti-tecnico-en-sistemas-informaticos-1144750'
+      },
+      {
+        lvl: 1,
+        puesto: 'Asesor/a de servicio al cliente',
+        empresa: 'DLP SYSTEMS SAS (Comfama) · Medellín',
+        salario: '$1.850.000 COP',
+        cierre: '7 mar 2027',
+        skills: ['CRM', 'Ticketing', 'AnyDesk / TeamViewer', 'WhatsApp'],
+        url: 'https://www.magneto365.com/co/empleos/asesora-de-servicio-al-cliente-1169862'
+      },
+      {
+        lvl: 1,
+        puesto: 'Consultor de Postventa Tecnológica',
+        empresa: 'Soluciones Fourgen S.A.S. · Medellín',
+        salario: 'A convenir',
+        cierre: '31 ene 2027',
+        skills: ['CRM (Salesforce)', 'SQL / MySQL', 'Postventa', 'Excel'],
+        url: 'https://www.magneto365.com/co/empleos/consutor-de-postventa-tecnologica-en-medellin-1173879'
+      },
+      {
+        lvl: 1,
+        puesto: 'Asesor de ventas digital - Telemarketing',
+        empresa: 'Somos Internet (YC) · Medellín',
+        salario: 'Indefinido',
+        cierre: '27 dic 2026',
+        skills: ['CRM', 'Chat + Llamadas', 'Venta consultiva', 'Sheets'],
+        url: 'https://www.magneto365.com/co/empleos/asesor-de-ventas-digital-telemarketing-1152564'
+      },
+      {
+        lvl: 1,
+        puesto: 'Auxiliar acreditación y cuentas',
+        empresa: 'Protección · Medellín',
+        salario: '$2.200.000 COP',
+        cierre: '12 ene 2027',
+        skills: ['Backoffice', 'Control operativo', 'Soporte comercial'],
+        url: 'https://www.magneto365.com/co/empleos/auxiliar-acreditacion-y-cuentas-productos-mandatorios-medellin-1113956'
+      },
+      {
+        lvl: 1,
+        puesto: 'Gestor(a) Comercial Tiempo Completo',
+        empresa: 'Tuya · Medellín',
+        salario: '$1.920.000 COP',
+        cierre: '15 dic 2026',
+        skills: ['Venta consultiva', 'Servicio financiero', 'Metas'],
+        url: 'https://www.magneto365.com/co/empleos/gestor-a-comercial-tiempo-completo-medellin-1177865'
+      },
+      {
+        lvl: 1,
+        puesto: 'Asesor comercial',
+        empresa: 'Somos Internet (YC) · Medellín',
+        salario: '$2.169.000 COP',
+        cierre: '31 ene 2027',
+        skills: ['Venta en frío', 'Campo', 'Cierre', 'CRM'],
+        url: 'https://www.magneto365.com/co/empleos/asesor-comercial-1169657'
+      },
+
+      // Nivel 2 · Remoto USD LATAM (Get on Board)
+      {
+        lvl: 2,
+        puesto: 'Líder de Customer Success',
+        empresa: 'Territorio América · Remoto',
+        salario: 'USD 1,000 – 1,200/mes',
+        cierre: 'Abierta',
+        skills: ['Customer Success', 'CRM', 'Onboarding', 'Español'],
+        url: 'https://www.getonbrd.com/jobs/lider-de-producto-territorio-america-remote'
+      },
+      {
+        lvl: 2,
+        puesto: 'Customer Success Lead',
+        empresa: 'iBoost Social · Remoto',
+        salario: 'USD 800 – 1,100/mes',
+        cierre: 'Abierta',
+        skills: ['Customer Success', 'Retención', 'Soporte SaaS'],
+        url: 'https://www.getonbrd.com/jobs/lider-producto-y-customer-success-iboost-social-remote'
+      },
+      {
+        lvl: 2,
+        puesto: 'Onboarding & Implementation Associate',
+        empresa: 'Factory App · Remoto (US Hours)',
+        salario: 'USD 1,800 – 2,500/mes',
+        cierre: 'Abierta',
+        skills: ['Onboarding SaaS', 'CRM', 'Inglés'],
+        url: 'https://www.getonbrd.com/jobs/onboarding-implementation-associate-us-hours-factory-app-remote'
+      },
+      {
+        lvl: 2,
+        puesto: 'Ejecutivo/a Comercial SaaS',
+        empresa: 'GeoVictoria · Remoto',
+        salario: 'A convenir',
+        cierre: 'Abierta',
+        skills: ['Ventas SaaS', 'CRM', 'Prospección'],
+        url: 'https://www.getonbrd.com/jobs/ejecutivo-a-comercial-geovictoria-remote'
+      },
+
+      // Nivel 3 · YC / Global
+      {
+        lvl: 3,
+        puesto: 'SDR',
+        empresa: 'Solum Health (YC) · Medellín / Remoto',
+        salario: 'USD 2,000 – 5,000/mes',
+        cierre: 'Abierta',
+        skills: ['Inglés B2+', 'Prospección B2B', 'CRM'],
+        url: 'https://www.ycombinator.com/companies/solum-health/jobs/wql2dxJ-sdr'
+      },
+      {
+        lvl: 3,
+        puesto: 'Founding Product Operations',
+        empresa: 'Solum Health (YC) · Remoto',
+        salario: 'USD 3,500 – 6,000/mes',
+        cierre: 'Abierta',
+        skills: ['Inglés B2+', 'Operaciones', 'SQL / Datos'],
+        url: 'https://www.ycombinator.com/companies/solum-health/jobs/QEUI0oZ-founding-product-operations'
+      },
+      {
+        lvl: 3,
+        puesto: 'Data Annotation Engineer',
+        empresa: 'Veryfi, Inc. (YC) · Medellín / Remoto',
+        salario: 'USD 35K – 40K/año',
+        cierre: 'Abierta',
+        skills: ['Inglés', 'Datos / QA', 'Python / Scripts'],
+        url: 'https://www.ycombinator.com/companies/veryfi-inc/jobs/eqZrYQp-data-annotation-engineer'
+      },
+      {
+        lvl: 3,
+        puesto: 'Technical Support',
+        empresa: 'Yuno · Remoto Colombia',
+        salario: 'A convenir',
+        cierre: 'Abierta',
+        skills: ['Inglés', 'APIs / Logs', 'SQL', 'Soporte'],
+        url: 'https://jobs.lever.co/yuno/d8ba76db-1c82-4254-9119-70c2d4d41b7d'
+      }
+    ];
+
+    const list = document.getElementById('jobsList');
+    let activeLvl = 'all';
+
+    function render() {
+      const items = activeLvl === 'all' ? JOBS : JOBS.filter((j) => String(j.lvl) === activeLvl);
+      list.innerHTML = items.map((j) => `
+        <article class="job">
+          <div class="job-top">
+            <a class="job-link" href="${j.url}" target="_blank" rel="noopener noreferrer">
+              <span>${j.puesto}</span>
+              <span class="job-arrow">↗</span>
+            </a>
+            <span class="job-sal">${j.salario}</span>
+          </div>
+          <div class="job-meta">
+            <span>${j.empresa}</span>
+            <span>·</span>
+            <span>Cierre: ${j.cierre}</span>
+          </div>
+          <div class="job-tags">
+            ${j.skills.map((s) => `<span class="tag">${s}</span>`).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill');
+      if (!btn) return;
+      activeLvl = btn.dataset.lvl;
+      document.querySelectorAll('.pill').forEach((p) => p.classList.toggle('active', p === btn));
+      render();
+    });
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const dark = !document.documentElement.classList.contains('dark');
+      document.documentElement.classList.toggle('dark', dark);
+      localStorage.setItem('jh-meta-theme', dark ? 'dark' : 'light');
+    });
+
+    render();
+  </script>
+</body>
+</html>
