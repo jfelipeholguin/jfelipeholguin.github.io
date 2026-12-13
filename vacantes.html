@@ -15,7 +15,6 @@
       --muted-fg: #66666b;
       --subtle-fg: #9a9aa0;
       --line: #ebebed;
-      --ok: #10b981;
       --warn: #d97706;
       --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'Geist Mono', ui-monospace, monospace;
@@ -27,7 +26,6 @@
       --muted-fg: #a1a1aa;
       --subtle-fg: #6e6e77;
       --line: #1f1f23;
-      --ok: #34d399;
       --warn: #f59e0b;
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -37,12 +35,12 @@
       color: var(--fg);
       font-family: var(--font-sans);
       font-size: 14px;
-      line-height: 1.45;
+      line-height: 1.4;
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
     }
     a { color: inherit; text-decoration: none; }
-    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; text-align: left; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; }
 
     .wrap { max-width: 680px; margin: 0 auto; }
 
@@ -76,9 +74,9 @@
     .icon-btn:active { background: var(--surface); }
     .icon-btn svg { width: 16px; height: 16px; }
 
-    /* Strategic Skills (tappable for deep-dive) */
+    /* Strategic Skills */
     .skills-sec {
-      padding: 10px 0 8px;
+      padding: 12px 16px;
       border-bottom: 1px solid var(--line);
     }
     .eyebrow {
@@ -87,20 +85,16 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--subtle-fg);
-      margin: 0 0 4px;
-      padding: 0 16px;
+      margin: 0 0 6px;
     }
     .skill-line {
-      width: 100%;
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
-      padding: 6px 16px;
+      padding: 3px 0;
       font-size: 13.5px;
-      transition: background 0.1s ease;
     }
-    .skill-line:active, .skill-line:hover { background: var(--surface); }
     .skill-name { font-weight: 500; }
     .skill-note {
       font-family: var(--font-mono);
@@ -140,9 +134,8 @@
       font-weight: 500;
     }
 
-    /* Job Row */
+    /* Job Row: 2 clean lanes (Left: Role / Company / Skills · Right: Salary / Days left) */
     .job {
-      width: 100%;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -185,141 +178,19 @@
       color: var(--fg);
       white-space: nowrap;
     }
-    .job-sal.muted { color: var(--subtle-fg); font-weight: 400; }
+    .job-sal.muted {
+      color: var(--subtle-fg);
+      font-weight: 400;
+    }
     .job-days {
       margin-top: 3px;
       font-size: 11px;
       color: var(--subtle-fg);
       white-space: nowrap;
     }
-    .job-days.urgent { color: var(--warn); font-weight: 500; }
-
-    /* Deep-Dive Bottom Sheet (Mobile) / Modal (Desktop) */
-    .sheet-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(0, 0, 0, 0.45);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-    }
-    .sheet-backdrop.open { display: flex; }
-    .sheet {
-      width: 100%;
-      max-width: 540px;
-      max-height: 86vh;
-      overflow-y: auto;
-      background: var(--bg);
-      border-top: 1px solid var(--line);
-      border-radius: 16px 16px 0 0;
-      padding: 10px 18px 22px;
-      box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.25);
-    }
-    .sheet-handle {
-      width: 36px;
-      height: 4px;
-      border-radius: 99px;
-      background: var(--line);
-      margin: 0 auto 14px;
-    }
-    .sheet-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .sheet-title {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-    }
-    .sheet-sub {
-      margin-top: 4px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--muted-fg);
-    }
-    .sheet-close {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted-fg);
-      flex-shrink: 0;
-      font-size: 18px;
-      line-height: 1;
-    }
-    .sheet-close:active, .sheet-close:hover { background: var(--surface); color: var(--fg); }
-
-    .dd-grid {
-      margin-top: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .dd-block {
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-    }
-    .dd-label {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--subtle-fg);
-      margin-bottom: 5px;
-    }
-    .dd-label.ok { color: var(--ok); }
-    .dd-label.warn { color: var(--warn); }
-    .dd-text {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--fg);
-      line-height: 1.5;
-    }
-    .dd-text.muted { color: var(--muted-fg); }
-
-    .sheet-actions {
-      margin-top: 18px;
-      display: flex;
-      gap: 8px;
-    }
-    .btn-primary {
-      flex: 1;
-      height: 44px;
-      border-radius: 10px;
-      background: var(--fg);
-      color: var(--bg);
-      font-size: 13.5px;
+    .job-days.urgent {
+      color: var(--warn);
       font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .btn-secondary {
-      height: 44px;
-      padding: 0 14px;
-      border-radius: 10px;
-      background: var(--surface);
-      color: var(--fg);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      white-space: nowrap;
-    }
-
-    @media (min-width: 641px) {
-      .sheet-backdrop { align-items: center; padding: 20px; }
-      .sheet { border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px 22px; }
-      .sheet-handle { display: none; }
     }
   </style>
   <script>
@@ -345,14 +216,14 @@
   <main class="wrap">
     <section class="skills-sec" aria-label="Habilidades prioritarias">
       <p class="eyebrow">Prioridad</p>
-      <button class="skill-line" data-skill="english">
+      <div class="skill-line">
         <span class="skill-name">Inglés conversacional</span>
         <span class="skill-note">B2+ · USD</span>
-      </button>
-      <button class="skill-line" data-skill="tech">
+      </div>
+      <div class="skill-line">
         <span class="skill-name">Tecnología universitaria</span>
         <span class="skill-note">ADSO / Sistemas</span>
-      </button>
+      </div>
     </section>
 
     <div class="filters" id="filters">
@@ -365,205 +236,26 @@
     <div id="jobsList"></div>
   </main>
 
-  <!-- Deep-Dive Sheet -->
-  <div class="sheet-backdrop" id="sheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-    <div class="sheet" id="sheet">
-      <div class="sheet-handle" aria-hidden="true"></div>
-      <div class="sheet-head">
-        <div>
-          <h2 class="sheet-title" id="sheetTitle"></h2>
-          <div class="sheet-sub" id="sheetSub"></div>
-        </div>
-        <button class="sheet-close" id="sheetClose" aria-label="Cerrar">×</button>
-      </div>
-      <div class="dd-grid" id="sheetBody"></div>
-      <div class="sheet-actions" id="sheetActions"></div>
-    </div>
-  </div>
-
   <script>
-    const SKILL_DD = {
-      english: {
-        title: 'Inglés conversacional (B2+)',
-        sub: 'Prioridad #1 · Multiplicador salarial ×3 a ×5',
-        blocks: [
-          { label: 'Por qué domina el panorama', cls: 'ok', text: 'Es la única barrera real entre ganar $1.9M–$2.5M COP en Medellín y acceder a USD 2,000–5,000/mes en startups YC y remotas (Solum Health, Veryfi, Factory App, Yuno) con tu mismo perfil híbrido.' },
-          { label: 'Cómo medirlo rápido', cls: '', text: 'Haz el test gratuito de EF SET (50 min) para conocer tu nivel real actual y pon foco 80% en hablar/escuchar situaciones de soporte y clientes, no en gramática pasiva.' },
-          { label: 'Qué desbloquea en esta lista', cls: 'warn', text: 'Desbloquea todo Nivel 3 (YC / Global) y los roles más altos de Nivel 2 (Onboarding US Hours USD 1.8k–2.5k).' }
-        ]
-      },
-      tech: {
-        title: 'Tecnología universitaria (ADSO / Sistemas)',
-        sub: 'Prioridad #2 · Eliminador de filtros en Colombia',
-        blocks: [
-          { label: 'Por qué domina el panorama', cls: 'ok', text: 'En Medellín, corporativos y empresas TI (Henkia, Comfenalco, Fourgen, Protección, Bancolombia) filtran por Técnico o Tecnólogo. No necesitas 5 años de universidad para romper el techo.' },
-          { label: 'Ruta inteligente', cls: '', text: 'Termina tu técnico en CESDE (Ene 2027) y entra a un Tecnólogo (SENA ADSO virtual/presencial, ITM o Pascual Bravo) mientras ya trabajas en un rol Nivel 1.' },
-          { label: 'Regla clave', cls: 'warn', text: 'Nunca esperes a graduarte para aplicar: la experiencia en soporte/CRM + tecnólogo en curso pesa más que un título sin experiencia.' }
-        ]
-      }
-    };
-
     const JOBS = [
-      {
-        lvl: 1, puesto: 'Gestor(a) Comercial', empresa: 'Tuya', sal: '$1.92M', cierre: '2026-12-15',
-        skills: 'Venta consultiva · Financiero',
-        url: 'https://www.magneto365.com/co/empleos/gestor-a-comercial-tiempo-completo-medellin-1177865',
-        mod: 'Medellín · Tiempo completo',
-        pro: 'Fintech sólida (Bancolombia / Éxito). Valoran venta consultiva, educación digital y buena experiencia al cliente: exactamente lo que haces en Tigo.',
-        gap: 'Cierra muy pronto y el foco es 100% comercial/financiero (no técnico TI).',
-        angle: 'Destaca tu cierre de venta cruzada en Emtelco y tu facilidad para explicar productos digitales a clientes.',
-        cv: 'servicio-es'
-      },
-      {
-        lvl: 1, puesto: 'Asesor ventas digital', empresa: 'Somos Internet', sal: 'Indefinido', cierre: '2026-12-27',
-        skills: 'CRM · Chat + Llamadas · Ventas',
-        url: 'https://www.magneto365.com/co/empleos/asesor-de-ventas-digital-telemarketing-1152564',
-        mod: 'Medellín · Contrato indefinido',
-        pro: 'Startup YC de fibra óptica en Medellín (competidor directo de Tigo). Vienes de atender clientes de internet hogar: conoces todas sus objeciones reales.',
-        gap: 'Ritmo de startup con metas de cierre saliente (outbound) por chat y llamada.',
-        angle: 'Tu ventaja injusta: "Atiendo y vendo internet hogar en Medellín a diario en CRM; sé exactamente por qué se quejan los clientes de los ISP tradicionales."',
-        cv: 'servicio-es'
-      },
-      {
-        lvl: 1, puesto: 'Auxiliar TI / Sistemas', empresa: 'Comfenalco', sal: '$1.75–3M', cierre: '2026-12-31',
-        skills: 'Soporte TI · Redes · Backups',
-        url: 'https://www.magneto365.com/co/empleos/auxiliar-ti-tecnico-en-sistemas-informaticos-1144750',
-        mod: 'Valle de Aburrá · Contrato indefinido',
-        pro: 'Puerta más limpia a un cargo formal de TI sin pedir inglés B2 ni título profesional. Piden redes, backups, soporte a usuarios y programación básica.',
-        gap: 'Competencia de técnicos recién graduados en sistemas; debes mostrar práctica real (Linux, DNS, SQL).',
-        angle: 'Une tus 2 semestres de Software en CESDE + uso diario de Linux/redes con tu trato profesional al usuario en Emtelco.',
-        cv: 'ti-es'
-      },
-      {
-        lvl: 1, puesto: 'Auxiliar acreditación', empresa: 'Protección', sal: '$2.20M', cierre: '2027-01-12',
-        skills: 'Backoffice · Control · Soporte',
-        url: 'https://www.magneto365.com/co/empleos/auxiliar-acreditacion-y-cuentas-productos-mandatorios-medellin-1113956',
-        mod: 'Medellín · Backoffice corporativo',
-        pro: 'Salto salarial inmediato ($2.20M) en una de las empresas más estables de Medellín (Grupo Sura), sin llamadas masivas de call center.',
-        gap: 'Rol operativo/administrativo de cesantías; menos exposición a código que una mesa de ayuda TI.',
-        angle: 'Enfatiza orden en registros, cero errores en CRM/planillas y soporte a equipos comerciales.',
-        cv: 'servicio-es'
-      },
-      {
-        lvl: 1, puesto: 'Soporte Mesa de Ayuda (TI)', empresa: 'HENKIA', sal: '$1.93M', cierre: '2027-01-31',
-        skills: 'Soporte TI · Tickets · Incidentes',
-        url: 'https://www.magneto365.com/co/empleos/soporte-mesa-de-ayuda-ti-medellin-1175853',
-        mod: 'Medellín / Itagüí · Híbrido',
-        pro: 'El mejor trampolín de tu lista para pasar a TI formal: modalidad híbrida, plan carrera, formación continua y bonificaciones.',
-        gap: 'Turnos rotativos L–D y contrato inicial fijo a 3 meses (periodo de prueba para pasar a carrera).',
-        angle: 'Véndete como alguien que ya resuelve casos bajo presión y SLA, y además domina sistemas, Linux y lógica de software.',
-        cv: 'ti-es'
-      },
-      {
-        lvl: 1, puesto: 'Consultor Postventa Tech', empresa: 'Fourgen', sal: '—', cierre: '2027-01-31',
-        skills: 'CRM · SQL · Postventa',
-        url: 'https://www.magneto365.com/co/empleos/consutor-de-postventa-tecnologica-en-medellin-1173879',
-        mod: 'Medellín · Presencial / Virtual',
-        pro: 'Cruce exacto de tu perfil híbrido: retención de clientes + diagnóstico de software + CRM + SQL deseable.',
-        gap: 'Piden 2 años totales (1 en postventa tech); es una apuesta "stretch" donde ganas por combinar SQL + retención.',
-        angle: 'Resalta que pocos asesores de retención saben consultar bases de datos en SQL y diagnosticar software.',
-        cv: 'ti-es'
-      },
-      {
-        lvl: 1, puesto: 'Asesor comercial', empresa: 'Somos Internet', sal: '$2.17M', cierre: '2027-01-31',
-        skills: 'Campo · Cierre · CRM',
-        url: 'https://www.magneto365.com/co/empleos/asesor-comercial-1169657',
-        mod: 'Medellín · Campo · Indefinido',
-        pro: 'Salario base alto ($2.17M) + contrato indefinido dentro de una startup YC en crecimiento acelerado.',
-        gap: '100% trabajo en campo (edificios residenciales, abordaje en frío). Evalúa si prefieres calle o escritorio.',
-        angle: 'Si te animas a campo, es una entrada rápida a Somos Internet para luego saltar a operaciones o soporte interno.',
-        cv: 'servicio-es'
-      },
-      {
-        lvl: 1, puesto: 'Asesor/a servicio al cliente', empresa: 'DLP Systems', sal: '$1.85M', cierre: '2027-03-07',
-        skills: 'CRM · Ticketing · AnyDesk',
-        url: 'https://www.magneto365.com/co/empleos/asesora-de-servicio-al-cliente-1169862',
-        mod: 'Medellín · Vía Comfama',
-        pro: 'Encaje de 95%: aceptan estudios técnicos en curso/suspendidos, y piden CRM, ticketing, WhatsApp y escritorio remoto (AnyDesk/TeamViewer) dentro de una empresa de sistemas.',
-        gap: 'Salario de entrada ($1.85M), pero te saca del call center masivo hacia una empresa de tecnología.',
-        angle: 'Es tu opción más segura para dar el primer paso técnico; destaca CRM + PQR + manejo de herramientas remotas.',
-        cv: 'servicio-es'
-      },
-      {
-        lvl: 2, puesto: 'Líder Customer Success', empresa: 'Territorio América', sal: 'USD 1–1.2k', cierre: null,
-        skills: 'Customer Success · CRM · Onboarding',
-        url: 'https://www.getonbrd.com/jobs/lider-de-producto-territorio-america-remote',
-        mod: 'Remoto · Español · USD',
-        pro: 'Duplica el salario de Medellín ($4.2M–$5M COP) trabajando 100% remoto y en español dentro de una startup SaaS.',
-        gap: 'Piden liderazgo de cuentas y onboarding SaaS; necesitas demostrar autonomía y dominio de CRM.',
-        angle: 'Aplica directo y escribe al founder/líder en LinkedIn con tu portafolio + tu experiencia reteniendo clientes en CRM.',
-        cv: 'servicio-es'
-      },
-      {
-        lvl: 2, puesto: 'Customer Success Lead', empresa: 'iBoost Social', sal: 'USD 800–1.1k', cierre: null,
-        skills: 'Retención · CRM · SaaS',
-        url: 'https://www.getonbrd.com/jobs/lider-producto-y-customer-success-iboost-social-remote',
-        mod: 'Remoto · Español · USD',
-        pro: 'Buen primer rol remoto en USD ($3.4M–$4.6M COP) enfocado en acompañar clientes y reducir cancelaciones.',
-        gap: 'Requiere iniciativa propia y seguimiento ordenado de métricas de retención.',
-        angle: 'Combina tu experiencia resolviendo PQR y reteniendo clientes con tu capacidad técnica para entender el producto.',
-        cv: 'servicio-es'
-      },
-      {
-        lvl: 2, puesto: 'Onboarding Associate', empresa: 'Factory App', sal: 'USD 1.8–2.5k', cierre: null,
-        skills: 'Onboarding · CRM · Inglés',
-        url: 'https://www.getonbrd.com/jobs/onboarding-implementation-associate-us-hours-factory-app-remote',
-        mod: 'Remoto · Horario US · USD',
-        pro: 'Salto fuerte a $7.5M–$10.5M COP/mes guiando clientes en la implementación de software.',
-        gap: 'Exige inglés fluido para clientes en horario de Estados Unidos.',
-        angle: 'Referencia exacta de lo que desbloqueas apenas lleves tu inglés conversacional a B2.',
-        cv: 'ti-es'
-      },
-      {
-        lvl: 2, puesto: 'Ejecutivo/a Comercial', empresa: 'GeoVictoria', sal: '—', cierre: null,
-        skills: 'Ventas SaaS · CRM · B2B',
-        url: 'https://www.getonbrd.com/jobs/ejecutivo-a-comercial-geovictoria-remote',
-        mod: 'Remoto · Español · SaaS B2B',
-        pro: 'Empresa SaaS consolidada en LATAM, 100% remoto en español. Excelente escuela de ventas B2B tecnológicas.',
-        gap: 'Piden prospección B2B y manejo estructurado de embudos comerciales.',
-        angle: 'Destaca tu disciplina en CRM y cierre consultivo diario.',
-        cv: 'servicio-es'
-      },
-      {
-        lvl: 3, puesto: 'SDR', empresa: 'Solum Health (YC)', sal: 'USD 2–5k', cierre: null,
-        skills: 'Inglés B2+ · B2B · CRM',
-        url: 'https://www.ycombinator.com/companies/solum-health/jobs/wql2dxJ-sdr',
-        mod: 'Medellín / Remoto · Startup YC',
-        pro: 'Startup YC contratando en tu propia ciudad con ingresos de $8M–$20M COP/mes.',
-        gap: 'Inglés B2+ conversacional indispensable para prospectar clientes de salud en EE. UU.',
-        angle: 'Tu meta a 6–12 meses: mientras mejoras inglés, suma experiencia en CRM/ventas digitales (ej. Somos Internet).',
-        cv: 'servicio-es'
-      },
-      {
-        lvl: 3, puesto: 'Product Operations', empresa: 'Solum Health (YC)', sal: 'USD 3.5–6k', cierre: null,
-        skills: 'Inglés B2+ · Ops · SQL',
-        url: 'https://www.ycombinator.com/companies/solum-health/jobs/QEUI0oZ-founding-product-operations',
-        mod: 'Remoto · Startup YC',
-        pro: 'Rol élite que une operación con clientes, datos (SQL) y producto, pagando USD 3.5k–6k/mes.',
-        gap: 'Requiere inglés B2+, autonomía alta y experiencia previa en operaciones tech/SQL.',
-        angle: 'Tu norte de carrera: este es el techo exacto al que llega tu perfil híbrido.',
-        cv: 'ti-es'
-      },
-      {
-        lvl: 3, puesto: 'Data Annotation Eng.', empresa: 'Veryfi (YC)', sal: 'USD 35–40k/a', cierre: null,
-        skills: 'Inglés · Datos · Python',
-        url: 'https://www.ycombinator.com/companies/veryfi-inc/jobs/eqZrYQp-data-annotation-engineer',
-        mod: 'Medellín / Remoto · Startup YC',
-        pro: 'Empresa YC de IA aplicada contratando en Medellín (~$12M COP/mes) para calidad de datos y scripts.',
-        gap: 'Inglés técnico/conversacional y experiencia demostrable con Python/datos.',
-        angle: 'Guárdala como radar: valida que estudiar ADSO + Python + Inglés en Medellín paga en dólares.',
-        cv: 'ti-es'
-      },
-      {
-        lvl: 3, puesto: 'Technical Support', empresa: 'Yuno', sal: '—', cierre: null,
-        skills: 'Inglés · APIs · SQL',
-        url: 'https://jobs.lever.co/yuno/d8ba76db-1c82-4254-9119-70c2d4d41b7d',
-        mod: 'Remoto Colombia · Fintech',
-        pro: 'Solo piden 1 año de experiencia y es 100% remoto en una de las fintechs de pagos más fuertes de Colombia.',
-        gap: 'Requiere leer logs/APIs, SQL básico e inglés.',
-        angle: 'Si logras 6–12 meses en Henkia o DLP Systems + inglés, eres candidato natural para Yuno.',
-        cv: 'ti-es'
-      }
+      { lvl: 1, puesto: 'Gestor(a) Comercial', empresa: 'Tuya', sal: '$1.92M', cierre: '2026-12-15', skills: 'Venta consultiva · Financiero', url: 'https://www.magneto365.com/co/empleos/gestor-a-comercial-tiempo-completo-medellin-1177865' },
+      { lvl: 1, puesto: 'Asesor ventas digital', empresa: 'Somos Internet', sal: 'Indefinido', cierre: '2026-12-27', skills: 'CRM · Chat + Llamadas · Ventas', url: 'https://www.magneto365.com/co/empleos/asesor-de-ventas-digital-telemarketing-1152564' },
+      { lvl: 1, puesto: 'Auxiliar TI / Sistemas', empresa: 'Comfenalco', sal: '$1.75–3M', cierre: '2026-12-31', skills: 'Soporte TI · Redes · Backups', url: 'https://www.magneto365.com/co/empleos/auxiliar-ti-tecnico-en-sistemas-informaticos-1144750' },
+      { lvl: 1, puesto: 'Auxiliar acreditación', empresa: 'Protección', sal: '$2.20M', cierre: '2027-01-12', skills: 'Backoffice · Control · Soporte', url: 'https://www.magneto365.com/co/empleos/auxiliar-acreditacion-y-cuentas-productos-mandatorios-medellin-1113956' },
+      { lvl: 1, puesto: 'Soporte Mesa de Ayuda (TI)', empresa: 'HENKIA', sal: '$1.93M', cierre: '2027-01-31', skills: 'Soporte TI · Tickets · Incidentes', url: 'https://www.magneto365.com/co/empleos/soporte-mesa-de-ayuda-ti-medellin-1175853' },
+      { lvl: 1, puesto: 'Consultor Postventa Tech', empresa: 'Fourgen', sal: '—', cierre: '2027-01-31', skills: 'CRM · SQL · Postventa', url: 'https://www.magneto365.com/co/empleos/consutor-de-postventa-tecnologica-en-medellin-1173879' },
+      { lvl: 1, puesto: 'Asesor comercial', empresa: 'Somos Internet', sal: '$2.17M', cierre: '2027-01-31', skills: 'Campo · Cierre · CRM', url: 'https://www.magneto365.com/co/empleos/asesor-comercial-1169657' },
+      { lvl: 1, puesto: 'Asesor/a servicio al cliente', empresa: 'DLP Systems', sal: '$1.85M', cierre: '2027-03-07', skills: 'CRM · Ticketing · AnyDesk', url: 'https://www.magneto365.com/co/empleos/asesora-de-servicio-al-cliente-1169862' },
+
+      { lvl: 2, puesto: 'Líder Customer Success', empresa: 'Territorio América', sal: 'USD 1–1.2k', cierre: null, skills: 'Customer Success · CRM · Onboarding', url: 'https://www.getonbrd.com/jobs/lider-de-producto-territorio-america-remote' },
+      { lvl: 2, puesto: 'Customer Success Lead', empresa: 'iBoost Social', sal: 'USD 800–1.1k', cierre: null, skills: 'Retención · CRM · SaaS', url: 'https://www.getonbrd.com/jobs/lider-producto-y-customer-success-iboost-social-remote' },
+      { lvl: 2, puesto: 'Onboarding Associate', empresa: 'Factory App', sal: 'USD 1.8–2.5k', cierre: null, skills: 'Onboarding · CRM · Inglés', url: 'https://www.getonbrd.com/jobs/onboarding-implementation-associate-us-hours-factory-app-remote' },
+      { lvl: 2, puesto: 'Ejecutivo/a Comercial', empresa: 'GeoVictoria', sal: '—', cierre: null, skills: 'Ventas SaaS · CRM · B2B', url: 'https://www.getonbrd.com/jobs/ejecutivo-a-comercial-geovictoria-remote' },
+
+      { lvl: 3, puesto: 'SDR', empresa: 'Solum Health (YC)', sal: 'USD 2–5k', cierre: null, skills: 'Inglés B2+ · B2B · CRM', url: 'https://www.ycombinator.com/companies/solum-health/jobs/wql2dxJ-sdr' },
+      { lvl: 3, puesto: 'Product Operations', empresa: 'Solum Health (YC)', sal: 'USD 3.5–6k', cierre: null, skills: 'Inglés B2+ · Ops · SQL', url: 'https://www.ycombinator.com/companies/solum-health/jobs/QEUI0oZ-founding-product-operations' },
+      { lvl: 3, puesto: 'Data Annotation Eng.', empresa: 'Veryfi (YC)', sal: 'USD 35–40k/a', cierre: null, skills: 'Inglés · Datos · Python', url: 'https://www.ycombinator.com/companies/veryfi-inc/jobs/eqZrYQp-data-annotation-engineer' },
+      { lvl: 3, puesto: 'Technical Support', empresa: 'Yuno', sal: '—', cierre: null, skills: 'Inglés · APIs · SQL', url: 'https://jobs.lever.co/yuno/d8ba76db-1c82-4254-9119-70c2d4d41b7d' }
     ];
 
     function daysLeft(iso) {
@@ -579,48 +271,15 @@
     }
 
     const list = document.getElementById('jobsList');
-    const backdrop = document.getElementById('sheetBackdrop');
-    const sheetTitle = document.getElementById('sheetTitle');
-    const sheetSub = document.getElementById('sheetSub');
-    const sheetBody = document.getElementById('sheetBody');
-    const sheetActions = document.getElementById('sheetActions');
     let activeLvl = 'all';
-
-    function openSheet({ title, sub, blocks, url, cv }) {
-      sheetTitle.textContent = title;
-      sheetSub.textContent = sub;
-      sheetBody.innerHTML = blocks.map((b) => `
-        <div class="dd-block">
-          <div class="dd-label ${b.cls || ''}">${b.label}</div>
-          <p class="dd-text ${b.muted ? 'muted' : ''}">${b.text}</p>
-        </div>
-      `).join('');
-      if (url) {
-        sheetActions.innerHTML = `
-          <a class="btn-primary" href="${url}" target="_blank" rel="noopener noreferrer">Abrir oferta original ↗</a>
-          ${cv ? `<a class="btn-secondary" href="cv.html#${cv}" target="_blank" rel="noopener">CV ${cv.startsWith('ti') ? 'TI' : 'Serv.'}</a>` : ''}
-        `;
-      } else {
-        sheetActions.innerHTML = `<button class="btn-primary" id="sheetOk">Entendido</button>`;
-        document.getElementById('sheetOk').addEventListener('click', closeSheet);
-      }
-      backdrop.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeSheet() {
-      backdrop.classList.remove('open');
-      document.body.style.overflow = '';
-    }
 
     function render() {
       const items = activeLvl === 'all' ? JOBS : JOBS.filter((j) => String(j.lvl) === activeLvl);
       list.innerHTML = items.map((j) => {
-        const idx = JOBS.indexOf(j);
         const d = daysLeft(j.cierre);
         const salMuted = j.sal === '—' || j.sal === 'Indefinido';
         return `
-          <button class="job" data-idx="${idx}">
+          <a class="job" href="${j.url}" target="_blank" rel="noopener noreferrer">
             <div class="job-left">
               <div class="job-title">${j.puesto}</div>
               <div class="job-co">${j.empresa}</div>
@@ -630,40 +289,10 @@
               <div class="job-sal ${salMuted ? 'muted' : ''}">${j.sal}</div>
               <div class="job-days ${d.urgent ? 'urgent' : ''}">${d.text}</div>
             </div>
-          </button>
+          </a>
         `;
       }).join('');
     }
-
-    list.addEventListener('click', (e) => {
-      const btn = e.target.closest('.job');
-      if (!btn) return;
-      const j = JOBS[Number(btn.dataset.idx)];
-      const d = daysLeft(j.cierre);
-      openSheet({
-        title: j.puesto,
-        sub: `${j.empresa} · ${j.sal} · ${d.text === 'Abierta' ? 'Abierta' : 'Quedan ' + d.text}`,
-        blocks: [
-          { label: 'Por qué te conviene', cls: 'ok', text: j.pro },
-          { label: 'Brecha / Riesgo real', cls: 'warn', text: j.gap },
-          { label: 'Ángulo para ganar', cls: '', text: j.angle },
-          { label: 'Contexto', cls: '', muted: true, text: `${j.mod} · Habilidades: ${j.skills}` }
-        ],
-        url: j.url,
-        cv: j.cv
-      });
-    });
-
-    document.querySelectorAll('[data-skill]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const s = SKILL_DD[btn.dataset.skill];
-        if (s) openSheet(s);
-      });
-    });
-
-    document.getElementById('sheetClose').addEventListener('click', closeSheet);
-    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeSheet(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
 
     document.getElementById('filters').addEventListener('click', (e) => {
       const btn = e.target.closest('.pill');
@@ -680,11 +309,6 @@
     });
 
     render();
-    const ddParam = new URLSearchParams(location.search).get('dd');
-    if (ddParam !== null) {
-      const target = document.querySelector(`.job[data-idx="${ddParam}"]`) || document.querySelector(`[data-skill="${ddParam}"]`);
-      if (target) target.click();
-    }
   </script>
 </body>
 </html>
