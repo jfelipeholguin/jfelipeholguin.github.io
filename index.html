@@ -19,14 +19,12 @@
       --subtle-fg: #a1a1aa;
       --border: #e4e4e7;
       --line: #ebebee;
-      --pattern: rgba(228, 228, 231, 0.55);
       --dot-fg: rgba(9, 9, 11, 0.05);
       --hover-bg: rgba(244, 244, 245, 0.65);
       --selection-bg: #09090b;
       --selection-fg: #fafafa;
       --ok: #10b981;
       --header-h: 46px;
-      --sep-h: 22px;
       --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       --font-serif: 'Instrument Serif', Georgia, serif;
@@ -42,7 +40,6 @@
       --subtle-fg: #52525b;
       --border: #27272a;
       --line: rgba(255, 255, 255, 0.085);
-      --pattern: rgba(255, 255, 255, 0.05);
       --dot-fg: rgba(255, 255, 255, 0.05);
       --hover-bg: rgba(24, 24, 27, 0.7);
       --selection-bg: #fafafa;
@@ -128,32 +125,6 @@
       background: var(--line);
       pointer-events: none;
       z-index: 1;
-    }
-
-    .stripe-divider {
-      position: relative;
-      height: var(--sep-h);
-      max-width: 768px;
-      margin: 0 auto;
-      border-left: 1px solid var(--line);
-      border-right: 1px solid var(--line);
-    }
-    .stripe-divider::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      left: -100vw;
-      width: 200vw;
-      background-image: repeating-linear-gradient(
-        315deg,
-        var(--pattern) 0,
-        var(--pattern) 1px,
-        transparent 0,
-        transparent 50%
-      );
-      background-size: 10px 10px;
-      pointer-events: none;
-      z-index: 0;
     }
 
     .dot-grid {
@@ -301,7 +272,7 @@
     .link-u:hover { text-decoration-color: var(--fg); }
 
     /* Panel System */
-    .panel-sec { scroll-margin-top: calc(var(--header-h) + var(--sep-h)); }
+    .panel-sec { scroll-margin-top: var(--header-h); }
     .panel-head {
       padding: 11px 16px;
       display: flex;
@@ -566,7 +537,7 @@
     @media (max-width: 680px) {
       .site-header { padding: 0; }
       main { padding: 0 0 36px !important; }
-      .rail, .stripe-divider { border-left: 0; border-right: 0; }
+      .rail { border-left: 0; border-right: 0; }
       .header-inner { padding: 0 14px; justify-content: flex-end; }
       .nav-links { display: none; }
       .header-tools { border-left: 0; padding-left: 0; gap: 8px; }
@@ -618,30 +589,24 @@
       </div>
     </section>
 
-    <div class="stripe-divider" aria-hidden="true"></div>
-
     <!-- 2. EXPERIENCE -->
-    <section class="rail screen-line-top screen-line-bottom panel-sec" id="experience" data-cid="experience-panel">
+    <section class="rail screen-line-bottom panel-sec" id="experience" data-cid="experience-panel">
       <header class="panel-head screen-line-bottom">
         <h2 class="panel-title" id="secExpTitle">Experiencia</h2>
       </header>
       <div id="experienceList"></div>
     </section>
 
-    <div class="stripe-divider" aria-hidden="true"></div>
-
     <!-- 3. EDUCATION (Secondary, compact) -->
-    <section class="rail screen-line-top screen-line-bottom panel-sec" id="education" data-cid="education-panel">
+    <section class="rail screen-line-bottom panel-sec" id="education" data-cid="education-panel">
       <header class="panel-head screen-line-bottom">
         <h2 class="panel-title" id="secEduTitle">Formación</h2>
       </header>
       <div id="educationList"></div>
     </section>
 
-    <div class="stripe-divider" aria-hidden="true"></div>
-
     <!-- FOOTER (Discreet email + machine/source links) -->
-    <footer class="rail screen-line-top screen-line-bottom site-footer" data-cid="site-footer">
+    <footer class="rail screen-line-bottom site-footer" data-cid="site-footer">
       <button class="link-u" id="copyEmailInline">jholguinx@gmail.com</button>
       <span>
         <a class="link-u" href="llms.txt" target="_blank" rel="noopener">llms.txt</a> ·
