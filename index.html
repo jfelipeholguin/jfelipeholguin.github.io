@@ -93,38 +93,9 @@
     }
 
     .rail {
-      max-width: 768px;
+      max-width: 680px;
       margin: 0 auto;
-      border-left: 1px solid var(--line);
-      border-right: 1px solid var(--line);
       position: relative;
-    }
-
-    .screen-line-top,
-    .screen-line-bottom {
-      position: relative;
-    }
-    .screen-line-top::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -100vw;
-      width: 200vw;
-      height: 1px;
-      background: var(--line);
-      pointer-events: none;
-      z-index: 1;
-    }
-    .screen-line-bottom::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: -100vw;
-      width: 200vw;
-      height: 1px;
-      background: var(--line);
-      pointer-events: none;
-      z-index: 1;
     }
 
     .dot-grid {
@@ -177,15 +148,14 @@
     /* Profile Hero (Single JH monogram) */
     .profile-grid {
       display: grid;
-      grid-template-columns: 116px 1fr;
+      grid-template-columns: 92px 1fr;
+      padding: 8px 0;
     }
     .avatar-cell {
-      border-right: 1px solid var(--line);
-      padding: 16px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--surface);
     }
     .avatar-monogram {
       width: 76px;
@@ -272,9 +242,9 @@
     .link-u:hover { text-decoration-color: var(--fg); }
 
     /* Panel System */
-    .panel-sec { scroll-margin-top: var(--header-h); }
+    .panel-sec { scroll-margin-top: var(--header-h); margin-top: 20px; }
     .panel-head {
-      padding: 11px 16px;
+      padding: 6px 16px 8px;
       display: flex;
       align-items: baseline;
       justify-content: space-between;
@@ -375,10 +345,8 @@
 
     /* Experience & Education */
     .exp-block {
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--line);
+      padding: 8px 16px;
     }
-    .exp-block:last-child { border-bottom: 0; }
     .exp-block.past { opacity: 0.62; }
     .exp-head {
       display: flex;
@@ -388,32 +356,30 @@
       flex-wrap: wrap;
     }
     .exp-company {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 500;
       color: var(--fg);
       display: inline-flex;
       align-items: center;
       gap: 8px;
     }
-    .exp-role { font-size: 13px; color: var(--muted-fg); margin-top: 2px; }
+    .exp-role { font-size: 13px; color: var(--muted-fg); margin-top: 1px; }
     .exp-period { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted-fg); }
     .edu-block {
-      padding: 10px 16px;
-      border-bottom: 1px solid var(--line);
+      padding: 8px 16px;
     }
-    .edu-block:last-child { border-bottom: 0; }
     .edu-title {
       font-size: 13.5px;
       font-weight: 400;
       color: var(--fg);
-      opacity: 0.8;
+      opacity: 0.85;
       line-height: 1.35;
     }
     .edu-meta {
       font-family: var(--font-mono);
       font-size: 11.5px;
       color: var(--muted-fg);
-      margin-top: 2px;
+      margin-top: 1px;
     }
     .exp-tags {
       display: flex;
@@ -456,12 +422,10 @@
 
     /* Footer */
     .site-footer {
+      margin-top: 24px;
       padding: 12px 16px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
       font-family: var(--font-mono);
       font-size: 11.5px;
       color: var(--muted-fg);
@@ -542,13 +506,13 @@
       .nav-links { display: none; }
       .header-tools { border-left: 0; padding-left: 0; gap: 8px; }
       .cmd-trigger, .icon-btn { height: 34px; min-width: 34px; touch-action: manipulation; }
-      .profile-grid { grid-template-columns: 80px 1fr; }
-      .avatar-cell { border-right: 1px solid var(--line); border-bottom: 0; justify-content: center; padding: 12px; }
+      .profile-grid { grid-template-columns: 76px 1fr; }
+      .avatar-cell { justify-content: center; padding: 10px 12px; }
       .avatar-monogram { width: 48px; height: 48px; font-size: 20px; }
-      .profile-identity { padding: 12px 16px; }
+      .profile-identity { padding: 10px 14px; }
       .profile-name { font-size: 20px; }
       .overview-grid { padding: 12px 16px; }
-      .exp-block { padding: 14px 16px; }
+      .exp-block { padding: 8px 16px; }
       .exp-head { flex-direction: column; gap: 2px; }
     }
   </style>
@@ -566,7 +530,7 @@
 
   <!-- Sticky Header -->
   <header class="site-header" data-cid="site-header">
-    <div class="rail screen-line-top screen-line-bottom header-inner">
+    <div class="rail header-inner">
       <div class="header-tools" data-cid="header-tools">
         <button class="icon-btn" id="langToggle" data-cid="lang-toggle" title="Cambiar idioma">EN</button>
         <button class="icon-btn" id="themeToggle" data-cid="theme-toggle" title="Cambiar tema" aria-label="Toggle dark mode">
@@ -578,7 +542,7 @@
 
   <main style="padding: 0 8px 40px">
     <!-- 1. IDENTITY (Name + Monogram only) -->
-    <section class="rail screen-line-bottom profile-grid" data-cid="profile-header">
+    <section class="rail profile-grid" data-cid="profile-header">
       <div class="avatar-cell">
         <div class="avatar-monogram" aria-hidden="true">JH</div>
       </div>
@@ -590,28 +554,24 @@
     </section>
 
     <!-- 2. EXPERIENCE -->
-    <section class="rail screen-line-bottom panel-sec" id="experience" data-cid="experience-panel">
-      <header class="panel-head screen-line-bottom">
+    <section class="rail panel-sec" id="experience" data-cid="experience-panel">
+      <header class="panel-head">
         <h2 class="panel-title" id="secExpTitle">Experiencia</h2>
       </header>
       <div id="experienceList"></div>
     </section>
 
     <!-- 3. EDUCATION (Secondary, compact) -->
-    <section class="rail screen-line-bottom panel-sec" id="education" data-cid="education-panel">
-      <header class="panel-head screen-line-bottom">
+    <section class="rail panel-sec" id="education" data-cid="education-panel">
+      <header class="panel-head">
         <h2 class="panel-title" id="secEduTitle">Formación</h2>
       </header>
       <div id="educationList"></div>
     </section>
 
-    <!-- FOOTER (Discreet email + machine/source links) -->
-    <footer class="rail screen-line-bottom site-footer" data-cid="site-footer">
+    <!-- FOOTER (Email only) -->
+    <footer class="rail site-footer" data-cid="site-footer">
       <button class="link-u" id="copyEmailInline">jholguinx@gmail.com</button>
-      <span>
-        <a class="link-u" href="llms.txt" target="_blank" rel="noopener">llms.txt</a> ·
-        <a class="link-u" href="https://github.com/jfelipeholguin/animus-kit" target="_blank" rel="noopener">animus-kit</a>
-      </span>
     </footer>
   </main>
 
@@ -656,6 +616,15 @@
         }
       };
 
+      const SHORT_EXP = {
+        emtelco: { es: { role: 'Creador de Experiencias · Tigo', period: '2026 – Actual' }, en: { role: 'Customer Experience · Tigo', period: '2026 – Present' } },
+        jagy: { es: { role: 'Operario de Producción', period: '2025' }, en: { role: 'Production Operator', period: '2025' } }
+      };
+      const SHORT_EDU = {
+        'cesde-comercial': { es: { title: 'Asesoría Comercial y de Servicio', meta: 'CESDE · Ene 2027' }, en: { title: 'Commercial Advisory & Service', meta: 'CESDE · Jan 2027' } },
+        'cesde-sw': { es: { title: 'Desarrollo de Software', meta: 'CESDE · 2 semestres' }, en: { title: 'Software Development', meta: 'CESDE · 2 semesters' } }
+      };
+
       function renderPage() {
         const C = COPY[lang];
         document.documentElement.lang = lang;
@@ -663,7 +632,11 @@
         $('#secExpTitle').textContent = C.expTitle;
         $('#secEduTitle').textContent = C.eduTitle;
 
-        const expHtml = P.experiencia.map((e) => `
+        const expHtml = P.experiencia.map((e) => {
+          const s = SHORT_EXP[e.id] && SHORT_EXP[e.id][lang];
+          const role = s ? s.role : e.cargo[lang];
+          const period = s ? s.period : e.periodo[lang];
+          return `
           <div class="exp-block ${e.past ? 'past' : ''}" data-cid="exp-${e.id}">
             <div class="exp-head">
               <div>
@@ -671,38 +644,26 @@
                   ${!e.past ? '<span class="pulse-dot"></span>' : ''}
                   <span>${esc(e.empresa)}</span>
                 </div>
-                <div class="exp-role">${esc(e.cargo[lang])}</div>
+                <div class="exp-role">${esc(role)}</div>
               </div>
-              <span class="exp-period">${esc(e.periodo[lang])}<button class="exp-toggle" data-exp-toggle aria-label="Detalle">+</button></span>
+              <span class="exp-period">${esc(period)}</span>
             </div>
-            <div class="exp-tags">
-              ${(e.tags ? e.tags[lang] : []).map((t) => `<span class="mono-tag">${esc(t)}</span>`).join('')}
-            </div>
-            <div class="exp-details">
-              <ul class="exp-list">
-                ${e.bullets[lang].ti.map((b) => `<li>${esc(b)}</li>`).join('')}
-              </ul>
-            </div>
-          </div>
-        `).join('');
+          </div>`;
+        }).join('');
 
-        const eduHtml = P.educacion.map((ed) => `
+        const eduHtml = P.educacion.map((ed) => {
+          const s = SHORT_EDU[ed.id] && SHORT_EDU[ed.id][lang];
+          const title = s ? s.title : ed.titulo[lang];
+          const meta = s ? s.meta : `${ed.lugar} · ${ed.periodo[lang]}`;
+          return `
           <div class="edu-block" data-cid="edu-${ed.id}">
-            <div class="edu-title">${esc(ed.titulo[lang])}</div>
-            <div class="edu-meta">${esc(ed.lugar)} · ${esc(ed.periodo[lang])}</div>
-          </div>
-        `).join('');
+            <div class="edu-title">${esc(title)}</div>
+            <div class="edu-meta">${esc(meta)}</div>
+          </div>`;
+        }).join('');
 
         $('#experienceList').innerHTML = expHtml;
         $('#educationList').innerHTML = eduHtml;
-
-        document.querySelectorAll('[data-exp-toggle]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const block = btn.closest('.exp-block');
-            const open = block.classList.toggle('open');
-            btn.textContent = open ? '−' : '+';
-          });
-        });
       }
 
       $('#langToggle').addEventListener('click', () => {
