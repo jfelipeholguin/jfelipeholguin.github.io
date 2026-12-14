@@ -619,23 +619,23 @@
           expTitle: 'Experience',
           eduTitle: 'Education',
           skillsTitle: 'Skills',
-          skillsLine: 'CRM · PQR · Cross-selling · Python · SQL · JavaScript · Linux'
+          skillsLine: 'CRM, PQR, Cross-selling, Python, SQL, JavaScript, Linux'
         },
         es: {
           expTitle: 'Experiencia',
           eduTitle: 'Formación',
           skillsTitle: 'Habilidades',
-          skillsLine: 'CRM · PQR · Venta cruzada · Python · SQL · JavaScript · Linux'
+          skillsLine: 'CRM, PQR, Venta cruzada, Python, SQL, JavaScript, Linux'
         }
       };
 
       const SHORT_EXP = {
-        emtelco: { es: { role: 'Creador de Experiencias · Tigo', period: '2026 – Actual' }, en: { role: 'Customer Experience · Tigo', period: '2026 – Present' } },
+        emtelco: { es: { role: 'Creador de Experiencias, Tigo', period: '2026 – Actual' }, en: { role: 'Customer Experience, Tigo', period: '2026 – Present' } },
         jagy: { es: { role: 'Operario de Producción', period: '2025' }, en: { role: 'Production Operator', period: '2025' } }
       };
       const SHORT_EDU = {
-        'cesde-comercial': { es: { title: 'Asesoría Comercial y de Servicio', meta: 'CESDE · Ene 2027' }, en: { title: 'Commercial Advisory & Service', meta: 'CESDE · Jan 2027' } },
-        'cesde-sw': { es: { title: 'Desarrollo de Software', meta: 'CESDE · 2 semestres' }, en: { title: 'Software Development', meta: 'CESDE · 2 semesters' } }
+        'cesde-comercial': { es: { title: 'Asesoría Comercial y de Servicio', meta: 'CESDE, Ene 2027' }, en: { title: 'Commercial Advisory & Service', meta: 'CESDE, Jan 2027' } },
+        'cesde-sw': { es: { title: 'Desarrollo de Software', meta: 'CESDE, 2 semestres' }, en: { title: 'Software Development', meta: 'CESDE, 2 semesters' } }
       };
 
       function renderPage() {
@@ -669,7 +669,7 @@
         const eduHtml = P.educacion.map((ed) => {
           const s = SHORT_EDU[ed.id] && SHORT_EDU[ed.id][lang];
           const title = s ? s.title : ed.titulo[lang];
-          const meta = s ? s.meta : `${ed.lugar} · ${ed.periodo[lang]}`;
+          const meta = s ? s.meta : `${ed.lugar}, ${ed.periodo[lang]}`;
           return `
           <div class="edu-block" data-cid="edu-${ed.id}">
             <div class="edu-title">${esc(title)}</div>
