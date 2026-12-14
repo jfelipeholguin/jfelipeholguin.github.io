@@ -346,7 +346,11 @@
     /* Experience & Education */
     .exp-block {
       padding: 8px 16px;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background-color 0.15s ease;
     }
+    .exp-block:hover { background: var(--hover-bg); }
     .exp-block.past { opacity: 0.62; }
     .exp-head {
       display: flex;
@@ -382,11 +386,12 @@
       margin-top: 1px;
     }
     .exp-tags {
-      display: flex;
+      display: none;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 9px;
+      margin-top: 8px;
     }
+    .exp-block.open .exp-tags { display: flex; }
     .mono-tag {
       font-family: var(--font-mono);
       font-size: 11px;
@@ -636,8 +641,9 @@
           const s = SHORT_EXP[e.id] && SHORT_EXP[e.id][lang];
           const role = s ? s.role : e.cargo[lang];
           const period = s ? s.period : e.periodo[lang];
+          const tags = (e.tags && e.tags[lang]) || [];
           return `
-          <div class="exp-block ${e.past ? 'past' : ''}" data-cid="exp-${e.id}">
+          <div class="exp-block ${e.past ? 'past' : ''}" data-cid="exp-${e.id}" role="button" tabindex="0" aria-expanded="false">
             <div class="exp-head">
               <div>
                 <div class="exp-company">
@@ -648,6 +654,7 @@
               </div>
               <span class="exp-period">${esc(period)}</span>
             </div>
+            ${tags.length ? `<div class="exp-tags">${tags.map((t) => `<span class="mono-tag">${esc(t)}</span>`).join('')}</div>` : ''}
           </div>`;
         }).join('');
 
@@ -664,6 +671,20 @@
 
         $('#experienceList').innerHTML = expHtml;
         $('#educationList').innerHTML = eduHtml;
+
+        document.querySelectorAll('#experienceList .exp-block').forEach((block) => {
+          const toggle = () => {
+            const open = block.classList.toggle('open');
+            block.setAttribute('aria-expanded', open ? 'true' : 'false');
+          };
+          block.addEventListener('click', toggle);
+          block.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              toggle();
+            }
+          });
+        });
       }
 
       $('#langToggle').addEventListener('click', () => {
