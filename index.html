@@ -113,13 +113,22 @@
       object-position: center 20%;
       display: block;
     }
-    .profile-identity { padding: 20px; display: flex; align-items: center; }
+    .profile-identity { padding: 16px 20px; display: flex; flex-direction: column; justify-content: center; gap: 3px; }
     .profile-name {
       margin: 0;
       font-size: 22px;
       font-weight: 600;
       letter-spacing: -0.025em;
       line-height: 1.2;
+    }
+    .profile-sub {
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 12px;
+      font-size: 13px;
+      color: var(--muted-fg);
+      line-height: 1.35;
     }
 
     .pulse-dot {
@@ -253,6 +262,7 @@
       </div>
       <div class="profile-identity">
         <h1 class="profile-name">Juan Holguín</h1>
+        <p class="profile-sub" id="profileSub"></p>
       </div>
     </section>
 
@@ -305,12 +315,14 @@
 
       const COPY = {
         en: {
+          sub: ['Customer Experience & Sales', 'Medellín / Remote'],
           expTitle: 'Experience',
           eduTitle: 'Education',
           skillsTitle: 'Skills',
           skills: ['CRM', 'PQR', 'Cross-selling', 'Customer Service']
         },
         es: {
+          sub: ['Servicio al Cliente y Ventas', 'Medellín / Remoto'],
           expTitle: 'Experiencia',
           eduTitle: 'Formación',
           skillsTitle: 'Habilidades',
@@ -331,6 +343,7 @@
         const C = COPY[lang];
         document.documentElement.lang = lang;
         $('#langToggle').textContent = lang === 'en' ? 'ES' : 'EN';
+        $('#profileSub').innerHTML = C.sub.map((t) => `<span>${esc(t)}</span>`).join('');
         $('#secExpTitle').textContent = C.expTitle;
         $('#secEduTitle').textContent = C.eduTitle;
         $('#secSkillsTitle').textContent = C.skillsTitle;
