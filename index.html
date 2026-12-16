@@ -105,25 +105,13 @@
       align-items: center;
       justify-content: center;
     }
-    .avatar-monogram {
+    .avatar-photo {
       width: 76px;
       height: 76px;
       border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      display: grid;
-      place-items: center;
-      position: relative;
-      font-family: var(--font-serif);
-      font-size: 32px;
-      letter-spacing: -0.03em;
-    }
-    .avatar-monogram::after {
-      content: "";
-      position: absolute;
-      inset: 4px;
-      border-radius: 50%;
-      border: 1px dashed var(--line);
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
     }
     .profile-identity { padding: 20px; display: flex; align-items: center; }
     .profile-name {
@@ -230,7 +218,7 @@
       .icon-btn { height: 34px; min-width: 34px; touch-action: manipulation; }
       .profile-grid { grid-template-columns: 76px 1fr; }
       .avatar-cell { padding: 10px 12px; }
-      .avatar-monogram { width: 48px; height: 48px; font-size: 20px; }
+      .avatar-photo { width: 52px; height: 52px; }
       .profile-identity { padding: 10px 14px; }
       .profile-name { font-size: 20px; }
       .exp-head { flex-direction: column; gap: 2px; }
@@ -261,7 +249,7 @@
   <main style="padding: 0 8px 40px">
     <section class="rail profile-grid" data-cid="profile-header">
       <div class="avatar-cell">
-        <div class="avatar-monogram" aria-hidden="true">JH</div>
+        <img class="avatar-photo" src="avatar.jpg" alt="Juan Holguín" width="76" height="76">
       </div>
       <div class="profile-identity">
         <h1 class="profile-name">Juan Holguín</h1>
