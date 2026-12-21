@@ -2,490 +2,254 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Seguimiento de Vacantes · Juan Holguín</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vacantes · Juan Holguín</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f5f5f7;
-      --card: #ffffff;
-      --text: #1d1d1f;
-      --muted: #86868b;
-      --accent: #2B4C7E;
-      --accent-soft: #E8EEF6;
-      --border: #e8e8ed;
-      --red: #C93A3A;
-      --red-bg: #FBEAEA;
-      --green: #1E9E6A;
-      --green-bg: #E5F5ED;
-      --amber: #C78A1A;
-      --amber-bg: #FBF3E2;
-      --glass: rgba(255, 255, 255, 0.78);
-      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --bg: #ffffff;
+      --surface: #f6f6f7;
+      --fg: #111111;
+      --muted-fg: #66666b;
+      --subtle-fg: #9a9aa0;
+      --line: #ebebed;
+      --warn: #d97706;
+      --ok: #10b981;
+      --info: #2563eb;
+      --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
     }
-
-    [data-theme="dark"] {
-      color-scheme: dark;
-      --bg: #0b111e;
-      --card: #131c2e;
-      --text: #f0f6ff;
-      --muted: #8695aa;
-      --accent: #4f83cc;
-      --accent-soft: rgba(79, 131, 204, 0.16);
-      --border: rgba(156, 181, 209, 0.14);
-      --red: #e05252;
-      --red-bg: rgba(224, 82, 82, 0.15);
-      --green: #24b47e;
-      --green-bg: rgba(36, 180, 126, 0.15);
-      --amber: #e09f2d;
-      --amber-bg: rgba(224, 159, 45, 0.15);
-      --glass: rgba(19, 28, 46, 0.82);
+    html.dark {
+      --bg: #09090b;
+      --surface: #141417;
+      --fg: #f4f4f5;
+      --muted-fg: #a1a1aa;
+      --subtle-fg: #6e6e77;
+      --line: #1f1f23;
+      --warn: #f59e0b;
+      --ok: #34d399;
+      --info: #60a5fa;
     }
-
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
       background: var(--bg);
-      color: var(--text);
+      color: var(--fg);
       font-family: var(--font-sans);
       font-size: 14px;
       line-height: 1.4;
-      padding-bottom: 96px;
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
     }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
-    .num { font-variant-numeric: tabular-nums; }
 
-    .wrap { max-width: 720px; margin: 0 auto; padding: 0 14px; }
+    .wrap { max-width: 680px; margin: 0 auto; }
 
-    /* Top Bar */
-    .topbar {
+    header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: color-mix(in oklab, var(--bg) 88%, transparent);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      z-index: 20;
+      background: color-mix(in oklab, var(--bg) 90%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
-    .topbar-in {
-      height: 48px;
+    .head-in {
+      height: 44px;
+      padding: 0 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-    .brand {
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
+    .head-left {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
     }
-    .more-wrap { position: relative; }
-    .more-btn {
+    .head-title { font-size: 14px; font-weight: 600; letter-spacing: -0.02em; }
+    .head-stat {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--subtle-fg);
+      font-variant-numeric: tabular-nums;
+    }
+    .icon-btn {
       width: 36px;
       height: 36px;
-      border-radius: 10px;
+      margin-right: -8px;
+      border-radius: 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--muted);
-      font-size: 18px;
-      letter-spacing: 1px;
-      transition: background 0.15s ease, color 0.15s ease;
+      color: var(--muted-fg);
     }
-    .more-btn:hover, .more-btn[aria-expanded="true"] {
-      background: var(--card);
-      color: var(--text);
-    }
-    .more-menu {
-      position: absolute;
-      top: 42px;
-      right: 0;
-      min-width: 210px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 6px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
-      display: none;
-      z-index: 50;
-    }
-    .more-menu.open { display: block; }
-    .menu-item {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      text-align: left;
-      color: var(--text);
-    }
-    .menu-item:hover { background: var(--bg); }
-    .menu-item.danger { color: var(--red); }
+    .icon-btn:active { background: var(--surface); }
+    .icon-btn svg { width: 16px; height: 16px; }
 
-    /* R1: 1-Row Hero Card + Visual Pipeline Bar */
-    .hero-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px 20px;
-      margin: 8px 0 12px;
+    /* Strategic Skills */
+    .skills-sec {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
     }
-    .hero-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--subtle-fg);
+      margin: 0 0 6px;
     }
-    .account-hero-amt {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
+    .skill-line {
       display: flex;
       align-items: baseline;
-      gap: 8px;
-    }
-    .hero-sub {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--muted);
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .badge.green { background: var(--green-bg); color: var(--green); }
-    .badge.amber { background: var(--amber-bg); color: var(--amber); }
-    .badge.blue { background: var(--accent-soft); color: var(--accent); }
-    .badge.neutral { background: var(--bg); color: var(--muted); }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-      flex-shrink: 0;
-    }
-
-    .pipe-bar {
-      margin-top: 12px;
-      height: 5px;
-      border-radius: 999px;
-      background: var(--bg);
-      overflow: hidden;
-      display: flex;
-      gap: 2px;
-    }
-    .pipe-seg { height: 100%; transition: width 0.22s ease; }
-    .pipe-seg.interview { background: var(--green); }
-    .pipe-seg.applied { background: var(--accent); }
-
-    /* Level Filter Pills */
-    .lvl-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 12px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .lvl-bar::-webkit-scrollbar { display: none; }
-    .lvl-pill {
-      height: 30px;
-      padding: 0 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--muted);
-      background: var(--card);
-      border: 1px solid var(--border);
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .lvl-pill.active {
-      background: var(--text);
-      color: var(--card);
-      border-color: var(--text);
-    }
-
-    /* R3: Strict 1-Line Rows inside Card List */
-    .list-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-    }
-    .proj-row {
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      flex-wrap: nowrap;
-      gap: 10px;
-      height: 48px;
-      padding: 0 14px;
-      border-bottom: 1px solid var(--border);
-      transition: background 0.12s ease, opacity 0.15s ease;
+      gap: 12px;
+      padding: 3px 0;
+      font-size: 13.5px;
     }
-    .proj-row:last-child { border-bottom: 0; }
-    .proj-row:hover { background: color-mix(in oklab, var(--bg) 55%, transparent); }
-    .proj-row.past {
-      opacity: 0.42;
-      filter: grayscale(1);
+    .skill-name { font-weight: 500; }
+    .skill-note {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted-fg);
+      white-space: nowrap;
     }
 
-    .row-left {
+    /* Segmented Filter */
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 44px;
+      z-index: 15;
+      background: color-mix(in oklab, var(--bg) 92%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .pill {
+      height: 34px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted-fg);
+      background: var(--surface);
       display: flex;
       align-items: center;
+      justify-content: center;
+    }
+    .pill.active {
+      background: var(--fg);
+      color: var(--bg);
+      font-weight: 500;
+    }
+
+    /* Job Row: 2 clean lanes + subtle status dot */
+    .job {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.1s ease, opacity 0.15s ease;
+    }
+    .job:hover { background: var(--surface); }
+    .job.discarded { opacity: 0.36; }
+
+    .job-left {
+      display: flex;
+      align-items: flex-start;
       gap: 10px;
       min-width: 0;
       flex: 1;
-      white-space: nowrap;
-      overflow: hidden;
     }
-    .status-dot-btn {
-      width: 24px;
-      height: 24px;
+    .st-btn {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
-    .status-dot-btn:hover { background: var(--bg); }
     .st-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      border: 1.8px solid var(--muted);
+      border: 1.5px solid var(--subtle-fg);
       background: transparent;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .st-dot.applied { background: var(--accent); border-color: var(--accent); }
-    .st-dot.interview { background: var(--green); border-color: var(--green); }
-    .st-dot.discarded { background: var(--muted); border-color: var(--muted); }
+    .st-dot.applied { background: var(--info); border-color: var(--info); }
+    .st-dot.interview { background: var(--ok); border-color: var(--ok); }
+    .st-dot.discarded { background: var(--subtle-fg); border-color: var(--subtle-fg); }
 
-    .lvl-tag {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--muted);
-      flex-shrink: 0;
+    .job-link {
+      display: block;
+      min-width: 0;
+      flex: 1;
     }
-    .proj-link {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .proj-link:hover { color: var(--accent); }
-    .row-co {
-      font-size: 12.5px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      flex-shrink: 1;
-    }
-
-    .row-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-    .sal-chip {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-    .days-chip {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: var(--bg);
-      color: var(--muted);
-    }
-    .days-chip.urgent {
-      background: var(--amber-bg);
-      color: var(--amber);
-      font-weight: 600;
-    }
-    .state-btn {
-      height: 26px;
-      padding: 0 9px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 600;
-      background: var(--bg);
-      color: var(--muted);
-      transition: background 0.12s ease, color 0.12s ease;
-    }
-    .state-btn.applied { background: var(--accent-soft); color: var(--accent); }
-    .state-btn.interview { background: var(--green-bg); color: var(--green); }
-    .state-btn.discarded { background: var(--bg); color: var(--muted); }
-
-    .note-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-    }
-    .note-btn:hover, .note-btn.has-note { color: var(--accent); background: var(--accent-soft); }
-    .note-btn svg { width: 13px; height: 13px; }
-
-    .empty-state {
-      padding: 28px 16px;
-      text-align: center;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* R2: Liquid Glass 3-Tab Bottom Bar */
-    .tabbar {
-      position: fixed;
-      left: 50%;
-      bottom: 18px;
-      transform: translateX(-50%);
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px;
-      border-radius: 999px;
-      background: var(--glass);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(24px) saturate(190%);
-      -webkit-backdrop-filter: blur(24px) saturate(190%);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-    }
-    .tab-btn {
-      height: 36px;
-      padding: 0 15px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .tab-btn.active {
-      background: var(--text);
-      color: var(--card);
-    }
-    .tab-count {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      opacity: 0.78;
-    }
-
-    /* Modal (Add Vacancy / Note) */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(11, 17, 30, 0.48);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-    }
-    .modal-title {
-      margin: 0 0 12px;
-      font-size: 15px;
-      font-weight: 600;
-    }
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-bottom: 10px;
-    }
-    .field label {
-      font-size: 11.5px;
-      color: var(--muted);
+    .job-title {
+      font-size: 14.5px;
       font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--fg);
+      line-height: 1.3;
     }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font: inherit;
-      font-size: 13px;
-      outline: none;
+    .job-co {
+      margin-top: 2px;
+      font-size: 12.5px;
+      color: var(--muted-fg);
     }
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 14px;
+    .job-skills {
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--subtle-fg);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .btn {
-      height: 34px;
-      padding: 0 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
+    .job-right {
+      text-align: right;
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      padding-top: 1px;
     }
-    .btn.ghost { background: var(--bg); color: var(--muted); }
-    .btn.primary { background: var(--text); color: var(--card); }
-
-    .toast {
-      position: fixed;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-8px);
-      background: var(--text);
-      color: var(--card);
-      padding: 7px 14px;
-      border-radius: 999px;
+    .job-sal {
       font-size: 12px;
-      font-weight: 600;
-      z-index: 80;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.16s ease, transform 0.16s ease;
+      font-weight: 500;
+      color: var(--fg);
+      white-space: nowrap;
     }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .job-sal.muted {
+      color: var(--subtle-fg);
+      font-weight: 400;
+    }
+    .job-days {
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--subtle-fg);
+      white-space: nowrap;
+      display: block;
+      margin-left: auto;
+    }
+    .job-days.urgent { color: var(--warn); font-weight: 500; }
+    .job-days.applied { color: var(--info); font-weight: 500; }
+    .job-days.interview { color: var(--ok); font-weight: 500; }
 
-    @media (max-width: 600px) {
-      .sal-chip { display: none; }
-      .proj-row { padding: 0 10px; gap: 7px; }
-      .tab-btn { padding: 0 12px; font-size: 12px; }
+    .empty {
+      padding: 32px 16px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--subtle-fg);
     }
   </style>
   <script>
@@ -493,469 +257,207 @@
       try {
         var s = localStorage.getItem('jh-meta-theme');
         var d = location.search.indexOf('dark') !== -1 || (s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches);
-        if (d) document.documentElement.setAttribute('data-theme', 'dark');
+        if (d) document.documentElement.classList.add('dark');
       } catch (_) {}
     })();
   </script>
 </head>
 <body>
-  <header class="topbar" data-cid="vacantes-topbar">
-    <div class="wrap topbar-in">
-      <span class="brand" data-cid="vacantes-brand">Vacantes · Juan Holguín</span>
-      <div class="more-wrap" data-cid="vacantes-more-wrap">
-        <button class="more-btn" id="moreBtn" data-cid="vacantes-more-btn" aria-label="Opciones" aria-expanded="false">⋯</button>
-        <div class="more-menu" id="moreMenu" data-cid="vacantes-more-menu" role="menu">
-          <button class="menu-item" id="addJobBtn" data-cid="menu-add-job" role="menuitem"><span>Agregar vacante</span><span>+</span></button>
-          <a class="menu-item" href="cv.html#servicio-es" target="_blank" rel="noopener" data-cid="menu-open-cv" role="menuitem"><span>Abrir CV Comercial</span><span>↗</span></a>
-          <button class="menu-item" id="exportBtn" data-cid="menu-export-ai" role="menuitem"><span>Copiar resumen seguimiento</span><span>⎘</span></button>
-          <button class="menu-item" id="themeBtn" data-cid="menu-toggle-theme" role="menuitem"><span>Cambiar tema</span><span>◐</span></button>
-          <button class="menu-item danger" id="resetBtn" data-cid="menu-reset-state" role="menuitem"><span>Reiniciar seguimiento</span><span>↺</span></button>
-        </div>
+  <header>
+    <div class="wrap head-in">
+      <div class="head-left">
+        <span class="head-title">Vacantes</span>
+        <span class="head-stat" id="headStat">0/0</span>
       </div>
+      <button class="icon-btn" id="themeToggle" aria-label="Cambiar tema">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
     </div>
   </header>
 
-  <main class="wrap" data-cid="vacantes-main">
-    <section class="hero-card" data-cid="vacantes-hero">
-      <div class="hero-row">
-        <div class="account-hero-amt num" data-cid="vacantes-hero-metric">
-          <span id="heroMainCount">0 / 0</span>
-          <span class="hero-sub" id="heroSubLabel">postuladas</span>
-        </div>
-        <span class="badge amber num" id="heroBadge" data-cid="vacantes-hero-badge">
-          <span class="dot"></span>
-          <span id="heroBadgeText">0 urgentes</span>
-        </span>
+  <main class="wrap">
+    <section class="skills-sec" aria-label="Habilidades prioritarias">
+      <p class="eyebrow">Prioridad</p>
+      <div class="skill-line">
+        <span class="skill-name">Inglés conversacional</span>
+        <span class="skill-note">B2+ · USD</span>
       </div>
-      <div class="pipe-bar" data-cid="vacantes-pipeline-bar">
-        <div class="pipe-seg interview" id="segInterview" style="width: 0%"></div>
-        <div class="pipe-seg applied" id="segApplied" style="width: 0%"></div>
+      <div class="skill-line">
+        <span class="skill-name">Tecnología universitaria</span>
+        <span class="skill-note">ADSO / Sistemas</span>
       </div>
     </section>
 
-    <div class="lvl-bar" id="lvlBar" data-cid="vacantes-level-filters">
-      <button class="lvl-pill active" data-lvl="all" data-cid="filter-lvl-all">Todas</button>
-      <button class="lvl-pill" data-lvl="1" data-cid="filter-lvl-1">N1 · Medellín</button>
-      <button class="lvl-pill" data-lvl="2" data-cid="filter-lvl-2">N2 · Remoto USD</button>
-      <button class="lvl-pill" data-lvl="3" data-cid="filter-lvl-3">N3 · YC / Inglés</button>
+    <div class="filters" id="filters">
+      <button class="pill active" data-lvl="all">Todas</button>
+      <button class="pill" data-lvl="1">N1 · MDE</button>
+      <button class="pill" data-lvl="2">N2 · USD</button>
+      <button class="pill" data-lvl="3">N3 · YC</button>
+      <button class="pill" data-lvl="tracked">Activas</button>
     </div>
 
-    <section class="list-card" id="jobsList" data-cid="vacantes-list"></section>
+    <div id="jobsList"></div>
   </main>
 
-  <nav class="tabbar" id="tabbar" data-cid="vacantes-tabbar" aria-label="Vistas de seguimiento">
-    <button class="tab-btn active" data-tab="pending" data-cid="tab-pending">
-      <span>Por aplicar</span>
-      <span class="tab-count num" id="cntPending">0</span>
-    </button>
-    <button class="tab-btn" data-tab="active" data-cid="tab-active">
-      <span>Seguimiento</span>
-      <span class="tab-count num" id="cntActive">0</span>
-    </button>
-    <button class="tab-btn" data-tab="all" data-cid="tab-all">
-      <span>Todas</span>
-      <span class="tab-count num" id="cntAll">0</span>
-    </button>
-  </nav>
-
-  <!-- Modal: Nota rápida -->
-  <div class="modal-backdrop" id="noteModal" data-cid="vacantes-note-modal">
-    <div class="modal-card">
-      <h3 class="modal-title" id="noteModalTitle">Nota de seguimiento</h3>
-      <div class="field">
-        <label for="noteStateSelect">Estado</label>
-        <select id="noteStateSelect">
-          <option value="pending">Por aplicar</option>
-          <option value="applied">Aplicada</option>
-          <option value="interview">Entrevista</option>
-          <option value="discarded">Descartada</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="noteInput">Nota (contacto, salario ofrecido, fecha entrevista)</label>
-        <textarea id="noteInput" rows="3" placeholder="Ej. Postulado con CV Comercial, llamada agendada..."></textarea>
-      </div>
-      <div class="modal-actions">
-        <button class="btn ghost" id="closeNoteBtn" data-cid="note-cancel-btn">Cerrar</button>
-        <button class="btn primary" id="saveNoteBtn" data-cid="note-save-btn">Guardar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal: Nueva vacante -->
-  <div class="modal-backdrop" id="addModal" data-cid="vacantes-add-modal">
-    <div class="modal-card">
-      <h3 class="modal-title">Nueva vacante</h3>
-      <div class="field">
-        <label for="addPuesto">Cargo</label>
-        <input id="addPuesto" type="text" placeholder="Ej. Asesor Comercial Digital">
-      </div>
-      <div class="field">
-        <label for="addEmpresa">Empresa</label>
-        <input id="addEmpresa" type="text" placeholder="Ej. Bancolombia / Startup">
-      </div>
-      <div class="field">
-        <label for="addUrl">Enlace de la oferta</label>
-        <input id="addUrl" type="url" placeholder="https://...">
-      </div>
-      <div class="field">
-        <label for="addSal">Compensación (sin signo pesos)</label>
-        <input id="addSal" type="text" placeholder="Ej. 2.10M o USD 1.2k">
-      </div>
-      <div class="field">
-        <label for="addLvl">Nivel</label>
-        <select id="addLvl">
-          <option value="1">N1 · Medellín / Colombia</option>
-          <option value="2">N2 · Remoto LATAM USD</option>
-          <option value="3">N3 · YC / Global Inglés</option>
-        </select>
-      </div>
-      <div class="modal-actions">
-        <button class="btn ghost" id="closeAddBtn" data-cid="add-cancel-btn">Cancelar</button>
-        <button class="btn primary" id="saveAddBtn" data-cid="add-save-btn">Agregar</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast" data-cid="vacantes-toast" role="status" aria-live="polite">Guardado</div>
-
   <script>
-    (function () {
-      const BASE_JOBS = [
-        // N1 · Medellín / Colombia (Match directo: SAC, Venta Cruzada, Comercial, PQR, Soporte N1)
-        { id: 'tuya-sac-vc', lvl: 1, puesto: 'Asesor Call Center SAC y Venta Cruzada', empresa: 'Tuya S.A.', sal: '1.75M + com', cierre: '2026-12-24', url: 'https://www.magneto365.com/co/empleos/asesor-a-call-center-servicio-al-cliente-y-venta-cruzada-medellin-1191000' },
-        { id: 'somos-digital', lvl: 1, puesto: 'Asesor Ventas Digital Telemarketing', empresa: 'Somos Internet', sal: 'Base + com', cierre: '2026-12-27', url: 'https://www.magneto365.com/co/empleos/asesor-de-ventas-digital-telemarketing-1152564' },
-        { id: 'jt-financiero', lvl: 1, puesto: 'Gestor Comercial Ventas Financieras', empresa: 'Job&Talent', sal: 'Base + com', cierre: '2026-12-27', url: 'https://www.magneto365.com/co/empleos/gestor-comercial-ventas-financieras-medellin-1191014' },
-        { id: 'proteccion-integral', lvl: 1, puesto: 'Asesor Integral Clientes y PQRS', empresa: 'Protección', sal: '2.50M', cierre: '2026-12-30', url: 'https://www.magneto365.com/co/empleos/asesor-integral-medellin-1166635' },
-        { id: 'comfenalco-ti', lvl: 1, puesto: 'Auxiliar TI / Sistemas', empresa: 'Comfenalco', sal: '1.75–3.0M', cierre: '2026-12-31', url: 'https://www.magneto365.com/co/empleos/auxiliar-ti-tecnico-en-sistemas-informaticos-1144750' },
-        { id: 'proteccion-acred', lvl: 1, puesto: 'Auxiliar Acreditación y Cuentas', empresa: 'Protección', sal: '2.20M', cierre: '2027-01-12', url: 'https://www.magneto365.com/co/empleos/auxiliar-acreditacion-y-cuentas-productos-mandatorios-medellin-1113956' },
-        { id: 'soluciones-360', lvl: 1, puesto: 'Asesor de Ventas 360 Call Center', empresa: 'Soluciones Inmediatas', sal: 'Base + com', cierre: '2027-01-16', url: 'https://www.magneto365.com/co/empleos/asesor-de-ventas-360-call-center-1187400' },
-        { id: 'manpower-teleco', lvl: 1, puesto: 'Asesor Comercial Telecomunicaciones', empresa: 'ManpowerGroup', sal: '1.75M + com', cierre: '2027-01-31', url: 'https://www.magneto365.com/co/empleos/asesor-a-comercial-telecomunicaciones-medellin-contratacion-inmediata-1194618' },
-        { id: 'manpower-ventas-sac', lvl: 1, puesto: 'Asesor Comercial Ventas y SAC', empresa: 'ManpowerGroup', sal: '1.75M + bonos', cierre: '2027-01-31', url: 'https://www.magneto365.com/co/empleos/asesor-a-comercial-de-ventas-servicio-al-cliente-r-1173046' },
-        { id: 'somos-comercial', lvl: 1, puesto: 'Asesor Comercial Medellín', empresa: 'Somos Internet', sal: '2.17M', cierre: '2027-01-31', url: 'https://www.magneto365.com/co/empleos/asesor-comercial-1169657' },
-        { id: 'henkia-mesa', lvl: 1, puesto: 'Soporte Mesa de Ayuda TI', empresa: 'HENKIA', sal: '1.93M', cierre: '2027-01-31', url: 'https://www.magneto365.com/co/empleos/soporte-mesa-de-ayuda-ti-medellin-1175853' },
-        { id: 'manpower-ingreso', lvl: 1, puesto: 'Asesor Atención al Cliente y Ventas', empresa: 'ManpowerGroup', sal: '1.75M + com', cierre: '2027-02-01', url: 'https://www.magneto365.com/co/empleos/asesor-a-comercial-atencion-al-cliente-ventas-ingreso-inmediato-1166424' },
-        { id: 'dlp-sac', lvl: 1, puesto: 'Asesor/a Servicio al Cliente', empresa: 'DLP Systems', sal: '1.85M', cierre: '2027-03-07', url: 'https://www.magneto365.com/co/empleos/asesora-de-servicio-al-cliente-1169862' },
-        { id: 'comfama-ejecutivo', lvl: 1, puesto: 'Ejecutivo/a Comercial Medellín', empresa: 'Comfama', sal: '3.63M', cierre: '2027-03-16', url: 'https://www.magneto365.com/co/empleos/ejecutivoa-comercial-distribuidora-para-medellin-1186663' },
+    const JOBS = [
+      // N1 · Medellín / Colombia
+      { id: 'tuya-sac-vc', lvl: 1, puesto: 'Asesor SAC y Venta Cruzada', empresa: 'Tuya S.A.', sal: '$1.75M + com', cierre: '2026-12-24', skills: 'Call Center · Venta cruzada · PQR', url: 'https://www.magneto365.com/co/empleos/asesor-a-call-center-servicio-al-cliente-y-venta-cruzada-medellin-1191000' },
+      { id: 'somos-digital', lvl: 1, puesto: 'Asesor ventas digital', empresa: 'Somos Internet', sal: 'Indefinido', cierre: '2026-12-27', skills: 'CRM · Chat + Llamadas · Ventas', url: 'https://www.magneto365.com/co/empleos/asesor-de-ventas-digital-telemarketing-1152564' },
+      { id: 'jt-financiero', lvl: 1, puesto: 'Gestor comercial financiero', empresa: 'Job&Talent', sal: 'Base + com', cierre: '2026-12-27', skills: 'Venta consultiva · Financiero', url: 'https://www.magneto365.com/co/empleos/gestor-comercial-ventas-financieras-medellin-1191014' },
+      { id: 'proteccion-integral', lvl: 1, puesto: 'Asesor Integral PQRS', empresa: 'Protección', sal: '$2.50M', cierre: '2026-12-30', skills: 'Asesoría · PQRS · Ventas', url: 'https://www.magneto365.com/co/empleos/asesor-integral-medellin-1166635' },
+      { id: 'comfenalco-ti', lvl: 1, puesto: 'Auxiliar TI / Sistemas', empresa: 'Comfenalco', sal: '$1.75–3M', cierre: '2026-12-31', skills: 'Soporte TI · Redes · Backups', url: 'https://www.magneto365.com/co/empleos/auxiliar-ti-tecnico-en-sistemas-informaticos-1144750' },
+      { id: 'proteccion-acred', lvl: 1, puesto: 'Auxiliar acreditación', empresa: 'Protección', sal: '$2.20M', cierre: '2027-01-12', skills: 'Backoffice · Control · Soporte', url: 'https://www.magneto365.com/co/empleos/auxiliar-acreditacion-y-cuentas-productos-mandatorios-medellin-1113956' },
+      { id: 'soluciones-360', lvl: 1, puesto: 'Asesor Ventas 360 Call Center', empresa: 'Soluciones Inmediatas', sal: 'Base + com', cierre: '2027-01-16', skills: 'WhatsApp · Llamadas · Cierre', url: 'https://www.magneto365.com/co/empleos/asesor-de-ventas-360-call-center-1187400' },
+      { id: 'manpower-teleco', lvl: 1, puesto: 'Asesor Comercial Teleco', empresa: 'ManpowerGroup', sal: '$1.75M + com', cierre: '2027-01-31', skills: 'Telecomunicaciones · Metas · Cierre', url: 'https://www.magneto365.com/co/empleos/asesor-a-comercial-telecomunicaciones-medellin-contratacion-inmediata-1194618' },
+      { id: 'manpower-ventas-sac', lvl: 1, puesto: 'Asesor Comercial y SAC', empresa: 'ManpowerGroup', sal: '$1.75M + bonos', cierre: '2027-01-31', skills: 'Ventas · Servicio al cliente', url: 'https://www.magneto365.com/co/empleos/asesor-a-comercial-de-ventas-servicio-al-cliente-r-1173046' },
+      { id: 'somos-comercial', lvl: 1, puesto: 'Asesor comercial', empresa: 'Somos Internet', sal: '$2.17M', cierre: '2027-01-31', skills: 'Campo · Cierre · CRM', url: 'https://www.magneto365.com/co/empleos/asesor-comercial-1169657' },
+      { id: 'henkia-mesa', lvl: 1, puesto: 'Soporte Mesa de Ayuda (TI)', empresa: 'HENKIA', sal: '$1.93M', cierre: '2027-01-31', skills: 'Soporte TI · Tickets · Incidentes', url: 'https://www.magneto365.com/co/empleos/soporte-mesa-de-ayuda-ti-medellin-1175853' },
+      { id: 'manpower-ingreso', lvl: 1, puesto: 'Asesor Atención y Ventas', empresa: 'ManpowerGroup', sal: '$1.75M + com', cierre: '2027-02-01', skills: 'Atención al cliente · Ventas', url: 'https://www.magneto365.com/co/empleos/asesor-a-comercial-atencion-al-cliente-ventas-ingreso-inmediato-1166424' },
+      { id: 'dlp-sac', lvl: 1, puesto: 'Asesor/a servicio al cliente', empresa: 'DLP Systems', sal: '$1.85M', cierre: '2027-03-07', skills: 'CRM · Ticketing · AnyDesk', url: 'https://www.magneto365.com/co/empleos/asesora-de-servicio-al-cliente-1169862' },
+      { id: 'comfama-ejecutivo', lvl: 1, puesto: 'Ejecutivo/a Comercial', empresa: 'Comfama', sal: '$3.63M', cierre: '2027-03-16', skills: 'Comercial · Negociación · B2B', url: 'https://www.magneto365.com/co/empleos/ejecutivoa-comercial-distribuidora-para-medellin-1186663' },
 
-        // N2 · Remoto LATAM / Startups en Español (USD / SaaS)
-        { id: 'udm-soporte-n1', lvl: 2, puesto: 'Soporte y Experiencia Nivel 1', empresa: 'Un Día Menos', sal: 'USD 600', cierre: null, url: 'https://www.getonbrd.com/jobs/soporte-y-experiencia-del-alumno-nivel-1-un-dia-menos-remote' },
-        { id: 'iboost-agente', lvl: 2, puesto: 'Agente Atención al Cliente', empresa: 'iBoost Social', sal: 'USD 500–600', cierre: null, url: 'https://www.getonbrd.com/jobs/agente-de-atencion-al-cliente-y-cobranzas-iboost-social-remote' },
-        { id: 'comunidadfeliz-sdr', lvl: 2, puesto: 'Prospectador de Ventas SaaS', empresa: 'ComunidadFeliz', sal: 'USD 500–600', cierre: null, url: 'https://www.getonbrd.com/jobs/prospectador-de-ventas-comunidadfeliz-remote-2aa8' },
-        { id: 'udm-cs', lvl: 2, puesto: 'Customer Success Key Accounts', empresa: 'Un Día Menos', sal: 'USD 800', cierre: null, url: 'https://www.getonbrd.com/jobs/customer-success-manager-key-accounts-un-dia-menos-remote' },
-        { id: 'iboost-cs-lead', lvl: 2, puesto: 'Customer Success Lead', empresa: 'iBoost Social', sal: 'USD 800–1.1k', cierre: null, url: 'https://www.getonbrd.com/jobs/lider-producto-y-customer-success-iboost-social-remote' },
-        { id: 'territorio-cs', lvl: 2, puesto: 'Líder Customer Success', empresa: 'Territorio América', sal: 'USD 1–1.2k', cierre: null, url: 'https://www.getonbrd.com/jobs/lider-de-producto-territorio-america-remote' },
-        { id: 'worldteams-am', lvl: 2, puesto: 'Account Manager Customer Success', empresa: 'World Teams', sal: 'USD 1.5–2k', cierre: null, url: 'https://www.getonbrd.com/jobs/account-manager-customer-success-world-teams-remote-a0be' },
-        { id: 'geovictoria-sdr', lvl: 2, puesto: 'SDR Inbound Colombia', empresa: 'GeoVictoria', sal: 'SaaS B2B', cierre: null, url: 'https://www.getonbrd.com/jobs/sales-development-representative-inbound-geovictoria-bogota' },
-        { id: 'geovictoria-ejec', lvl: 2, puesto: 'Ejecutivo/a Comercial SaaS', empresa: 'GeoVictoria', sal: 'SaaS B2B', cierre: null, url: 'https://www.getonbrd.com/jobs/ejecutivo-a-comercial-geovictoria-remote' },
-        { id: 'healthatom-sdr', lvl: 2, puesto: 'AI Sales Development Rep', empresa: 'HealthAtom', sal: 'SaaS Colombia', cierre: null, url: 'https://www.getonbrd.com/jobs/ai-sales-development-representative-healthatom-bogota' },
-        { id: 'factory-onb', lvl: 2, puesto: 'Onboarding Associate', empresa: 'Factory App', sal: 'USD 1.8–2.5k', cierre: null, url: 'https://www.getonbrd.com/jobs/onboarding-implementation-associate-us-hours-factory-app-remote' },
+      // N2 · Remoto LATAM / USD
+      { id: 'udm-soporte-n1', lvl: 2, puesto: 'Soporte y Experiencia N1', empresa: 'Un Día Menos', sal: 'USD 600', cierre: null, skills: 'Soporte · Experiencia · Remoto', url: 'https://www.getonbrd.com/jobs/soporte-y-experiencia-del-alumno-nivel-1-un-dia-menos-remote' },
+      { id: 'iboost-agente', lvl: 2, puesto: 'Agente Atención al Cliente', empresa: 'iBoost Social', sal: 'USD 500–600', cierre: null, skills: 'Atención · Cobranzas · Remoto', url: 'https://www.getonbrd.com/jobs/agente-de-atencion-al-cliente-y-cobranzas-iboost-social-remote' },
+      { id: 'comunidadfeliz-sdr', lvl: 2, puesto: 'Prospectador de Ventas', empresa: 'ComunidadFeliz', sal: 'USD 500–600', cierre: null, skills: 'SDR · SaaS · Prospección', url: 'https://www.getonbrd.com/jobs/prospectador-de-ventas-comunidadfeliz-remote-2aa8' },
+      { id: 'udm-cs', lvl: 2, puesto: 'Customer Success Key Accounts', empresa: 'Un Día Menos', sal: 'USD 800', cierre: null, skills: 'Customer Success · Retención', url: 'https://www.getonbrd.com/jobs/customer-success-manager-key-accounts-un-dia-menos-remote' },
+      { id: 'iboost-cs-lead', lvl: 2, puesto: 'Customer Success Lead', empresa: 'iBoost Social', sal: 'USD 800–1.1k', cierre: null, skills: 'Retención · CRM · SaaS', url: 'https://www.getonbrd.com/jobs/lider-producto-y-customer-success-iboost-social-remote' },
+      { id: 'territorio-cs', lvl: 2, puesto: 'Líder Customer Success', empresa: 'Territorio América', sal: 'USD 1–1.2k', cierre: null, skills: 'Customer Success · CRM · Onboarding', url: 'https://www.getonbrd.com/jobs/lider-de-producto-territorio-america-remote' },
+      { id: 'worldteams-am', lvl: 2, puesto: 'Account Manager CS', empresa: 'World Teams', sal: 'USD 1.5–2k', cierre: null, skills: 'Account Mgmt · Customer Success', url: 'https://www.getonbrd.com/jobs/account-manager-customer-success-world-teams-remote-a0be' },
+      { id: 'geovictoria-sdr', lvl: 2, puesto: 'SDR Inbound Colombia', empresa: 'GeoVictoria', sal: '—', cierre: null, skills: 'Ventas SaaS · Inbound · CRM', url: 'https://www.getonbrd.com/jobs/sales-development-representative-inbound-geovictoria-bogota' },
+      { id: 'geovictoria-ejec', lvl: 2, puesto: 'Ejecutivo/a Comercial', empresa: 'GeoVictoria', sal: '—', cierre: null, skills: 'Ventas SaaS · CRM · B2B', url: 'https://www.getonbrd.com/jobs/ejecutivo-a-comercial-geovictoria-remote' },
+      { id: 'healthatom-sdr', lvl: 2, puesto: 'AI Sales Development Rep', empresa: 'HealthAtom', sal: '—', cierre: null, skills: 'SDR · SaaS · Colombia', url: 'https://www.getonbrd.com/jobs/ai-sales-development-representative-healthatom-bogota' },
+      { id: 'factory-onb', lvl: 2, puesto: 'Onboarding Associate', empresa: 'Factory App', sal: 'USD 1.8–2.5k', cierre: null, skills: 'Onboarding · CRM · Inglés', url: 'https://www.getonbrd.com/jobs/onboarding-implementation-associate-us-hours-factory-app-remote' },
 
-        // N3 · Startups YC & Globales en Colombia / Remoto (Meta Inglés B2+)
-        { id: 'arq-support', lvl: 3, puesto: 'Customer Support Agent', empresa: 'ARQ (YC)', sal: 'USD · YC', cierre: null, url: 'https://www.ycombinator.com/companies/arq/jobs/KPGmcW6-customer-support-agent' },
-        { id: 'cifrato-prod', lvl: 3, puesto: 'Product Specialist', empresa: 'Cifrato (YC)', sal: 'USD 1–2.5k', cierre: null, url: 'https://www.ycombinator.com/companies/cifrato/jobs/SU44iKt-product-specialist' },
-        { id: 'cifrato-ae', lvl: 3, puesto: 'Founding Account Executive', empresa: 'Cifrato (YC)', sal: 'USD 1–2.5k', cierre: null, url: 'https://www.ycombinator.com/companies/cifrato/jobs/DKqfq50-founding-account-executive' },
-        { id: 'cifrato-csm', lvl: 3, puesto: 'Founding Customer Success', empresa: 'Cifrato (YC)', sal: 'USD 1.5–2.5k', cierre: null, url: 'https://www.ycombinator.com/companies/cifrato/jobs/Hi7j5ci-founding-customer-success-manager' },
-        { id: 'ignitvio-sdr', lvl: 3, puesto: 'Sales Development Rep (SDR)', empresa: 'Ignitvio', sal: 'USD 1.5–2.5k', cierre: null, url: 'https://www.getonbrd.com/jobs/sales-development-representative-sdr-ignitvio-remote-c9ee' },
-        { id: 'solum-sdr', lvl: 3, puesto: 'SDR Healthcare SaaS', empresa: 'Solum Health (YC)', sal: 'USD 2–5k', cierre: null, url: 'https://www.ycombinator.com/companies/solum-health/jobs/wql2dxJ-sdr' },
-        { id: 'yuno-support', lvl: 3, puesto: 'Technical Support Colombia', empresa: 'Yuno', sal: 'Fintech', cierre: null, url: 'https://jobs.lever.co/yuno/d8ba76db-1c82-4254-9119-70c2d4d41b7d' }
-      ];
+      // N3 · YC / Globales
+      { id: 'arq-support', lvl: 3, puesto: 'Customer Support Agent', empresa: 'ARQ (YC)', sal: '—', cierre: null, skills: 'Inglés · Fintech · Soporte', url: 'https://www.ycombinator.com/companies/arq/jobs/KPGmcW6-customer-support-agent' },
+      { id: 'cifrato-prod', lvl: 3, puesto: 'Product Specialist', empresa: 'Cifrato (YC)', sal: 'USD 1–2.5k', cierre: null, skills: 'Inglés · Producto · Colombia', url: 'https://www.ycombinator.com/companies/cifrato/jobs/SU44iKt-product-specialist' },
+      { id: 'cifrato-ae', lvl: 3, puesto: 'Founding Account Executive', empresa: 'Cifrato (YC)', sal: 'USD 1–2.5k', cierre: null, skills: 'Inglés · Ventas B2B · YC', url: 'https://www.ycombinator.com/companies/cifrato/jobs/DKqfq50-founding-account-executive' },
+      { id: 'cifrato-csm', lvl: 3, puesto: 'Founding Customer Success', empresa: 'Cifrato (YC)', sal: 'USD 1.5–2.5k', cierre: null, skills: 'Inglés · Customer Success · YC', url: 'https://www.ycombinator.com/companies/cifrato/jobs/Hi7j5ci-founding-customer-success-manager' },
+      { id: 'ignitvio-sdr', lvl: 3, puesto: 'Sales Development Rep (SDR)', empresa: 'Ignitvio', sal: 'USD 1.5–2.5k', cierre: null, skills: 'Inglés B2+ · SDR · Remoto', url: 'https://www.getonbrd.com/jobs/sales-development-representative-sdr-ignitvio-remote-c9ee' },
+      { id: 'solum-sdr', lvl: 3, puesto: 'SDR', empresa: 'Solum Health (YC)', sal: 'USD 2–5k', cierre: null, skills: 'Inglés B2+ · B2B · CRM', url: 'https://www.ycombinator.com/companies/solum-health/jobs/wql2dxJ-sdr' },
+      { id: 'yuno-support', lvl: 3, puesto: 'Technical Support', empresa: 'Yuno', sal: '—', cierre: null, skills: 'Inglés · Fintech · Soporte', url: 'https://jobs.lever.co/yuno/d8ba76db-1c82-4254-9119-70c2d4d41b7d' }
+    ];
 
-      const STORAGE_STATE = 'jh-vacantes-state-v2';
-      const STORAGE_CUSTOM = 'jh-vacantes-custom-v2';
+    const STORAGE_KEY = 'jh-vacantes-state-v2';
+    let stateMap = {};
+    try { stateMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (_) {}
 
-      const $ = (s) => document.querySelector(s);
-      const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const NEXT = { pending: 'applied', applied: 'interview', interview: 'discarded', discarded: 'pending' };
+    const LABEL = { applied: 'Aplicada', interview: 'Entrevista', discarded: 'Descartada' };
 
-      let stateMap = {};
-      let customJobs = [];
-      try { stateMap = JSON.parse(localStorage.getItem(STORAGE_STATE) || '{}'); } catch (_) {}
-      try { customJobs = JSON.parse(localStorage.getItem(STORAGE_CUSTOM) || '[]'); } catch (_) {}
+    function getState(id) {
+      return stateMap[id] || { status: 'pending', updatedAt: null };
+    }
 
-      let activeTab = 'pending';
-      let activeLvl = 'all';
-      let editingId = null;
-
-      function saveState() {
-        localStorage.setItem(STORAGE_STATE, JSON.stringify(stateMap));
-      }
-
-      function toast(msg) {
-        const el = $('#toast');
-        el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(el._t);
-        el._t = setTimeout(() => el.classList.remove('show'), 1800);
-      }
-
-      function allJobs() {
-        return [...customJobs, ...BASE_JOBS];
-      }
-
-      function getJobState(id) {
-        return stateMap[id] || { status: 'pending', note: '', updatedAt: null };
-      }
-
-      function daysLeft(iso) {
-        if (!iso) return { text: 'Abierta', urgent: false, closed: false, diff: 999 };
-        const now = new Date();
-        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const [y, m, d] = iso.split('-').map(Number);
-        const end = new Date(y, m - 1, d);
-        const diff = Math.ceil((end - today) / 86400000);
-        if (diff < 0) return { text: 'Cerrada', urgent: false, closed: true, diff };
-        if (diff === 0) return { text: 'Hoy', urgent: true, closed: false, diff: 0 };
-        return { text: diff + 'd', urgent: diff <= 7, closed: false, diff };
-      }
-
-      const STATE_LABELS = {
-        pending: 'Aplicar',
-        applied: 'Aplicada',
-        interview: 'Entrevista',
-        discarded: 'Descartada'
-      };
-
-      const NEXT_STATE = {
-        pending: 'applied',
-        applied: 'interview',
-        interview: 'discarded',
-        discarded: 'pending'
-      };
-
-      function cycleState(id) {
-        const cur = getJobState(id);
-        const next = NEXT_STATE[cur.status] || 'pending';
-        const todayStr = new Date().toLocaleDateString('es-CO', { day: '2-digit', month: 'short' });
-        stateMap[id] = { ...cur, status: next, updatedAt: todayStr };
-        saveState();
-        toast(STATE_LABELS[next]);
-        render();
-      }
-
-      function render() {
-        const jobs = allJobs().map((j) => {
-          const st = getJobState(j.id);
-          const dl = daysLeft(j.cierre);
-          const isPast = st.status === 'discarded' || (dl.closed && st.status === 'pending');
-          return { ...j, st, dl, isPast };
-        });
-
-        const byLvl = activeLvl === 'all' ? jobs : jobs.filter((j) => String(j.lvl) === activeLvl);
-
-        const pendingItems = byLvl.filter((j) => j.st.status === 'pending' && !j.dl.closed);
-        const activeItems = byLvl.filter((j) => j.st.status === 'applied' || j.st.status === 'interview');
-        const interviewCount = jobs.filter((j) => j.st.status === 'interview').length;
-        const appliedCount = jobs.filter((j) => j.st.status === 'applied').length;
-        const progressedTotal = interviewCount + appliedCount;
-        const urgentPending = jobs.filter((j) => j.st.status === 'pending' && j.dl.urgent).length;
-
-        $('#cntPending').textContent = pendingItems.length;
-        $('#cntActive').textContent = activeItems.length;
-        $('#cntAll').textContent = byLvl.length;
-
-        // Hero card update
-        $('#heroMainCount').textContent = `${progressedTotal} / ${jobs.length}`;
-        $('#heroSubLabel').textContent = 'postuladas';
-
-        const badge = $('#heroBadge');
-        const badgeText = $('#heroBadgeText');
-        badge.className = 'badge num';
-        if (interviewCount > 0) {
-          badge.classList.add('green');
-          badgeText.textContent = `${interviewCount} en entrevista`;
-        } else if (urgentPending > 0) {
-          badge.classList.add('amber');
-          badgeText.textContent = `${urgentPending} cierran pronto`;
-        } else if (appliedCount > 0) {
-          badge.classList.add('blue');
-          badgeText.textContent = `${appliedCount} en espera`;
-        } else {
-          badge.classList.add('neutral');
-          badgeText.textContent = `${pendingItems.length} disponibles`;
-        }
-
-        const total = Math.max(jobs.length, 1);
-        $('#segInterview').style.width = `${(interviewCount / total) * 100}%`;
-        $('#segApplied').style.width = `${(appliedCount / total) * 100}%`;
-
-        let visible = byLvl;
-        if (activeTab === 'pending') visible = pendingItems;
-        else if (activeTab === 'active') visible = activeItems;
-
-        // Sort: interviews first, then applied, then urgent deadlines, past last
-        visible.sort((a, b) => {
-          if (a.isPast !== b.isPast) return a.isPast ? 1 : -1;
-          const rank = { interview: 0, applied: 1, pending: 2, discarded: 3 };
-          if (rank[a.st.status] !== rank[b.st.status]) return rank[a.st.status] - rank[b.st.status];
-          if (a.lvl !== b.lvl) return a.lvl - b.lvl;
-          return a.dl.diff - b.dl.diff;
-        });
-
-        const listEl = $('#jobsList');
-        if (!visible.length) {
-          listEl.innerHTML = `<div class="empty-state">Sin vacantes en esta vista</div>`;
-          return;
-        }
-
-        listEl.innerHTML = visible.map((j) => {
-          const stClass = j.st.status !== 'pending' ? j.st.status : '';
-          const hasNote = Boolean(j.st.note && j.st.note.trim());
-          const cleanSal = (j.sal || '').replace(/\$/g, '');
-          return `
-            <div class="proj-row ${j.isPast ? 'past' : ''}" data-cid="job-row-${esc(j.id)}" data-id="${esc(j.id)}">
-              <div class="row-left">
-                <button class="status-dot-btn" data-action="cycle" title="Cambiar estado">
-                  <span class="st-dot ${stClass}"></span>
-                </button>
-                <span class="lvl-tag num">N${j.lvl}</span>
-                <a class="proj-link" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">${esc(j.puesto)}</a>
-                <span class="row-co">${esc(j.empresa)}</span>
-              </div>
-              <div class="row-right">
-                ${cleanSal ? `<span class="sal-chip num">${esc(cleanSal)}</span>` : ''}
-                <span class="days-chip num ${j.dl.urgent && j.st.status === 'pending' ? 'urgent' : ''}">${esc(j.st.updatedAt && j.st.status !== 'pending' ? j.st.updatedAt : j.dl.text)}</span>
-                <button class="state-btn ${stClass}" data-action="cycle">${STATE_LABELS[j.st.status]}</button>
-                <button class="note-btn ${hasNote ? 'has-note' : ''}" data-action="note" title="${hasNote ? esc(j.st.note) : 'Agregar nota'}" aria-label="Nota">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                </button>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      // Row actions delegation
-      $('#jobsList').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-action]');
-        if (!btn) return;
-        const row = btn.closest('.proj-row');
-        if (!row) return;
-        const id = row.dataset.id;
-        if (btn.dataset.action === 'cycle') {
-          cycleState(id);
-        } else if (btn.dataset.action === 'note') {
-          const job = allJobs().find((x) => x.id === id);
-          const cur = getJobState(id);
-          editingId = id;
-          $('#noteModalTitle').textContent = job ? `${job.puesto} · ${job.empresa}` : 'Seguimiento';
-          $('#noteStateSelect').value = cur.status;
-          $('#noteInput').value = cur.note || '';
-          $('#noteModal').classList.add('open');
-        }
-      });
-
-      // Tabs
-      $('#tabbar').addEventListener('click', (e) => {
-        const btn = e.target.closest('.tab-btn');
-        if (!btn) return;
-        activeTab = btn.dataset.tab;
-        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
-        render();
-      });
-
-      // Level filters
-      $('#lvlBar').addEventListener('click', (e) => {
-        const btn = e.target.closest('.lvl-pill');
-        if (!btn) return;
-        activeLvl = btn.dataset.lvl;
-        document.querySelectorAll('.lvl-pill').forEach((b) => b.classList.toggle('active', b === btn));
-        render();
-      });
-
-      // More menu
-      const moreBtn = $('#moreBtn');
-      const moreMenu = $('#moreMenu');
-      moreBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const open = moreMenu.classList.toggle('open');
-        moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      document.addEventListener('click', () => {
-        moreMenu.classList.remove('open');
-        moreBtn.setAttribute('aria-expanded', 'false');
-      });
-
-      // Theme toggle
-      $('#themeBtn').addEventListener('click', () => {
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        if (isDark) document.documentElement.removeAttribute('data-theme');
-        else document.documentElement.setAttribute('data-theme', 'dark');
-        localStorage.setItem('jh-meta-theme', isDark ? 'light' : 'dark');
-      });
-
-      // Note modal save/close
-      $('#closeNoteBtn').addEventListener('click', () => $('#noteModal').classList.remove('open'));
-      $('#saveNoteBtn').addEventListener('click', () => {
-        if (!editingId) return;
-        const cur = getJobState(editingId);
-        const nextStatus = $('#noteStateSelect').value;
-        const todayStr = new Date().toLocaleDateString('es-CO', { day: '2-digit', month: 'short' });
-        stateMap[editingId] = {
-          status: nextStatus,
-          note: $('#noteInput').value.trim(),
-          updatedAt: nextStatus !== cur.status ? todayStr : (cur.updatedAt || todayStr)
-        };
-        saveState();
-        $('#noteModal').classList.remove('open');
-        toast('Seguimiento actualizado');
-        render();
-      });
-
-      // Add vacancy modal
-      $('#addJobBtn').addEventListener('click', () => {
-        $('#addPuesto').value = '';
-        $('#addEmpresa').value = '';
-        $('#addUrl').value = '';
-        $('#addSal').value = '';
-        $('#addModal').classList.add('open');
-      });
-      $('#closeAddBtn').addEventListener('click', () => $('#addModal').classList.remove('open'));
-      $('#saveAddBtn').addEventListener('click', () => {
-        const puesto = $('#addPuesto').value.trim();
-        const empresa = $('#addEmpresa').value.trim();
-        const url = $('#addUrl').value.trim() || '#';
-        const sal = $('#addSal').value.trim().replace(/\$/g, '');
-        const lvl = Number($('#addLvl').value) || 1;
-        if (!puesto || !empresa) {
-          toast('Completa cargo y empresa');
-          return;
-        }
-        const id = 'custom-' + Date.now();
-        customJobs.unshift({ id, lvl, puesto, empresa, sal, cierre: null, url });
-        localStorage.setItem(STORAGE_CUSTOM, JSON.stringify(customJobs));
-        $('#addModal').classList.remove('open');
-        toast('Vacante agregada');
-        render();
-      });
-
-      // Export summary for AI / backup
-      $('#exportBtn').addEventListener('click', () => {
-        const lines = allJobs().map((j) => {
-          const st = getJobState(j.id);
-          const note = st.note ? ` (${st.note})` : '';
-          return `- [${STATE_LABELS[st.status]}] N${j.lvl} ${j.puesto} @ ${j.empresa} · ${j.sal || 'N/A'}${note}`;
-        });
-        navigator.clipboard.writeText(lines.join('\n')).then(() => toast('Resumen copiado'));
-      });
-
-      // Reset states
-      $('#resetBtn').addEventListener('click', () => {
-        if (!confirm('¿Reiniciar todos los estados de postulación?')) return;
-        stateMap = {};
-        saveState();
-        toast('Estados reiniciados');
-        render();
-      });
-
-      // Close modals on backdrop click
-      ['#noteModal', '#addModal'].forEach((sel) => {
-        $(sel).addEventListener('click', (e) => {
-          if (e.target === $(sel)) $(sel).classList.remove('open');
-        });
-      });
-
+    function cycleState(id) {
+      const cur = getState(id);
+      const next = NEXT[cur.status] || 'pending';
+      const dateStr = new Date().toLocaleDateString('es-CO', { day: '2-digit', month: 'short' });
+      stateMap[id] = { ...cur, status: next, updatedAt: next === 'pending' ? null : dateStr };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(stateMap));
       render();
-    })();
+    }
+
+    function daysLeft(iso) {
+      if (!iso) return { text: 'Abierta', urgent: false, diff: 999 };
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const [y, m, d] = iso.split('-').map(Number);
+      const end = new Date(y, m - 1, d);
+      const diff = Math.ceil((end - today) / 86400000);
+      if (diff < 0) return { text: 'Cerrada', urgent: false, diff };
+      if (diff === 0) return { text: 'Hoy', urgent: true, diff: 0 };
+      return { text: diff + 'd', urgent: diff <= 7, diff };
+    }
+
+    const list = document.getElementById('jobsList');
+    const headStat = document.getElementById('headStat');
+    let activeLvl = 'all';
+
+    function render() {
+      const applied = JOBS.filter((j) => getState(j.id).status === 'applied').length;
+      const interview = JOBS.filter((j) => getState(j.id).status === 'interview').length;
+      headStat.textContent = interview
+        ? `${applied + interview}/${JOBS.length} · ${interview} entr.`
+        : `${applied}/${JOBS.length}`;
+
+      let items = JOBS.slice();
+      if (activeLvl === 'tracked') {
+        items = items.filter((j) => {
+          const s = getState(j.id).status;
+          return s === 'applied' || s === 'interview';
+        });
+      } else if (activeLvl !== 'all') {
+        items = items.filter((j) => String(j.lvl) === activeLvl);
+      }
+
+      // Discarded to bottom, interviews & applied first when tracked
+      items.sort((a, b) => {
+        const sa = getState(a.id).status;
+        const sb = getState(b.id).status;
+        if ((sa === 'discarded') !== (sb === 'discarded')) return sa === 'discarded' ? 1 : -1;
+        return 0;
+      });
+
+      if (!items.length) {
+        list.innerHTML = '<div class="empty">Sin vacantes marcadas aún · toca el punto para registrar</div>';
+        return;
+      }
+
+      list.innerHTML = items.map((j) => {
+        const st = getState(j.id);
+        const d = daysLeft(j.cierre);
+        const salMuted = j.sal === '—' || j.sal === 'Indefinido' || j.sal === 'Base + com';
+        const statusText = st.status === 'pending'
+          ? d.text
+          : `${LABEL[st.status]}${st.updatedAt ? ' · ' + st.updatedAt : ''}`;
+        const statusClass = st.status === 'pending' ? (d.urgent ? 'urgent' : '') : st.status;
+
+        return `
+          <div class="job ${st.status === 'discarded' ? 'discarded' : ''}" data-id="${j.id}">
+            <div class="job-left">
+              <button class="st-btn" data-cycle title="Cambiar estado" aria-label="Cambiar estado">
+                <span class="st-dot ${st.status !== 'pending' ? st.status : ''}"></span>
+              </button>
+              <a class="job-link" href="${j.url}" target="_blank" rel="noopener noreferrer">
+                <div class="job-title">${j.puesto}</div>
+                <div class="job-co">${j.empresa}</div>
+                <div class="job-skills">${j.skills}</div>
+              </a>
+            </div>
+            <div class="job-right">
+              <div class="job-sal ${salMuted ? 'muted' : ''}">${j.sal}</div>
+              <button class="job-days ${statusClass}" data-cycle title="Cambiar estado">${statusText}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    list.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cycle]');
+      if (!btn) return;
+      const row = btn.closest('.job');
+      if (row) cycleState(row.dataset.id);
+    });
+
+    document.getElementById('filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill');
+      if (!btn) return;
+      activeLvl = btn.dataset.lvl;
+      document.querySelectorAll('.pill').forEach((p) => p.classList.toggle('active', p === btn));
+      render();
+    });
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const dark = !document.documentElement.classList.contains('dark');
+      document.documentElement.classList.toggle('dark', dark);
+      localStorage.setItem('jh-meta-theme', dark ? 'dark' : 'light');
+    });
+
+    render();
   </script>
 </body>
 </html>
