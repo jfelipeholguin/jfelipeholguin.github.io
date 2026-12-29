@@ -302,11 +302,9 @@
   <script>
     const JOBS = [
       // N1 · Medellín / Colombia
-      { id: 'tuya-sac-vc', lvl: 1, puesto: 'Asesor SAC y Venta Cruzada', empresa: 'Tuya S.A.', sal: '$1.75M + com', cierre: '2026-12-24', skills: 'Call Center · Venta cruzada · PQR', url: 'https://www.magneto365.com/co/empleos/asesor-a-call-center-servicio-al-cliente-y-venta-cruzada-medellin-1191000' },
-      { id: 'somos-digital', lvl: 1, puesto: 'Asesor ventas digital', empresa: 'Somos Internet', sal: 'Indefinido', cierre: '2026-12-27', skills: 'CRM · Chat + Llamadas · Ventas', url: 'https://www.magneto365.com/co/empleos/asesor-de-ventas-digital-telemarketing-1152564' },
-      { id: 'jt-financiero', lvl: 1, puesto: 'Gestor comercial financiero', empresa: 'Job&Talent', sal: 'Base + com', cierre: '2026-12-27', skills: 'Venta consultiva · Financiero', url: 'https://www.magneto365.com/co/empleos/gestor-comercial-ventas-financieras-medellin-1191014' },
       { id: 'proteccion-integral', lvl: 1, puesto: 'Asesor Integral PQRS', empresa: 'Protección', sal: '$2.50M', cierre: '2026-12-30', skills: 'Asesoría · PQRS · Ventas', url: 'https://www.magneto365.com/co/empleos/asesor-integral-medellin-1166635' },
       { id: 'comfenalco-ti', lvl: 1, puesto: 'Auxiliar TI / Sistemas', empresa: 'Comfenalco', sal: '$1.75–3M', cierre: '2026-12-31', skills: 'Soporte TI · Redes · Backups', url: 'https://www.magneto365.com/co/empleos/auxiliar-ti-tecnico-en-sistemas-informaticos-1144750' },
+      { id: 'adecco-libranza', lvl: 1, puesto: 'Asesor Comercial Crédito Libranza', empresa: 'Adecco Colombia', sal: '$1.75M + com', cierre: '2026-12-31', skills: 'Venta consultiva · Financiero · Cierre', url: 'https://www.magneto365.com/co/empleos/asesor-a-comercial-credito-libranza-1204912' },
       { id: 'proteccion-acred', lvl: 1, puesto: 'Auxiliar acreditación', empresa: 'Protección', sal: '$2.20M', cierre: '2027-01-12', skills: 'Backoffice · Control · Soporte', url: 'https://www.magneto365.com/co/empleos/auxiliar-acreditacion-y-cuentas-productos-mandatorios-medellin-1113956' },
       { id: 'soluciones-360', lvl: 1, puesto: 'Asesor Ventas 360 Call Center', empresa: 'Soluciones Inmediatas', sal: 'Base + com', cierre: '2027-01-16', skills: 'WhatsApp · Llamadas · Cierre', url: 'https://www.magneto365.com/co/empleos/asesor-de-ventas-360-call-center-1187400' },
       { id: 'manpower-teleco', lvl: 1, puesto: 'Asesor Comercial Teleco', empresa: 'ManpowerGroup', sal: '$1.75M + com', cierre: '2027-01-31', skills: 'Telecomunicaciones · Metas · Cierre', url: 'https://www.magneto365.com/co/empleos/asesor-a-comercial-telecomunicaciones-medellin-contratacion-inmediata-1194618' },
@@ -318,6 +316,9 @@
       { id: 'comfama-ejecutivo', lvl: 1, puesto: 'Ejecutivo/a Comercial', empresa: 'Comfama', sal: '$3.63M', cierre: '2027-03-16', skills: 'Comercial · Negociación · B2B', url: 'https://www.magneto365.com/co/empleos/ejecutivoa-comercial-distribuidora-para-medellin-1186663' },
 
       // N2 · Remoto LATAM / USD
+      { id: 'bsale-ventacruzada', lvl: 2, puesto: 'Ejecutivo Comercial Venta Cruzada', empresa: 'Bsale', sal: 'USD 900–1.4k', cierre: null, skills: 'Venta cruzada · SaaS · Remoto', url: 'https://www.getonbrd.com/jobs/ejecutivo-a-comercial-venta-cruzada-bsale-remote' },
+      { id: 'fully-onboarding', lvl: 2, puesto: 'Client Onboarding & Support', empresa: 'Fully Automated', sal: 'USD 1–1.4k', cierre: null, skills: 'Onboarding · Soporte · Remoto', url: 'https://www.getonbrd.com/jobs/client-onboarding-technical-support-fully-automated-remote' },
+      { id: 'cutedigital-am', lvl: 2, puesto: 'Account Manager & Sales', empresa: 'Cute Digital Media', sal: 'USD 1.3–1.7k', cierre: null, skills: 'Account Mgmt · Ventas · Remoto', url: 'https://www.getonbrd.com/jobs/account-manager-sales-digital-marketing-cute-digital-media-remote' },
       { id: 'udm-soporte-n1', lvl: 2, puesto: 'Soporte y Experiencia N1', empresa: 'Un Día Menos', sal: 'USD 600', cierre: null, skills: 'Soporte · Experiencia · Remoto', url: 'https://www.getonbrd.com/jobs/soporte-y-experiencia-del-alumno-nivel-1-un-dia-menos-remote' },
       { id: 'iboost-agente', lvl: 2, puesto: 'Agente Atención al Cliente', empresa: 'iBoost Social', sal: 'USD 500–600', cierre: null, skills: 'Atención · Cobranzas · Remoto', url: 'https://www.getonbrd.com/jobs/agente-de-atencion-al-cliente-y-cobranzas-iboost-social-remote' },
       { id: 'comunidadfeliz-sdr', lvl: 2, puesto: 'Prospectador de Ventas', empresa: 'ComunidadFeliz', sal: 'USD 500–600', cierre: null, skills: 'SDR · SaaS · Prospección', url: 'https://www.getonbrd.com/jobs/prospectador-de-ventas-comunidadfeliz-remote-2aa8' },
@@ -325,12 +326,14 @@
       { id: 'iboost-cs-lead', lvl: 2, puesto: 'Customer Success Lead', empresa: 'iBoost Social', sal: 'USD 800–1.1k', cierre: null, skills: 'Retención · CRM · SaaS', url: 'https://www.getonbrd.com/jobs/lider-producto-y-customer-success-iboost-social-remote' },
       { id: 'territorio-cs', lvl: 2, puesto: 'Líder Customer Success', empresa: 'Territorio América', sal: 'USD 1–1.2k', cierre: null, skills: 'Customer Success · CRM · Onboarding', url: 'https://www.getonbrd.com/jobs/lider-de-producto-territorio-america-remote' },
       { id: 'worldteams-am', lvl: 2, puesto: 'Account Manager CS', empresa: 'World Teams', sal: 'USD 1.5–2k', cierre: null, skills: 'Account Mgmt · Customer Success', url: 'https://www.getonbrd.com/jobs/account-manager-customer-success-world-teams-remote-a0be' },
+      { id: 'rankmi-csm', lvl: 2, puesto: 'Customer Success Manager', empresa: 'Rankmi', sal: '—', cierre: null, skills: 'Customer Success · SaaS · Colombia', url: 'https://www.getonbrd.com/jobs/customer-success-manager-contractor-rankmi-bogota' },
       { id: 'geovictoria-sdr', lvl: 2, puesto: 'SDR Inbound Colombia', empresa: 'GeoVictoria', sal: '—', cierre: null, skills: 'Ventas SaaS · Inbound · CRM', url: 'https://www.getonbrd.com/jobs/sales-development-representative-inbound-geovictoria-bogota' },
       { id: 'geovictoria-ejec', lvl: 2, puesto: 'Ejecutivo/a Comercial', empresa: 'GeoVictoria', sal: '—', cierre: null, skills: 'Ventas SaaS · CRM · B2B', url: 'https://www.getonbrd.com/jobs/ejecutivo-a-comercial-geovictoria-remote' },
       { id: 'healthatom-sdr', lvl: 2, puesto: 'AI Sales Development Rep', empresa: 'HealthAtom', sal: '—', cierre: null, skills: 'SDR · SaaS · Colombia', url: 'https://www.getonbrd.com/jobs/ai-sales-development-representative-healthatom-bogota' },
       { id: 'factory-onb', lvl: 2, puesto: 'Onboarding Associate', empresa: 'Factory App', sal: 'USD 1.8–2.5k', cierre: null, skills: 'Onboarding · CRM · Inglés', url: 'https://www.getonbrd.com/jobs/onboarding-implementation-associate-us-hours-factory-app-remote' },
 
       // N3 · YC / Globales
+      { id: 'estatelaw-bdr', lvl: 3, puesto: 'BDR / SDR Business Dev', empresa: 'Estate Law Center', sal: 'USD 1.5–2k', cierre: null, skills: 'Inglés B2+ · SDR · Remoto', url: 'https://www.getonbrd.com/jobs/bdr-sdr-business-development-estate-law-center-remote' },
       { id: 'arq-support', lvl: 3, puesto: 'Customer Support Agent', empresa: 'ARQ (YC)', sal: '—', cierre: null, skills: 'Inglés · Fintech · Soporte', url: 'https://www.ycombinator.com/companies/arq/jobs/KPGmcW6-customer-support-agent' },
       { id: 'cifrato-prod', lvl: 3, puesto: 'Product Specialist', empresa: 'Cifrato (YC)', sal: 'USD 1–2.5k', cierre: null, skills: 'Inglés · Producto · Colombia', url: 'https://www.ycombinator.com/companies/cifrato/jobs/SU44iKt-product-specialist' },
       { id: 'cifrato-ae', lvl: 3, puesto: 'Founding Account Executive', empresa: 'Cifrato (YC)', sal: 'USD 1–2.5k', cierre: null, skills: 'Inglés · Ventas B2B · YC', url: 'https://www.ycombinator.com/companies/cifrato/jobs/DKqfq50-founding-account-executive' },
@@ -393,11 +396,13 @@
         items = items.filter((j) => String(j.lvl) === activeLvl);
       }
 
-      // Discarded to bottom, interviews & applied first when tracked
+      // Discarded or expired (and not tracked) to bottom
       items.sort((a, b) => {
         const sa = getState(a.id).status;
         const sb = getState(b.id).status;
-        if ((sa === 'discarded') !== (sb === 'discarded')) return sa === 'discarded' ? 1 : -1;
+        const da = sa === 'discarded' || (sa === 'pending' && daysLeft(a.cierre).diff < 0);
+        const db = sb === 'discarded' || (sb === 'pending' && daysLeft(b.cierre).diff < 0);
+        if (da !== db) return da ? 1 : -1;
         return 0;
       });
 
@@ -409,6 +414,7 @@
       list.innerHTML = items.map((j) => {
         const st = getState(j.id);
         const d = daysLeft(j.cierre);
+        const isDimmed = st.status === 'discarded' || (st.status === 'pending' && d.diff < 0);
         const salMuted = j.sal === '—' || j.sal === 'Indefinido' || j.sal === 'Base + com';
         const statusText = st.status === 'pending'
           ? d.text
@@ -416,7 +422,7 @@
         const statusClass = st.status === 'pending' ? (d.urgent ? 'urgent' : '') : st.status;
 
         return `
-          <div class="job ${st.status === 'discarded' ? 'discarded' : ''}" data-id="${j.id}">
+          <div class="job ${isDimmed ? 'discarded' : ''}" data-id="${j.id}">
             <div class="job-left">
               <button class="st-btn" data-cycle title="Cambiar estado" aria-label="Cambiar estado">
                 <span class="st-dot ${st.status !== 'pending' ? st.status : ''}"></span>
